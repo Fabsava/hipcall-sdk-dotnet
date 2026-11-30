@@ -184,6 +184,8 @@ DocProject/Help/html
 
 # Click-Once directory
 publish/
+!Hipcall.Sdk/Client/**/Publish/
+!Hipcall.Sdk/Client/**/Publish/**
 
 # Publish Web Output
 *.[Pp]ublish.xml
