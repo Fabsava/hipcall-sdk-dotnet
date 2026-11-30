@@ -1,6 +1,11 @@
 name: Publish to NuGet
 
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Hipcall.Sdk/**'
+      - '.github/workflows/publish.yml'
   release:
     types: [published]
   workflow_dispatch:
@@ -22,11 +27,22 @@ jobs:
       with:
         dotnet-version: '8.0.x'
 
+    - name: Surum Bilgisini Belirle
+      id: vars
+      run: |
+        if [ "${{ github.event_name }}" = "release" ]; then
+          RAW_TAG="${{ github.ref_name }}"
+          VERSION="${RAW_TAG#v}"
+          echo "version_arg=-p:Version=$VERSION" >> $GITHUB_OUTPUT
+        else
+          echo "version_arg=" >> $GITHUB_OUTPUT
+        fi
+
     - name: Projeyi Derle
-      run: dotnet build Hipcall.Sdk/Hipcall.Sdk.csproj -c Release
+      run: dotnet build Hipcall.Sdk/Hipcall.Sdk.csproj -c Release ${{ steps.vars.outputs.version_arg }}
 
     - name: Projeyi Paketle
-      run: dotnet pack Hipcall.Sdk/Hipcall.Sdk.csproj -c Release --no-build -o out
+      run: dotnet pack Hipcall.Sdk/Hipcall.Sdk.csproj -c Release --no-build -o out ${{ steps.vars.outputs.version_arg }}
 
     - name: NuGet Login (Trusted Publisher OIDC)
       id: login

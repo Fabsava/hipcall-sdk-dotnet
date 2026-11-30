@@ -45,7 +45,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #endif
         /// <summary>Message state</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.Message_state? State { get; set; }
-        /// <summary>Message type. `template` is an approved WhatsApp template sent to the contact: `payload.body` is the template text with `{{name}}` placeholders and `payload.params` holds their values. Secret values, such as one-time codes, are not stored; their names are listed in `payload.secret_tokens`. `unsupported` is an inbound message of a type this API cannot represent yet; its payload carries only `original_type`.</summary>
+        /// <summary>Message type. `template` is an approved WhatsApp template sent to the contact: `payload.body` is the template text with `{{name}}` placeholders and `payload.params` holds their values. Secret values, such as one-time codes, are not stored; their names are listed in `payload.secret_tokens`. `unsupported` is an inbound message of a type this API cannot represent yet; its payload carries only `original_type`. `menu` is the AI greeter&apos;s welcome menu sent on WhatsApp: `payload.text` is its text and `payload.options` the choices offered (`id`, `title`); a tapped choice arrives as an `interactive` message carrying that `id`.</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.Message_type? Type { get; set; }
         /// <summary>Updated timestamp</summary>
         public DateTimeOffset? UpdatedAt { get; set; }

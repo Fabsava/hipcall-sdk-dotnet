@@ -47,7 +47,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks
         {
         }
         /// <summary>
-        /// Lists tasks in the account, filtered by assignee, status or due date.Tasks are never deleted — a closed task stays in the list with its status changed,so filter by status rather than expecting it to disappear.
+        /// Lists tasks in the account, filtered by assignee, status or due date.Tasks are never deleted — a closed task stays in the list with its status changed,so filter by status rather than expecting it to disappear.Only the tasks the token&apos;s user may see are listed: all of the account&apos;s withthe *See all tasks* permission (or as the account owner), otherwise thoseassigned to or created by the user. `show`, `update` and the comments and tagsendpoints answer 404 for any other task.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.TaskListResponseSchema"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.TaskListResponseSchema>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.TaskListResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a task.Assign it with `assign_to_user_id` — note that this is the wire name; the underlyingcolumn is `assign_to`. The user must belong to the same account.A task may be linked to a contact or a company so it appears on that record&apos;stimeline in the web app.
+        /// Creates a task.Assign it with `assign_to_user_id` — note that this is the wire name; the underlyingcolumn is `assign_to`. The user must belong to the same account.A task may be linked to contacts, companies and deals so it appears on thoserecords in the web app. One of each kind is the primary (`contact_id`,`company_id`, `deal_id`): send it explicitly, or the first of `contact_ids`(etc.) becomes the primary. The response lists the primary first. A dealthe token&apos;s user may not see is refused like one that does not exist (422).
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse"/></returns>
         /// <param name="body">POST body for creating a task</param>
@@ -107,7 +107,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists tasks in the account, filtered by assignee, status or due date.Tasks are never deleted — a closed task stays in the list with its status changed,so filter by status rather than expecting it to disappear.
+        /// Lists tasks in the account, filtered by assignee, status or due date.Tasks are never deleted — a closed task stays in the list with its status changed,so filter by status rather than expecting it to disappear.Only the tasks the token&apos;s user may see are listed: all of the account&apos;s withthe *See all tasks* permission (or as the account owner), otherwise thoseassigned to or created by the user. `show`, `update` and the comments and tagsendpoints answer 404 for any other task.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,7 +126,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks
             return requestInfo;
         }
         /// <summary>
-        /// Creates a task.Assign it with `assign_to_user_id` — note that this is the wire name; the underlyingcolumn is `assign_to`. The user must belong to the same account.A task may be linked to a contact or a company so it appears on that record&apos;stimeline in the web app.
+        /// Creates a task.Assign it with `assign_to_user_id` — note that this is the wire name; the underlyingcolumn is `assign_to`. The user must belong to the same account.A task may be linked to contacts, companies and deals so it appears on thoserecords in the web app. One of each kind is the primary (`contact_id`,`company_id`, `deal_id`): send it explicitly, or the first of `contact_ids`(etc.) becomes the primary. The response lists the primary first. A dealthe token&apos;s user may not see is refused like one that does not exist (422).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">POST body for creating a task</param>
@@ -157,7 +157,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks
             return new global::Hipcall.Sdk.Deneme.Client.Api.V3.Tasks.TasksRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists tasks in the account, filtered by assignee, status or due date.Tasks are never deleted — a closed task stays in the list with its status changed,so filter by status rather than expecting it to disappear.
+        /// Lists tasks in the account, filtered by assignee, status or due date.Tasks are never deleted — a closed task stays in the list with its status changed,so filter by status rather than expecting it to disappear.Only the tasks the token&apos;s user may see are listed: all of the account&apos;s withthe *See all tasks* permission (or as the account owner), otherwise thoseassigned to or created by the user. `show`, `update` and the comments and tagsendpoints answer 404 for any other task.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TasksRequestBuilderGetQueryParameters 

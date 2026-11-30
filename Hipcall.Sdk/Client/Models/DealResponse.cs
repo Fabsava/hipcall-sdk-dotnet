@@ -15,7 +15,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A deal with its line items (GET /deals/:id); the line item fields only when the account uses products.</summary>
+        /// <summary>A deal with its line items (GET /deals/:id). `line_items` is empty and `amount_source` absent when the account does not use products.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Hipcall.Sdk.Deneme.Client.Models.DealDetail? Data { get; set; }

@@ -35,7 +35,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Extensions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ExtensionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v3/extensions{?limit*,offset*,q*,sort*}", pathParameters)
+        public ExtensionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v3/extensions{?active*,limit*,offset*,q*,sort*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Extensions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ExtensionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v3/extensions{?limit*,offset*,q*,sort*}", rawUrl)
+        public ExtensionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v3/extensions{?active*,limit*,offset*,q*,sort*}", rawUrl)
         {
         }
         /// <summary>
-        /// Lists the account&apos;s extensions, with the user or team each belongs to and itscurrent registration state.An extension that is not registered cannot be called — check the state beforeusing `POST /api/v3/extensions/{extension_id}/call`.
+        /// Lists the account&apos;s extensions, with the user or team each belongs to and itscurrent registration state.Returns every extension by default. Pass `active=true` to list only the onesthat can take a call, for example to show colleagues to call or transfer to.An extension that is not registered cannot be called — check the state beforeusing `POST /api/v3/extensions/{extension_id}/call`.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ExtensionListResponseSchema"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Extensions
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.ExtensionListResponseSchema>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.ExtensionListResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the account&apos;s extensions, with the user or team each belongs to and itscurrent registration state.An extension that is not registered cannot be called — check the state beforeusing `POST /api/v3/extensions/{extension_id}/call`.
+        /// Lists the account&apos;s extensions, with the user or team each belongs to and itscurrent registration state.Returns every extension by default. Pass `active=true` to list only the onesthat can take a call, for example to show colleagues to call or transfer to.An extension that is not registered cannot be called — check the state beforeusing `POST /api/v3/extensions/{extension_id}/call`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,11 +104,14 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Extensions
             return new global::Hipcall.Sdk.Deneme.Client.Api.V3.Extensions.ExtensionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the account&apos;s extensions, with the user or team each belongs to and itscurrent registration state.An extension that is not registered cannot be called — check the state beforeusing `POST /api/v3/extensions/{extension_id}/call`.
+        /// Lists the account&apos;s extensions, with the user or team each belongs to and itscurrent registration state.Returns every extension by default. Pass `active=true` to list only the onesthat can take a call, for example to show colleagues to call or transfer to.An extension that is not registered cannot be called — check the state beforeusing `POST /api/v3/extensions/{extension_id}/call`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExtensionsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Filter by whether the extension can take a call. Leave it out to get everyextension.- `true`: only extensions whose target is usable: the user is not suspended,  the team, greeting, smart IVR, speed dial, voicemail, conference or  external manager is active, and the target still exists.- `false`: only the rest.</summary>
+            [QueryParameter("active")]
+            public bool? Active { get; set; }
             /// <summary>Limit of query. Min 1, Max 100.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }

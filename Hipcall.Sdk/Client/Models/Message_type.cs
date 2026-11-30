@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Hipcall.Sdk.Deneme.Client.Models
 {
-    /// <summary>Message type. `template` is an approved WhatsApp template sent to the contact: `payload.body` is the template text with `{{name}}` placeholders and `payload.params` holds their values. Secret values, such as one-time codes, are not stored; their names are listed in `payload.secret_tokens`. `unsupported` is an inbound message of a type this API cannot represent yet; its payload carries only `original_type`.</summary>
+    /// <summary>Message type. `template` is an approved WhatsApp template sent to the contact: `payload.body` is the template text with `{{name}}` placeholders and `payload.params` holds their values. Secret values, such as one-time codes, are not stored; their names are listed in `payload.secret_tokens`. `unsupported` is an inbound message of a type this API cannot represent yet; its payload carries only `original_type`. `menu` is the AI greeter&apos;s welcome menu sent on WhatsApp: `payload.text` is its text and `payload.options` the choices offered (`id`, `title`); a tapped choice arrives as an `interactive` message carrying that `id`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum Message_type
     {
@@ -30,6 +30,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         [EnumMember(Value = "interactive")]
         #pragma warning disable CS1591
         Interactive,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "menu")]
+        #pragma warning disable CS1591
+        Menu,
         #pragma warning restore CS1591
         [EnumMember(Value = "file")]
         #pragma warning disable CS1591

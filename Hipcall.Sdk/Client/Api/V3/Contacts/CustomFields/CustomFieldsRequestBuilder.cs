@@ -94,7 +94,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Contacts.CustomFields
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CustomFieldsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter by the definition&apos;s `active` flag. Defaults to `true`.Values of a deactivated definition are hidden from contact and companyresponses and rejected on write, so `?active=false` is only useful forreconciling why a slug stopped working.</summary>
+            /// <summary>Filter by the definition&apos;s `active` flag. Defaults to `true`.Values of a deactivated definition are hidden from contact, company anddeal responses and rejected on write, so `?active=false` is only usefulfor reconciling why a slug stopped working.</summary>
             [QueryParameter("active")]
             public bool? Active { get; set; }
         }

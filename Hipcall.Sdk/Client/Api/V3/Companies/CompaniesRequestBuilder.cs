@@ -88,7 +88,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Companies
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.CompanyListResponseSchema>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.CompanyListResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a company.Phone numbers and email addresses may be supplied inline and are created with thecompany in one call. `life_cycle_id`, `sector_id`, `source_id` and`employee_size_id` refer to the account&apos;s own vocabularies — resolve them with`GET /api/v3/contact-center/attributes`.`custom_fields` is keyed by definition `slug`; discover the available slugs with`GET /api/v3/companies/custom-fields`.`external_id` is your own identifier for the record and must be unique within theaccount.
+        /// Creates a company.Phone numbers and email addresses may be supplied inline and are created with thecompany in one call. `life_cycle_id`, `sector_id`, `source_id` and`employee_size_id` refer to the account&apos;s own vocabularies — resolve them with`GET /api/v3/contact-center/attributes`.`custom_fields` is keyed by definition `slug`; discover the available slugs with`GET /api/v3/companies/custom-fields`.`external_id` is your own identifier for the record and must be unique within theaccount.`billing` is the company&apos;s billing info (legal name, country, tax id, address), shownread-only on the customer payment page and copied onto receipts. It is checked beforethe company is created: a refusal creates nothing.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.CompanyResponse"/></returns>
         /// <param name="body">POST body for creating a company</param>
@@ -138,7 +138,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Companies
             return requestInfo;
         }
         /// <summary>
-        /// Creates a company.Phone numbers and email addresses may be supplied inline and are created with thecompany in one call. `life_cycle_id`, `sector_id`, `source_id` and`employee_size_id` refer to the account&apos;s own vocabularies — resolve them with`GET /api/v3/contact-center/attributes`.`custom_fields` is keyed by definition `slug`; discover the available slugs with`GET /api/v3/companies/custom-fields`.`external_id` is your own identifier for the record and must be unique within theaccount.
+        /// Creates a company.Phone numbers and email addresses may be supplied inline and are created with thecompany in one call. `life_cycle_id`, `sector_id`, `source_id` and`employee_size_id` refer to the account&apos;s own vocabularies — resolve them with`GET /api/v3/contact-center/attributes`.`custom_fields` is keyed by definition `slug`; discover the available slugs with`GET /api/v3/companies/custom-fields`.`external_id` is your own identifier for the record and must be unique within theaccount.`billing` is the company&apos;s billing info (legal name, country, tax id, address), shownread-only on the customer payment page and copied onto receipts. It is checked beforethe company is created: a refusal creates nothing.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">POST body for creating a company</param>

@@ -36,6 +36,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_discount_type? DiscountType { get; set; }
         /// <summary>Percent (0-100) or amount, deducted from the line total in every period</summary>
         public double? DiscountValue { get; set; }
+        /// <summary>Last day of the line&apos;s term (inclusive); `null` = the term follows `billing_cycles`. When set, a partial last period is prorated: whole months from the start date (or the deal&apos;s `service_starts_on`), then the remaining days over that month&apos;s length. The deal&apos;s `amount` includes the prorated value; `total` stays per period.</summary>
+        public Date? EndsOn { get; set; }
         /// <summary>Excise duty (ÖTV) type</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_excise_duty_type? ExciseDutyType { get; set; }
         /// <summary>Excise duty: a percent, or an amount per unit</summary>
@@ -52,11 +54,19 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #endif
         /// <summary>Order on the deal, from 1</summary>
         public int? Position { get; set; }
+        /// <summary>The catalog product in `product_id`, `{id, name, external_id}`, as it is now in the catalog; `null` for a free-text line. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product? Product { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product Product { get; set; }
+#endif
         /// <summary>The catalog product it was copied from; `null` for a free-text line</summary>
         public int? ProductId { get; set; }
         /// <summary>Quantity, up to 4 decimals</summary>
         public double? Quantity { get; set; }
-        /// <summary>Start date (delivery date of a one-time line)</summary>
+        /// <summary>Start date (delivery date of a one-time line). `null` on a recurring line: its term counts from the deal&apos;s `service_starts_on`.</summary>
         public Date? StartsOn { get; set; }
         /// <summary>quantity × unit_price − discount, per period, rounded half-up to the currency&apos;s minor unit</summary>
         public double? Total { get; set; }
@@ -114,11 +124,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "communications_tax_rate", n => { CommunicationsTaxRate = n.GetDoubleValue(); } },
                 { "discount_type", n => { DiscountType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_discount_type>(); } },
                 { "discount_value", n => { DiscountValue = n.GetDoubleValue(); } },
+                { "ends_on", n => { EndsOn = n.GetDateValue(); } },
                 { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_excise_duty_type>(); } },
                 { "excise_duty_value", n => { ExciseDutyValue = n.GetDoubleValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "position", n => { Position = n.GetIntValue(); } },
+                { "product", n => { Product = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product.CreateFromDiscriminatorValue); } },
                 { "product_id", n => { ProductId = n.GetIntValue(); } },
                 { "quantity", n => { Quantity = n.GetDoubleValue(); } },
                 { "starts_on", n => { StartsOn = n.GetDateValue(); } },
@@ -144,11 +156,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteDoubleValue("communications_tax_rate", CommunicationsTaxRate);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_discount_type>("discount_type", DiscountType);
             writer.WriteDoubleValue("discount_value", DiscountValue);
+            writer.WriteDateValue("ends_on", EndsOn);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_excise_duty_type>("excise_duty_type", ExciseDutyType);
             writer.WriteDoubleValue("excise_duty_value", ExciseDutyValue);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("position", Position);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product>("product", Product);
             writer.WriteIntValue("product_id", ProductId);
             writer.WriteDoubleValue("quantity", Quantity);
             writer.WriteDateValue("starts_on", StartsOn);

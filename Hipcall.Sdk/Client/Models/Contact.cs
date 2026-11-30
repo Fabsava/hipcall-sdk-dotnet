@@ -15,6 +15,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Billing info shown on the customer payment page and copied onto receipts. `null` when none is filled in.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Billing? Billing { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Billing Billing { get; set; }
+#endif
         /// <summary>Associated company</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -23,6 +31,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public global::Hipcall.Sdk.Deneme.Client.Models.Contact_company Company { get; set; }
 #endif
+        /// <summary>May sign in to the customer payment page with an e-mail code.</summary>
+        public bool? CustomerPortalAccess { get; set; }
         /// <summary>Account-defined custom field values, keyed by the definition `slug`.Every active definition is present; fields with no stored value renderas `null`. Values of inactive definitions are omitted entirely.Value types follow the definition&apos;s `field_type`: `text` and`dropdown` are strings, `boolean` is a boolean, `number` is an integeror a decimal string, `date` is `YYYY-MM-DD`, `datetime` is ISO 8601,`multi_select` is an array of strings.Call `GET /api/v3/contacts/custom-fields` to discover which slugsexist and what each one accepts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -154,9 +164,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "billing", n => { Billing = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Billing>(global::Hipcall.Sdk.Deneme.Client.Models.Billing.CreateFromDiscriminatorValue); } },
                 { "company", n => { Company = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Contact_company>(global::Hipcall.Sdk.Deneme.Client.Models.Contact_company.CreateFromDiscriminatorValue); } },
                 { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Contact_custom_fields>(global::Hipcall.Sdk.Deneme.Client.Models.Contact_custom_fields.CreateFromDiscriminatorValue); } },
                 { "custom_url", n => { CustomUrl = n.GetStringValue(); } },
+                { "customer_portal_access", n => { CustomerPortalAccess = n.GetBoolValue(); } },
                 { "emails", n => { Emails = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Email>(global::Hipcall.Sdk.Deneme.Client.Models.Email.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "first_name", n => { FirstName = n.GetStringValue(); } },
@@ -178,7 +190,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Billing>("billing", Billing);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Contact_company>("company", Company);
+            writer.WriteBoolValue("customer_portal_access", CustomerPortalAccess);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Contact_custom_fields>("custom_fields", CustomFields);
             writer.WriteStringValue("custom_url", CustomUrl);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Email>("emails", Emails);

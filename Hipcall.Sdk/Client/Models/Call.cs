@@ -21,6 +21,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public DateTimeOffset? BridgedAt { get; set; }
         /// <summary>Call duration</summary>
         public int? CallDuration { get; set; }
+        /// <summary>The deal this call is linked to, or null when it is not linked toone. A call that only appears on a deal because its contact orcompany is on that deal is not linked. GET /api/v3/calls/{call_id}/dealreturns the deal itself, for a user who can see it. Set even whenthe deal is one the user cannot see: that endpoint then returns`deal: null` with empty `options` and `excluded_deal_ids`, andevery PUT on the call answers 404. Use that endpoint, not thisfield, to decide which deal choices to show.</summary>
+        public int? DealId { get; set; }
         /// <summary>There are three options.- `inbound`: If a client calls your phone number.- `outbound`: If a user calls a client or external number.- `internal`: If a user calls another user.</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.Call_direction? Direction { get; set; }
         /// <summary>Call ended at.</summary>
@@ -85,6 +87,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "answered_at", n => { AnsweredAt = n.GetDateTimeOffsetValue(); } },
                 { "bridged_at", n => { BridgedAt = n.GetDateTimeOffsetValue(); } },
                 { "call_duration", n => { CallDuration = n.GetIntValue(); } },
+                { "deal_id", n => { DealId = n.GetIntValue(); } },
                 { "direction", n => { Direction = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Call_direction>(); } },
                 { "ended_at", n => { EndedAt = n.GetDateTimeOffsetValue(); } },
                 { "first_touch_duration", n => { FirstTouchDuration = n.GetIntValue(); } },
@@ -109,6 +112,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteDateTimeOffsetValue("answered_at", AnsweredAt);
             writer.WriteDateTimeOffsetValue("bridged_at", BridgedAt);
             writer.WriteIntValue("call_duration", CallDuration);
+            writer.WriteIntValue("deal_id", DealId);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Call_direction>("direction", Direction);
             writer.WriteDateTimeOffsetValue("ended_at", EndedAt);
             writer.WriteIntValue("first_touch_duration", FirstTouchDuration);

@@ -15,6 +15,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>User ID to assign this company to</summary>
         public int? AssignToUserId { get; set; }
+        /// <summary>Billing info to write. Only the keys sent change; `null` clears it all. Checked before anything is written.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.BillingInput? Billing { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.BillingInput Billing { get; set; }
+#endif
         /// <summary>Custom field values to set, keyed by the definition `slug`.Only the slugs you send are touched; omitted fields keep their currentvalue. Send `null` to clear a field.An unknown slug, or the slug of an inactive definition, returns `422`with the offending slug under `errors.custom_fields` — nothing iswritten. Required definitions must be supplied on create. Discovervalid slugs via `GET /api/v3/companies/custom-fields`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,7 +67,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #endif
         /// <summary>Life cycle id, from `GET /api/v3/life-cycles`. Must belong to your account and not be deleted.</summary>
         public int? LifeCycleId { get; set; }
-        /// <summary>Company LinkedIn URL</summary>
+        /// <summary>A LinkedIn profile or page address (`/in/`, `/company/`, `/school/`, `/showcase/`), on contacts and companies alike. Stored as `https://www.linkedin.com/&lt;type&gt;/&lt;slug&gt;`: query parameters, trailing paths and the country subdomain are removed, the slug&apos;s letter case is kept. Short links (lnkd.in), posts and Sales Navigator addresses are rejected with 422.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LinkedinUrl { get; set; }
@@ -87,7 +95,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public int? SectorId { get; set; }
         /// <summary>Source id, from `GET /api/v3/sources`. Must belong to your account and not be deleted.</summary>
         public int? SourceId { get; set; }
-        /// <summary>Company website URL</summary>
+        /// <summary>The company&apos;s own website. `acme.com` is accepted and stored as `https://acme.com`. E-mail providers (gmail.com …), e-mail addresses, IP addresses and pages on social media or map sites are rejected with 422; a LinkedIn address goes in `linkedin_url`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WebsiteUrl { get; set; }
@@ -114,6 +122,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "assign_to_user_id", n => { AssignToUserId = n.GetIntValue(); } },
+                { "billing", n => { Billing = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.BillingInput>(global::Hipcall.Sdk.Deneme.Client.Models.BillingInput.CreateFromDiscriminatorValue); } },
                 { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.CompanyRequestSchema_custom_fields>(global::Hipcall.Sdk.Deneme.Client.Models.CompanyRequestSchema_custom_fields.CreateFromDiscriminatorValue); } },
                 { "custom_url", n => { CustomUrl = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -137,6 +146,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("assign_to_user_id", AssignToUserId);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.BillingInput>("billing", Billing);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.CompanyRequestSchema_custom_fields>("custom_fields", CustomFields);
             writer.WriteStringValue("custom_url", CustomUrl);
             writer.WriteStringValue("description", Description);

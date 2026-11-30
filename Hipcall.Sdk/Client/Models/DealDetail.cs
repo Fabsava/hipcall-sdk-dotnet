@@ -8,20 +8,52 @@ using System;
 namespace Hipcall.Sdk.Deneme.Client.Models
 {
     /// <summary>
-    /// A deal with its line items (GET /deals/:id); the line item fields only when the account uses products.
+    /// A deal with its line items (GET /deals/:id). `line_items` is empty and `amount_source` absent when the account does not use products.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DealDetail : global::Hipcall.Sdk.Deneme.Client.Models.Deal, IParsable
     {
         /// <summary>`line_items`: `amount` is the first-year value of the line items and cannot be edited by hand. `manual`: the deal has no line items. Present only when the account uses products. Added in November 2026.</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.DealDetail_amount_source? AmountSource { get; set; }
-        /// <summary>The deal&apos;s line items, in order. Present only when the account uses products. Added in November 2026.</summary>
+        /// <summary>Whether the customer&apos;s saved card is charged automatically for this deal on eachdue&apos;s last payment day. `null` when it was never turned on. Only the customer turnsit on (when saving a card while paying, or on their payment page); it cannot be setor changed through the API. Dues that fell due before it was turned on are nevercharged automatically. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay? AutoPay { get; private set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay AutoPay { get; private set; }
+#endif
+        /// <summary>The deal&apos;s payment state now (hipcall/hq#5177). `null` when the deal has no paymentschedule, is not won, or the account does not use payment schedules. Every deal webhookcarries it too, so a listener can act on `status` without another call. The statediagram, the events and a stop/resume recipe: «Unpaid dues» in the API guide.Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.DealCollection? Collection { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.DealCollection Collection { get; set; }
+#endif
+        /// <summary>The deal&apos;s line items, in order. Empty when the account does not use products. Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem>? LineItems { get; set; }
 #nullable restore
 #else
         public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem> LineItems { get; set; }
+#endif
+        /// <summary>A version of `line_items`: send it as `base_version` to `PUT /deals/{id}/line-items`, which refuses the change when the lines changed since. `null` when the account does not use products. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LineItemsVersion { get; set; }
+#nullable restore
+#else
+        public string LineItemsVersion { get; set; }
+#endif
+        /// <summary>The deal&apos;s unpaid dues, past and future, the earliest first (the full schedule: `GET /deals/{deal_id}/payment-schedule`). Empty when the account does not use payment schedules. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>? OpenPaymentDues { get; set; }
+#nullable restore
+#else
+        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue> OpenPaymentDues { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -42,7 +74,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "amount_source", n => { AmountSource = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealDetail_amount_source>(); } },
+                { "auto_pay", n => { AutoPay = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay>(global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay.CreateFromDiscriminatorValue); } },
+                { "collection", n => { Collection = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection>(global::Hipcall.Sdk.Deneme.Client.Models.DealCollection.CreateFromDiscriminatorValue); } },
                 { "line_items", n => { LineItems = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "line_items_version", n => { LineItemsVersion = n.GetStringValue(); } },
+                { "open_payment_dues", n => { OpenPaymentDues = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -54,7 +90,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealDetail_amount_source>("amount_source", AmountSource);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection>("collection", Collection);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem>("line_items", LineItems);
+            writer.WriteStringValue("line_items_version", LineItemsVersion);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>("open_payment_dues", OpenPaymentDues);
         }
     }
 }

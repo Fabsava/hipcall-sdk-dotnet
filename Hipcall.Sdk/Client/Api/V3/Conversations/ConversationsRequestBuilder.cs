@@ -47,7 +47,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Conversations
         {
         }
         /// <summary>
-        /// Lists conversations across the account&apos;s inboxes, with their channel, contact,assignment and status.Message bodies are not included — fetch them per conversation with`GET /api/v3/conversations/{conversation_id}/messages`.
+        /// Lists conversations across the account&apos;s inboxes, with their channel, contact,assignment and status.Only the conversations the token&apos;s user may see are listed: all of theaccount&apos;s with the *See all records* permission (or as the account owner),otherwise those assigned to the user. `show`, `update` and the messagesendpoints answer 404 for any other conversation.Message bodies are not included — fetch them per conversation with`GET /api/v3/conversations/{conversation_id}/messages`.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ConversationListResponseSchema"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Conversations
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.ConversationListResponseSchema>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.ConversationListResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists conversations across the account&apos;s inboxes, with their channel, contact,assignment and status.Message bodies are not included — fetch them per conversation with`GET /api/v3/conversations/{conversation_id}/messages`.
+        /// Lists conversations across the account&apos;s inboxes, with their channel, contact,assignment and status.Only the conversations the token&apos;s user may see are listed: all of theaccount&apos;s with the *See all records* permission (or as the account owner),otherwise those assigned to the user. `show`, `update` and the messagesendpoints answer 404 for any other conversation.Message bodies are not included — fetch them per conversation with`GET /api/v3/conversations/{conversation_id}/messages`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,7 +104,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Conversations
             return new global::Hipcall.Sdk.Deneme.Client.Api.V3.Conversations.ConversationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists conversations across the account&apos;s inboxes, with their channel, contact,assignment and status.Message bodies are not included — fetch them per conversation with`GET /api/v3/conversations/{conversation_id}/messages`.
+        /// Lists conversations across the account&apos;s inboxes, with their channel, contact,assignment and status.Only the conversations the token&apos;s user may see are listed: all of theaccount&apos;s with the *See all records* permission (or as the account owner),otherwise those assigned to the user. `show`, `update` and the messagesendpoints answer 404 for any other conversation.Message bodies are not included — fetch them per conversation with`GET /api/v3/conversations/{conversation_id}/messages`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ConversationsRequestBuilderGetQueryParameters 

@@ -17,7 +17,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>User ID to assign task to</summary>
         public int? AssignToUserId { get; set; }
-        /// <summary>Company IDs to associate with this task. When provided, replaces all existing company associations. Pass empty array to remove all companies.</summary>
+        /// <summary>Chooses the primary company. Alone, it promotes this company and keeps the previous primary as an associated company; null removes the primary role without unlinking anything. With company_ids, it must be one of them.</summary>
+        public int? CompanyId { get; set; }
+        /// <summary>The task&apos;s whole company set, primary included. When provided, replaces all existing company associations; the primary is kept while it is in the list, otherwise the first ID becomes the primary. Pass empty array to remove all companies.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? CompanyIds { get; set; }
@@ -25,7 +27,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public List<int?> CompanyIds { get; set; }
 #endif
-        /// <summary>Contact IDs to associate with this task. When provided, replaces all existing contact associations. Pass empty array to remove all contacts.</summary>
+        /// <summary>Chooses the primary contact. Alone, it promotes this contact and keeps the previous primary as an associated contact; null removes the primary role without unlinking anyone. With contact_ids, it must be one of them.</summary>
+        public int? ContactId { get; set; }
+        /// <summary>The task&apos;s whole contact set, primary included. When provided, replaces all existing contact associations; the primary is kept while it is in the list, otherwise the first ID becomes the primary. Pass empty array to remove all contacts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? ContactIds { get; set; }
@@ -33,7 +37,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public List<int?> ContactIds { get; set; }
 #endif
-        /// <summary>Deal IDs to associate with this task. When provided, replaces all existing deal associations. Pass empty array to remove all deals.</summary>
+        /// <summary>Chooses the primary deal. Alone, it promotes this deal and keeps the previous primary as an associated deal; null removes the primary role without unlinking anything. With deal_ids, it must be one of them.</summary>
+        public int? DealId { get; set; }
+        /// <summary>The task&apos;s whole deal set, primary included. When provided, replaces all existing deal associations; the primary is kept while it is in the list, otherwise the first ID becomes the primary. Pass empty array to remove all deals.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? DealIds { get; set; }
@@ -91,8 +97,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "assign_to_user_id", n => { AssignToUserId = n.GetIntValue(); } },
+                { "company_id", n => { CompanyId = n.GetIntValue(); } },
                 { "company_ids", n => { CompanyIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "contact_id", n => { ContactId = n.GetIntValue(); } },
                 { "contact_ids", n => { ContactIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "deal_id", n => { DealId = n.GetIntValue(); } },
                 { "deal_ids", n => { DealIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "done", n => { Done = n.GetBoolValue(); } },
@@ -110,8 +119,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("assign_to_user_id", AssignToUserId);
+            writer.WriteIntValue("company_id", CompanyId);
             writer.WriteCollectionOfPrimitiveValues<int?>("company_ids", CompanyIds);
+            writer.WriteIntValue("contact_id", ContactId);
             writer.WriteCollectionOfPrimitiveValues<int?>("contact_ids", ContactIds);
+            writer.WriteIntValue("deal_id", DealId);
             writer.WriteCollectionOfPrimitiveValues<int?>("deal_ids", DealIds);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("done", Done);

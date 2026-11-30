@@ -75,13 +75,14 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.UserResponse>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.UserResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a user&apos;s profile fields. Only the fields you send are changed; omittedfields are left untouched.This does not change the user&apos;s password, role or account membership — those areportal-only operations.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
+        /// Updates a user&apos;s profile fields. Only the fields you send are changed; omittedfields are left untouched.This does not change the user&apos;s password, role or account membership — those areportal-only operations.Any user may update themselves. Updating another user needs the`communication::settings` permission (the account owner always has it);without it the answer is `403`.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.UserResponse"/></returns>
         /// <param name="body">PUT body for updating a user</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.Unauthorized">When receiving a 401 status code</exception>
+        /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.Forbidden">When receiving a 403 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.NotFound">When receiving a 404 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.UnprocessableEntity">When receiving a 422 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.TooManyRequests">When receiving a 429 status code</exception>
@@ -99,6 +100,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::Hipcall.Sdk.Deneme.Client.Models.Unauthorized.CreateFromDiscriminatorValue },
+                { "403", global::Hipcall.Sdk.Deneme.Client.Models.Forbidden.CreateFromDiscriminatorValue },
                 { "404", global::Hipcall.Sdk.Deneme.Client.Models.NotFound.CreateFromDiscriminatorValue },
                 { "422", global::Hipcall.Sdk.Deneme.Client.Models.UnprocessableEntity.CreateFromDiscriminatorValue },
                 { "429", global::Hipcall.Sdk.Deneme.Client.Models.TooManyRequests.CreateFromDiscriminatorValue },
@@ -106,13 +108,14 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.UserResponse>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.UserResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a user&apos;s profile fields. Only the fields you send are changed; omittedfields are left untouched.This does not change the user&apos;s password, role or account membership — those areportal-only operations.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
+        /// Updates a user&apos;s profile fields. Only the fields you send are changed; omittedfields are left untouched.This does not change the user&apos;s password, role or account membership — those areportal-only operations.Any user may update themselves. Updating another user needs the`communication::settings` permission (the account owner always has it);without it the answer is `403`.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.UserResponse"/></returns>
         /// <param name="body">PUT body for updating a user</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.Unauthorized">When receiving a 401 status code</exception>
+        /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.Forbidden">When receiving a 403 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.NotFound">When receiving a 404 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.UnprocessableEntity">When receiving a 422 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.TooManyRequests">When receiving a 429 status code</exception>
@@ -130,6 +133,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::Hipcall.Sdk.Deneme.Client.Models.Unauthorized.CreateFromDiscriminatorValue },
+                { "403", global::Hipcall.Sdk.Deneme.Client.Models.Forbidden.CreateFromDiscriminatorValue },
                 { "404", global::Hipcall.Sdk.Deneme.Client.Models.NotFound.CreateFromDiscriminatorValue },
                 { "422", global::Hipcall.Sdk.Deneme.Client.Models.UnprocessableEntity.CreateFromDiscriminatorValue },
                 { "429", global::Hipcall.Sdk.Deneme.Client.Models.TooManyRequests.CreateFromDiscriminatorValue },
@@ -156,7 +160,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates a user&apos;s profile fields. Only the fields you send are changed; omittedfields are left untouched.This does not change the user&apos;s password, role or account membership — those areportal-only operations.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
+        /// Updates a user&apos;s profile fields. Only the fields you send are changed; omittedfields are left untouched.This does not change the user&apos;s password, role or account membership — those areportal-only operations.Any user may update themselves. Updating another user needs the`communication::settings` permission (the account owner always has it);without it the answer is `403`.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">PUT body for updating a user</param>
@@ -178,7 +182,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates a user&apos;s profile fields. Only the fields you send are changed; omittedfields are left untouched.This does not change the user&apos;s password, role or account membership — those areportal-only operations.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
+        /// Updates a user&apos;s profile fields. Only the fields you send are changed; omittedfields are left untouched.This does not change the user&apos;s password, role or account membership — those areportal-only operations.Any user may update themselves. Updating another user needs the`communication::settings` permission (the account owner always has it);without it the answer is `403`.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">PUT body for updating a user</param>

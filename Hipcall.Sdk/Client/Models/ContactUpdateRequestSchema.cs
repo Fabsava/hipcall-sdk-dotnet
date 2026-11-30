@@ -15,8 +15,18 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>User ID to assign this contact to</summary>
         public int? AssignToUserId { get; set; }
+        /// <summary>Billing info to write. Only the keys sent change; `null` clears it all. Checked before anything is written.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.BillingInput? Billing { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.BillingInput Billing { get; set; }
+#endif
         /// <summary>Company ID to associate this contact with</summary>
         public int? CompanyId { get; set; }
+        /// <summary>May sign in to the customer payment page with an e-mail code.Turning it on needs an e-mail address on the contact (422`errors.customer_portal_access: [&quot;no_email&quot;]` otherwise); turning it off ends thecontact&apos;s open sessions at once. Omit the key to leave it unchanged.</summary>
+        public bool? CustomerPortalAccess { get; set; }
         /// <summary>Custom field values to set, keyed by the definition `slug`.Only the slugs you send are touched; omitted fields keep their currentvalue. Send `null` to clear a field.An unknown slug, or the slug of an inactive definition, returns `422`with the offending slug under `errors.custom_fields` — nothing iswritten. `required` is not enforced on update, so a record thatpredates the field stays editable. Discover valid slugs via`GET /api/v3/contacts/custom-fields`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +77,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #endif
         /// <summary>Life cycle id, from `GET /api/v3/life-cycles`. Send `null` to clear; omit the key to leave unchanged.</summary>
         public int? LifeCycleId { get; set; }
-        /// <summary>Contact LinkedIn URL</summary>
+        /// <summary>A LinkedIn profile or page address (`/in/`, `/company/`, `/school/`, `/showcase/`), on contacts and companies alike. Stored as `https://www.linkedin.com/&lt;type&gt;/&lt;slug&gt;`: query parameters, trailing paths and the country subdomain are removed, the slug&apos;s letter case is kept. Short links (lnkd.in), posts and Sales Navigator addresses are rejected with 422.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LinkedinUrl { get; set; }
@@ -98,9 +108,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "assign_to_user_id", n => { AssignToUserId = n.GetIntValue(); } },
+                { "billing", n => { Billing = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.BillingInput>(global::Hipcall.Sdk.Deneme.Client.Models.BillingInput.CreateFromDiscriminatorValue); } },
                 { "company_id", n => { CompanyId = n.GetIntValue(); } },
                 { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ContactUpdateRequestSchema_custom_fields>(global::Hipcall.Sdk.Deneme.Client.Models.ContactUpdateRequestSchema_custom_fields.CreateFromDiscriminatorValue); } },
                 { "custom_url", n => { CustomUrl = n.GetStringValue(); } },
+                { "customer_portal_access", n => { CustomerPortalAccess = n.GetBoolValue(); } },
                 { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ContactUpdateRequestSchema.ContactUpdateRequestSchema_external_id>(global::Hipcall.Sdk.Deneme.Client.Models.ContactUpdateRequestSchema.ContactUpdateRequestSchema_external_id.CreateFromDiscriminatorValue); } },
                 { "first_name", n => { FirstName = n.GetStringValue(); } },
                 { "job_title", n => { JobTitle = n.GetStringValue(); } },
@@ -119,7 +131,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("assign_to_user_id", AssignToUserId);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.BillingInput>("billing", Billing);
             writer.WriteIntValue("company_id", CompanyId);
+            writer.WriteBoolValue("customer_portal_access", CustomerPortalAccess);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ContactUpdateRequestSchema_custom_fields>("custom_fields", CustomFields);
             writer.WriteStringValue("custom_url", CustomUrl);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ContactUpdateRequestSchema.ContactUpdateRequestSchema_external_id>("external_id", ExternalId);

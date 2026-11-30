@@ -34,13 +34,14 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item.Call
         {
         }
         /// <summary>
-        /// Starts an outbound call from the given user&apos;s registered device.Hipcall first rings the user&apos;s own device; when they answer, it dials thedestination number and bridges the two legs. The call therefore begins as aninbound ring on the agent&apos;s handset, not as a ringing destination.Responds as soon as the call has been queued with the telephony layer — a `201`means the call was accepted, not that the destination answered. Use the callendpoints or webhooks to observe the outcome.
+        /// Starts an outbound call from the given user&apos;s registered device.Hipcall first rings the user&apos;s own device; when they answer, it dials thedestination number and bridges the two legs. The call therefore begins as aninbound ring on the agent&apos;s handset, not as a ringing destination.Responds as soon as the call has been queued with the telephony layer — a `201`means the call was accepted, not that the destination answered. Use the callendpoints or webhooks to observe the outcome.Any user may call from their own device. Calling from another user&apos;s deviceneeds the `communication::settings` permission (the account owner always hasit); without it the answer is `403`.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.OutboundCallUser"/></returns>
         /// <param name="body">POST body for starting an outbound calland bridge to user</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.Unauthorized">When receiving a 401 status code</exception>
+        /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.Forbidden">When receiving a 403 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.NotFound">When receiving a 404 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.UnprocessableEntity">When receiving a 422 status code</exception>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.TooManyRequests">When receiving a 429 status code</exception>
@@ -58,6 +59,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item.Call
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::Hipcall.Sdk.Deneme.Client.Models.Unauthorized.CreateFromDiscriminatorValue },
+                { "403", global::Hipcall.Sdk.Deneme.Client.Models.Forbidden.CreateFromDiscriminatorValue },
                 { "404", global::Hipcall.Sdk.Deneme.Client.Models.NotFound.CreateFromDiscriminatorValue },
                 { "422", global::Hipcall.Sdk.Deneme.Client.Models.UnprocessableEntity.CreateFromDiscriminatorValue },
                 { "429", global::Hipcall.Sdk.Deneme.Client.Models.TooManyRequests.CreateFromDiscriminatorValue },
@@ -65,7 +67,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Users.Item.Call
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.OutboundCallUser>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.OutboundCallUser.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Starts an outbound call from the given user&apos;s registered device.Hipcall first rings the user&apos;s own device; when they answer, it dials thedestination number and bridges the two legs. The call therefore begins as aninbound ring on the agent&apos;s handset, not as a ringing destination.Responds as soon as the call has been queued with the telephony layer — a `201`means the call was accepted, not that the destination answered. Use the callendpoints or webhooks to observe the outcome.
+        /// Starts an outbound call from the given user&apos;s registered device.Hipcall first rings the user&apos;s own device; when they answer, it dials thedestination number and bridges the two legs. The call therefore begins as aninbound ring on the agent&apos;s handset, not as a ringing destination.Responds as soon as the call has been queued with the telephony layer — a `201`means the call was accepted, not that the destination answered. Use the callendpoints or webhooks to observe the outcome.Any user may call from their own device. Calling from another user&apos;s deviceneeds the `communication::settings` permission (the account owner always hasit); without it the answer is `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">POST body for starting an outbound calland bridge to user</param>

@@ -23,7 +23,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>URL-safe article identifier.</summary>
+        /// <summary>Decorative, derived from the title; changes when the title changes. Identify the article by uuid.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Slug { get; set; }

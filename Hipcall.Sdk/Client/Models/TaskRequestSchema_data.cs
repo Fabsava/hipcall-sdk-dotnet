@@ -17,6 +17,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public int? AssignToUserId { get; set; }
         /// <summary>Assign the task to the owner of the first associated contact, company or deal.</summary>
         public bool? AutoAssignToUser { get; set; }
+        /// <summary>Primary company ID. If omitted, the first of company_ids becomes the primary company.</summary>
+        public int? CompanyId { get; set; }
         /// <summary>Company IDs to associate with this task.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -25,6 +27,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public List<int?> CompanyIds { get; set; }
 #endif
+        /// <summary>Primary contact ID. If omitted, the first of contact_ids becomes the primary contact.</summary>
+        public int? ContactId { get; set; }
         /// <summary>Contact IDs to associate with this task.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,6 +37,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public List<int?> ContactIds { get; set; }
 #endif
+        /// <summary>Primary deal ID. If omitted, the first of deal_ids becomes the primary deal.</summary>
+        public int? DealId { get; set; }
         /// <summary>Deal IDs to associate with this task.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,8 +89,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "assign_to_user_id", n => { AssignToUserId = n.GetIntValue(); } },
                 { "auto_assign_to_user", n => { AutoAssignToUser = n.GetBoolValue(); } },
+                { "company_id", n => { CompanyId = n.GetIntValue(); } },
                 { "company_ids", n => { CompanyIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "contact_id", n => { ContactId = n.GetIntValue(); } },
                 { "contact_ids", n => { ContactIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "deal_id", n => { DealId = n.GetIntValue(); } },
                 { "deal_ids", n => { DealIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "due_date", n => { DueDate = n.GetDateTimeOffsetValue(); } },
@@ -102,8 +111,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("assign_to_user_id", AssignToUserId);
             writer.WriteBoolValue("auto_assign_to_user", AutoAssignToUser);
+            writer.WriteIntValue("company_id", CompanyId);
             writer.WriteCollectionOfPrimitiveValues<int?>("company_ids", CompanyIds);
+            writer.WriteIntValue("contact_id", ContactId);
             writer.WriteCollectionOfPrimitiveValues<int?>("contact_ids", ContactIds);
+            writer.WriteIntValue("deal_id", DealId);
             writer.WriteCollectionOfPrimitiveValues<int?>("deal_ids", DealIds);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("due_date", DueDate);

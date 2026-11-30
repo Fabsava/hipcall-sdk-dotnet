@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -19,6 +20,66 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public double? Amount { get; set; }
         /// <summary>Annual recurring revenue: 12 × `mrr`. `null` when the deal has no recurring line item. Present only when the account uses products. Added in November 2026.</summary>
         public double? Arr { get; set; }
+        /// <summary>The account executive who owns the deal, `{id, full_name, email}`; `null` when unassigned. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_assigned_user? AssignedUser { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_assigned_user AssignedUser { get; set; }
+#endif
+        /// <summary>Why the customer left (a `churn` or a `downgrade`), from the pipeline&apos;s churn reasons; `null` when none was chosen. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_churn_reason? ChurnReason { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_churn_reason ChurnReason { get; set; }
+#endif
+        /// <summary>The primary company (`company_id`), `{id, name}`. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_company? Company { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_company Company { get; set; }
+#endif
+        /// <summary>The deal&apos;s primary company. Also the first ID in `company_ids`. `null` when the deal has no primary company; its linked companies are then all in `company_ids`. Added in November 2026.</summary>
+        public int? CompanyId { get; set; }
+        /// <summary>Every company linked to the deal, including the primary company: `company_id` first, then the other companies by ID. Empty when the deal has no company. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? CompanyIds { get; set; }
+#nullable restore
+#else
+        public List<int?> CompanyIds { get; set; }
+#endif
+        /// <summary>The primary contact (`contact_id`), `{id, name}` with the contact&apos;s full name. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_contact? Contact { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_contact Contact { get; set; }
+#endif
+        /// <summary>The deal&apos;s primary contact. Also the first ID in `contact_ids`. `null` when the deal has no primary contact; its linked contacts are then all in `contact_ids`. Added in November 2026.</summary>
+        public int? ContactId { get; set; }
+        /// <summary>Every contact linked to the deal, including the primary contact: `contact_id` first, then the other contacts by ID. Empty when the deal has no contact. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? ContactIds { get; set; }
+#nullable restore
+#else
+        public List<int?> ContactIds { get; set; }
+#endif
+        /// <summary>When the deal was created, UTC, like `won_at`. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CreatedAt { get; set; }
+#nullable restore
+#else
+        public string CreatedAt { get; set; }
+#endif
         /// <summary>ISO-4217 code of `amount`, e.g. `USD`. Added in October 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -27,8 +88,54 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public string Currency { get; set; }
 #endif
+        /// <summary>Deal custom field values keyed by the definition `slug`, one key per activedefinition; `null` when the deal has no value. Dates are `YYYY-MM-DD`,date-times ISO 8601 in UTC, decimals strings, multi-select fields an array ofstrings. Discover the slugs via `GET /api/v3/deals/custom-fields`. Added inNovember 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_custom_fields? CustomFields { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_custom_fields CustomFields { get; set; }
+#endif
+        /// <summary>For a `churn` only: `requested` (the customer asked) or `payment_failed`. An outcome, not a reason. Added in November 2026.</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_cause? EndCause { get; set; }
+        /// <summary>Who recorded the subscription&apos;s end, `{id, full_name, email}`; `null` without an end or when the system wrote it. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user? EndedByUser { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user EndedByUser { get; set; }
+#endif
+        /// <summary>The last day of a won deal&apos;s subscription; `null` while it has no end. The deal stays `won`: it counts as an active subscription up to and including this day. Added in November 2026.</summary>
+        public Date? EndedOn { get; set; }
+        /// <summary>How the subscription ends: `churn` (the customer leaves), or replaced by a `downgrade`, an `upgrade` or a `renewal`. `null` without an end. Added in November 2026.</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_kind? EndKind { get; set; }
+        /// <summary>The deal in `end_source_deal_id`, `{id, name}`; `null` whenever `end_source_deal_id` is. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_source_deal? EndSourceDeal { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_source_deal EndSourceDeal { get; set; }
+#endif
+        /// <summary>The deal that wrote this end: the won renewal, upgrade or downgrade, or the deal an upsell ended with. `null` for an end recorded by hand. Added in November 2026.</summary>
+        public int? EndSourceDealId { get; set; }
+        /// <summary>Whether the whole deal is left out of the partner&apos;s report and commission. Present only while the partner programme is on. Added in November 2026.</summary>
+        public bool? ExcludedFromPartner { get; set; }
+        /// <summary>The day the deal is expected to close, for forecasts. Added in November 2026.</summary>
+        public Date? ExpectedCloseOn { get; set; }
+        /// <summary>Your own identifier for this deal, unique per account; `null` when not set. Set it with `PATCH /deals/{id}`, find a deal by it with `?external_id[eq]=`. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalId { get; set; }
+#nullable restore
+#else
+        public string ExternalId { get; set; }
+#endif
         /// <summary>ID</summary>
         public int? Id { get; set; }
+        /// <summary>`new_business` (a new customer or need), `renewal` (the next term of an earlier deal), `upsell` (more for an existing customer), `upgrade` or `downgrade` (a bigger or smaller package in place of an existing subscription). Added in November 2026.</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_kind? Kind { get; set; }
         /// <summary>When the deal was lost</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -36,6 +143,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #nullable restore
 #else
         public string LostAt { get; set; }
+#endif
+        /// <summary>Why the deal was lost, from the pipeline&apos;s lost reasons, `{id, name}`; `null` when none was chosen. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_lost_reason? LostReason { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_lost_reason LostReason { get; set; }
 #endif
         /// <summary>Monthly recurring revenue of the deal&apos;s recurring line items, net, in `currency`. `null` when the deal has no recurring line item. Present only when the account uses products. Added in November 2026.</summary>
         public double? Mrr { get; set; }
@@ -47,8 +162,70 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>The partner in `partner_id`, `{id, name}` with the partner company&apos;s name. Present only while the account&apos;s partner programme is on. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner? Partner { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner Partner { get; set; }
+#endif
+        /// <summary>The partner this deal is attributed to. Present only while the account&apos;s partner programme is on. Added in November 2026.</summary>
+        public int? PartnerId { get; set; }
+        /// <summary>The deal&apos;s pipeline, `{id, name}`. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_pipeline? Pipeline { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_pipeline Pipeline { get; set; }
+#endif
+        /// <summary>The pipeline the deal&apos;s stage belongs to. Added in November 2026.</summary>
+        public int? PipelineId { get; set; }
+        /// <summary>The deal in `previous_deal_id`, `{id, name}`; `null` whenever `previous_deal_id` is. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_previous_deal? PreviousDeal { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_previous_deal PreviousDeal { get; set; }
+#endif
+        /// <summary>The deal this one renews (`renewal`), grows (`upsell`) or replaces (`upgrade`, `downgrade`). Always `null` for `new_business`; also `null` when that deal was deleted or you cannot view it. Added in November 2026.</summary>
+        public int? PreviousDealId { get; set; }
+        /// <summary>Whether the quote page takes the first payment and accepts the quote with it. Set it with `PATCH /deals/{id}`. Added in November 2026.</summary>
+        public bool? QuotePaymentEnabled { get; set; }
+        /// <summary>The sales development representative on the deal, `{id, full_name, email}`; `null` when none. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_sdr_user? SdrUser { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_sdr_user SdrUser { get; set; }
+#endif
+        /// <summary>The day the customer starts using the service. A recurring line item without a start date counts its term from it. Added in November 2026.</summary>
+        public Date? ServiceStartsOn { get; set; }
+        /// <summary>Whether the partner can see this deal in their portal. Present only while the partner programme is on. Added in November 2026.</summary>
+        public bool? SharedWithPartner { get; set; }
+        /// <summary>The deal&apos;s pipeline stage, `{id, name}`. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_stage? Stage { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Deal_stage Stage { get; set; }
+#endif
+        /// <summary>The deal&apos;s pipeline stage. Added in November 2026.</summary>
+        public int? StageId { get; set; }
         /// <summary>State</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.Deal_state? State { get; set; }
+        /// <summary>When the deal last changed, UTC, like `won_at`. Added in November 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? UpdatedAt { get; set; }
+#nullable restore
+#else
+        public string UpdatedAt { get; set; }
+#endif
         /// <summary>When the deal was won</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,12 +261,46 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "arr", n => { Arr = n.GetDoubleValue(); } },
+                { "assigned_user", n => { AssignedUser = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_assigned_user>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_assigned_user.CreateFromDiscriminatorValue); } },
+                { "churn_reason", n => { ChurnReason = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_churn_reason>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_churn_reason.CreateFromDiscriminatorValue); } },
+                { "company", n => { Company = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_company>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_company.CreateFromDiscriminatorValue); } },
+                { "company_id", n => { CompanyId = n.GetIntValue(); } },
+                { "company_ids", n => { CompanyIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "contact", n => { Contact = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_contact>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_contact.CreateFromDiscriminatorValue); } },
+                { "contact_id", n => { ContactId = n.GetIntValue(); } },
+                { "contact_ids", n => { ContactIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
+                { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_custom_fields>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_custom_fields.CreateFromDiscriminatorValue); } },
+                { "end_cause", n => { EndCause = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_cause>(); } },
+                { "end_kind", n => { EndKind = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_kind>(); } },
+                { "end_source_deal", n => { EndSourceDeal = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_source_deal>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_source_deal.CreateFromDiscriminatorValue); } },
+                { "end_source_deal_id", n => { EndSourceDealId = n.GetIntValue(); } },
+                { "ended_by_user", n => { EndedByUser = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user.CreateFromDiscriminatorValue); } },
+                { "ended_on", n => { EndedOn = n.GetDateValue(); } },
+                { "excluded_from_partner", n => { ExcludedFromPartner = n.GetBoolValue(); } },
+                { "expected_close_on", n => { ExpectedCloseOn = n.GetDateValue(); } },
+                { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_kind>(); } },
                 { "lost_at", n => { LostAt = n.GetStringValue(); } },
+                { "lost_reason", n => { LostReason = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_lost_reason>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_lost_reason.CreateFromDiscriminatorValue); } },
                 { "mrr", n => { Mrr = n.GetDoubleValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "partner", n => { Partner = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner.CreateFromDiscriminatorValue); } },
+                { "partner_id", n => { PartnerId = n.GetIntValue(); } },
+                { "pipeline", n => { Pipeline = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_pipeline>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_pipeline.CreateFromDiscriminatorValue); } },
+                { "pipeline_id", n => { PipelineId = n.GetIntValue(); } },
+                { "previous_deal", n => { PreviousDeal = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_previous_deal>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_previous_deal.CreateFromDiscriminatorValue); } },
+                { "previous_deal_id", n => { PreviousDealId = n.GetIntValue(); } },
+                { "quote_payment_enabled", n => { QuotePaymentEnabled = n.GetBoolValue(); } },
+                { "sdr_user", n => { SdrUser = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_sdr_user>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_sdr_user.CreateFromDiscriminatorValue); } },
+                { "service_starts_on", n => { ServiceStartsOn = n.GetDateValue(); } },
+                { "shared_with_partner", n => { SharedWithPartner = n.GetBoolValue(); } },
+                { "stage", n => { Stage = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_stage>(global::Hipcall.Sdk.Deneme.Client.Models.Deal_stage.CreateFromDiscriminatorValue); } },
+                { "stage_id", n => { StageId = n.GetIntValue(); } },
                 { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_state>(); } },
+                { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
                 { "won_at", n => { WonAt = n.GetStringValue(); } },
             };
         }
@@ -102,12 +313,46 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteDoubleValue("arr", Arr);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_assigned_user>("assigned_user", AssignedUser);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_churn_reason>("churn_reason", ChurnReason);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_company>("company", Company);
+            writer.WriteIntValue("company_id", CompanyId);
+            writer.WriteCollectionOfPrimitiveValues<int?>("company_ids", CompanyIds);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_contact>("contact", Contact);
+            writer.WriteIntValue("contact_id", ContactId);
+            writer.WriteCollectionOfPrimitiveValues<int?>("contact_ids", ContactIds);
+            writer.WriteStringValue("created_at", CreatedAt);
             writer.WriteStringValue("currency", Currency);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_custom_fields>("custom_fields", CustomFields);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_cause>("end_cause", EndCause);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user>("ended_by_user", EndedByUser);
+            writer.WriteDateValue("ended_on", EndedOn);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_kind>("end_kind", EndKind);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_end_source_deal>("end_source_deal", EndSourceDeal);
+            writer.WriteIntValue("end_source_deal_id", EndSourceDealId);
+            writer.WriteBoolValue("excluded_from_partner", ExcludedFromPartner);
+            writer.WriteDateValue("expected_close_on", ExpectedCloseOn);
+            writer.WriteStringValue("external_id", ExternalId);
             writer.WriteIntValue("id", Id);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_kind>("kind", Kind);
             writer.WriteStringValue("lost_at", LostAt);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_lost_reason>("lost_reason", LostReason);
             writer.WriteDoubleValue("mrr", Mrr);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner>("partner", Partner);
+            writer.WriteIntValue("partner_id", PartnerId);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_pipeline>("pipeline", Pipeline);
+            writer.WriteIntValue("pipeline_id", PipelineId);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_previous_deal>("previous_deal", PreviousDeal);
+            writer.WriteIntValue("previous_deal_id", PreviousDealId);
+            writer.WriteBoolValue("quote_payment_enabled", QuotePaymentEnabled);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_sdr_user>("sdr_user", SdrUser);
+            writer.WriteDateValue("service_starts_on", ServiceStartsOn);
+            writer.WriteBoolValue("shared_with_partner", SharedWithPartner);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_stage>("stage", Stage);
+            writer.WriteIntValue("stage_id", StageId);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Deal_state>("state", State);
+            writer.WriteStringValue("updated_at", UpdatedAt);
             writer.WriteStringValue("won_at", WonAt);
             writer.WriteAdditionalData(AdditionalData);
         }

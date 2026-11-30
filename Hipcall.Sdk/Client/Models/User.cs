@@ -78,10 +78,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>phone_countries</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? PhoneCountries { get; set; }
+        public List<string>? PhoneCountries { get; set; }
 #nullable restore
 #else
-        public string PhoneCountries { get; set; }
+        public List<string> PhoneCountries { get; set; }
 #endif
         /// <summary>phone_prefix</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -123,6 +123,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public DateTimeOffset? StateChangedAt { get; set; }
         /// <summary>suspended</summary>
         public bool? Suspended { get; set; }
+        /// <summary>Active teams the user is a member of, sorted by name. Only `id` and `name` are included; read the full team with `GET /api/v3/teams/{id}`. Empty when the user is in no active team.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Hipcall.Sdk.Deneme.Client.Models.User_teams>? Teams { get; set; }
+#nullable restore
+#else
+        public List<global::Hipcall.Sdk.Deneme.Client.Models.User_teams> Teams { get; set; }
+#endif
         /// <summary>timezone</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -177,7 +185,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "last_name", n => { LastName = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
                 { "owner", n => { Owner = n.GetBoolValue(); } },
-                { "phone_countries", n => { PhoneCountries = n.GetStringValue(); } },
+                { "phone_countries", n => { PhoneCountries = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "phone_prefix", n => { PhonePrefix = n.GetStringValue(); } },
                 { "redirect", n => { Redirect = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.User_redirect>(); } },
                 { "redirect_number", n => { RedirectNumber = n.GetStringValue(); } },
@@ -186,6 +194,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "state", n => { State = n.GetStringValue(); } },
                 { "state_changed_at", n => { StateChangedAt = n.GetDateTimeOffsetValue(); } },
                 { "suspended", n => { Suspended = n.GetBoolValue(); } },
+                { "teams", n => { Teams = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.User_teams>(global::Hipcall.Sdk.Deneme.Client.Models.User_teams.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "timezone", n => { Timezone = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "voicemail", n => { Voicemail = n.GetBoolValue(); } },
@@ -208,7 +217,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteStringValue("last_name", LastName);
             writer.WriteStringValue("locale", Locale);
             writer.WriteBoolValue("owner", Owner);
-            writer.WriteStringValue("phone_countries", PhoneCountries);
+            writer.WriteCollectionOfPrimitiveValues<string>("phone_countries", PhoneCountries);
             writer.WriteStringValue("phone_prefix", PhonePrefix);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.User_redirect>("redirect", Redirect);
             writer.WriteStringValue("redirect_number", RedirectNumber);
@@ -217,6 +226,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteStringValue("state", State);
             writer.WriteDateTimeOffsetValue("state_changed_at", StateChangedAt);
             writer.WriteBoolValue("suspended", Suspended);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.User_teams>("teams", Teams);
             writer.WriteStringValue("timezone", Timezone);
             writer.WriteStringValue("title", Title);
             writer.WriteBoolValue("voicemail", Voicemail);

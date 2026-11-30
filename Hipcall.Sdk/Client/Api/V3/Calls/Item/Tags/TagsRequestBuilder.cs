@@ -47,7 +47,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Tags
         {
         }
         /// <summary>
-        /// Lists the tags attached to one call record.These are references into the account tag vocabulary — see `GET /api/v3/tags` forthe full list and the ids to use when attaching a new one.
+        /// Lists the tags attached to one call record.These are references into the account tag vocabulary — see `GET /api/v3/tags` forthe full list and the ids to use when attaching a new one.A call the token&apos;s user may not see answers 404, like one that does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.TagListResponseSchema"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -107,7 +107,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Tags
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.TagResponse>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.TagResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the tags attached to one call record.These are references into the account tag vocabulary — see `GET /api/v3/tags` forthe full list and the ids to use when attaching a new one.
+        /// Lists the tags attached to one call record.These are references into the account tag vocabulary — see `GET /api/v3/tags` forthe full list and the ids to use when attaching a new one.A call the token&apos;s user may not see answers 404, like one that does not exist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -157,7 +157,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Tags
             return new global::Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Tags.TagsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the tags attached to one call record.These are references into the account tag vocabulary — see `GET /api/v3/tags` forthe full list and the ids to use when attaching a new one.
+        /// Lists the tags attached to one call record.These are references into the account tag vocabulary — see `GET /api/v3/tags` forthe full list and the ids to use when attaching a new one.A call the token&apos;s user may not see answers 404, like one that does not exist.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TagsRequestBuilderGetQueryParameters 

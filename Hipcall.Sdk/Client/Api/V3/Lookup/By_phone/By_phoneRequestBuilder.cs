@@ -96,7 +96,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Lookup.By_phone
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class By_phoneRequestBuilderGetQueryParameters 
         {
-            /// <summary>Phone number in E.164 format (leading + optional, will be added if missing).</summary>
+            /// <summary>Phone number. E.164 (`+905321112233`, with the plus URL-encoded as `%2B`) is matched as is, a national number (`0532 111 22 33`) is read in the API user&apos;s phone country, and bare international digits (`905321112233`) work too.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("number")]

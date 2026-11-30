@@ -15,6 +15,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Billing info shown on the customer payment page and copied onto receipts. `null` when none is filled in.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.Billing? Billing { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.Billing Billing { get; set; }
+#endif
         /// <summary>Associated contacts</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,8 +69,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute LifeCycle { get; set; }
 #endif
-        /// <summary>Linkedin URL</summary>
-        public int? LinkedinUrl { get; set; }
+        /// <summary>LinkedIn URL</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LinkedinUrl { get; set; }
+#nullable restore
+#else
+        public string LinkedinUrl { get; set; }
+#endif
         /// <summary>Name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -104,7 +118,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public global::Hipcall.Sdk.Deneme.Client.Models.Company_user User { get; set; }
 #endif
         /// <summary>Website URL</summary>
-        public int? WebsiteUrl { get; set; }
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WebsiteUrl { get; set; }
+#nullable restore
+#else
+        public string WebsiteUrl { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Company"/> and sets the default values.
         /// </summary>
@@ -130,6 +150,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "billing", n => { Billing = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Billing>(global::Hipcall.Sdk.Deneme.Client.Models.Billing.CreateFromDiscriminatorValue); } },
                 { "contacts", n => { Contacts = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Company_contacts>(global::Hipcall.Sdk.Deneme.Client.Models.Company_contacts.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Company_custom_fields>(global::Hipcall.Sdk.Deneme.Client.Models.Company_custom_fields.CreateFromDiscriminatorValue); } },
                 { "custom_url", n => { CustomUrl = n.GetIntValue(); } },
@@ -138,13 +159,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "life_cycle", n => { LifeCycle = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute>(global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute.CreateFromDiscriminatorValue); } },
-                { "linkedin_url", n => { LinkedinUrl = n.GetIntValue(); } },
+                { "linkedin_url", n => { LinkedinUrl = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "phones", n => { Phones = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Phone>(global::Hipcall.Sdk.Deneme.Client.Models.Phone.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "sector", n => { Sector = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute>(global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute>(global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute.CreateFromDiscriminatorValue); } },
                 { "user", n => { User = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Company_user>(global::Hipcall.Sdk.Deneme.Client.Models.Company_user.CreateFromDiscriminatorValue); } },
-                { "website_url", n => { WebsiteUrl = n.GetIntValue(); } },
+                { "website_url", n => { WebsiteUrl = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -154,6 +175,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Billing>("billing", Billing);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Company_contacts>("contacts", Contacts);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Company_custom_fields>("custom_fields", CustomFields);
             writer.WriteIntValue("custom_url", CustomUrl);
@@ -162,13 +184,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteStringValue("external_id", ExternalId);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute>("life_cycle", LifeCycle);
-            writer.WriteIntValue("linkedin_url", LinkedinUrl);
+            writer.WriteStringValue("linkedin_url", LinkedinUrl);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Phone>("phones", Phones);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute>("sector", Sector);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NamedAttribute>("source", Source);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Company_user>("user", User);
-            writer.WriteIntValue("website_url", WebsiteUrl);
+            writer.WriteStringValue("website_url", WebsiteUrl);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

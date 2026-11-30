@@ -17,7 +17,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Assigned user ID</summary>
         public int? AssignToUserId { get; set; }
-        /// <summary>Associated companies (if any)</summary>
+        /// <summary>Associated companies (if any), the primary company first</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Hipcall.Sdk.Deneme.Client.Models.Company>? Companies { get; set; }
@@ -25,7 +25,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public List<global::Hipcall.Sdk.Deneme.Client.Models.Company> Companies { get; set; }
 #endif
-        /// <summary>Associated contacts (if any)</summary>
+        /// <summary>Primary company ID (also first in companies)</summary>
+        public int? CompanyId { get; set; }
+        /// <summary>Primary contact ID (also first in contacts)</summary>
+        public int? ContactId { get; set; }
+        /// <summary>Associated contacts (if any), the primary contact first</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Hipcall.Sdk.Deneme.Client.Models.Contact>? Contacts { get; set; }
@@ -33,6 +37,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public List<global::Hipcall.Sdk.Deneme.Client.Models.Contact> Contacts { get; set; }
 #endif
+        /// <summary>Primary deal ID</summary>
+        public int? DealId { get; set; }
         /// <summary>Description</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,7 +92,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "assign_to_user_id", n => { AssignToUserId = n.GetIntValue(); } },
                 { "companies", n => { Companies = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Company>(global::Hipcall.Sdk.Deneme.Client.Models.Company.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "company_id", n => { CompanyId = n.GetIntValue(); } },
+                { "contact_id", n => { ContactId = n.GetIntValue(); } },
                 { "contacts", n => { Contacts = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Contact>(global::Hipcall.Sdk.Deneme.Client.Models.Contact.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "deal_id", n => { DealId = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "done", n => { Done = n.GetBoolValue(); } },
                 { "done_at", n => { DoneAt = n.GetDateTimeOffsetValue(); } },
@@ -105,7 +114,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("assign_to_user_id", AssignToUserId);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Company>("companies", Companies);
+            writer.WriteIntValue("company_id", CompanyId);
+            writer.WriteIntValue("contact_id", ContactId);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Contact>("contacts", Contacts);
+            writer.WriteIntValue("deal_id", DealId);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("done", Done);
             writer.WriteDateTimeOffsetValue("done_at", DoneAt);

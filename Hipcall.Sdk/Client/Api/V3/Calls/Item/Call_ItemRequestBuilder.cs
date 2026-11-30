@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Cards;
 using Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Comments;
+using Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Deal;
 using Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Disposition;
 using Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Tags;
 using Hipcall.Sdk.Deneme.Client.Models;
@@ -30,6 +31,11 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item
         public global::Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Comments.CommentsRequestBuilder Comments
         {
             get => new global::Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Comments.CommentsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The deal property</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Deal.DealRequestBuilder Deal
+        {
+            get => new global::Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Deal.DealRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The disposition property</summary>
         public global::Hipcall.Sdk.Deneme.Client.Api.V3.Calls.Item.Disposition.DispositionRequestBuilder Disposition

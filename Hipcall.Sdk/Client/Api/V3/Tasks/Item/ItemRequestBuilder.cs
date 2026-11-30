@@ -46,7 +46,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks.Item
         {
         }
         /// <summary>
-        /// Returns one task by its numeric id, including its assignee, due date, status andthe contact or company it relates to.
+        /// Returns one task by its numeric id, including its assignee, due date, status andthe contact or company it relates to.A task the token&apos;s user may not see answers 404, like one that does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -75,7 +75,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks.Item
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a task.Only the fields present in the request body are written; omitted fields keep theircurrent value. Completing a task is an update to its status, not a separateendpoint, and there is no delete endpoint — a task is closed, never removed.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
+        /// Updates a task.Only the fields present in the request body are written; omitted fields keep theircurrent value. Completing a task is an update to its status, not a separateendpoint, and there is no delete endpoint — a task is closed, never removed.A deal the token&apos;s user may not see cannot be newly linked (422); one alreadylinked to the task may be kept or made the primary.A task the token&apos;s user may not see answers 404, like one that does not exist.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse"/></returns>
         /// <param name="body">Update task request parameters</param>
@@ -106,7 +106,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks.Item
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates a task.Only the fields present in the request body are written; omitted fields keep theircurrent value. Completing a task is an update to its status, not a separateendpoint, and there is no delete endpoint — a task is closed, never removed.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
+        /// Updates a task.Only the fields present in the request body are written; omitted fields keep theircurrent value. Completing a task is an update to its status, not a separateendpoint, and there is no delete endpoint — a task is closed, never removed.A deal the token&apos;s user may not see cannot be newly linked (422); one alreadylinked to the task may be kept or made the primary.A task the token&apos;s user may not see answers 404, like one that does not exist.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse"/></returns>
         /// <param name="body">Update task request parameters</param>
@@ -137,7 +137,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks.Item
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.TaskResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one task by its numeric id, including its assignee, due date, status andthe contact or company it relates to.
+        /// Returns one task by its numeric id, including its assignee, due date, status andthe contact or company it relates to.A task the token&apos;s user may not see answers 404, like one that does not exist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,7 +156,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates a task.Only the fields present in the request body are written; omitted fields keep theircurrent value. Completing a task is an update to its status, not a separateendpoint, and there is no delete endpoint — a task is closed, never removed.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
+        /// Updates a task.Only the fields present in the request body are written; omitted fields keep theircurrent value. Completing a task is an update to its status, not a separateendpoint, and there is no delete endpoint — a task is closed, never removed.A deal the token&apos;s user may not see cannot be newly linked (422); one alreadylinked to the task may be kept or made the primary.A task the token&apos;s user may not see answers 404, like one that does not exist.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Update task request parameters</param>
@@ -178,7 +178,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Tasks.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates a task.Only the fields present in the request body are written; omitted fields keep theircurrent value. Completing a task is an update to its status, not a separateendpoint, and there is no delete endpoint — a task is closed, never removed.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
+        /// Updates a task.Only the fields present in the request body are written; omitted fields keep theircurrent value. Completing a task is an update to its status, not a separateendpoint, and there is no delete endpoint — a task is closed, never removed.A deal the token&apos;s user may not see cannot be newly linked (422); one alreadylinked to the task may be kept or made the primary.A task the token&apos;s user may not see answers 404, like one that does not exist.&gt; **`PUT` and `PATCH` are the same operation here.** Both apply a *partial* update:&gt; fields you omit are left unchanged, they are **not** cleared. Phoenix&apos;s `resources`&gt; macro routes both verbs to one controller action, so `PUT` does not replace the&gt; resource despite what the verb implies. `PUT` is retained for backward&gt; compatibility — use `PATCH` in new integrations.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Update task request parameters</param>

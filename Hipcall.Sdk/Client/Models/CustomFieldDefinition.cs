@@ -8,7 +8,7 @@ using System;
 namespace Hipcall.Sdk.Deneme.Client.Models
 {
     /// <summary>
-    /// An account-defined custom field on contacts or companies
+    /// An account-defined custom field on contacts, companies or deals
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CustomFieldDefinition : IAdditionalDataHolder, IParsable
