@@ -43,9 +43,10 @@ jobs:
           --results-directory ./TestResults
 
       - name: Generate & Publish Coverage Table
-        uses: ./.github/actions/dotnet-coverage-table
+        uses: hipcall/github-action-coverage@v1
         with:
           cobertura-path: 'TestResults/**/coverage.cobertura.xml'
           github-token: ${{ github.token }}
+          title: '📊 .NET Code Coverage Report'
           min-coverage-green: '80'
           min-coverage-yellow: '60'
