@@ -42,6 +42,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public double? ExciseDutyValue { get; set; }
         /// <summary>An existing line of this deal (line-items replacement only)</summary>
         public long? Id { get; set; }
+        /// <summary>A one-time line paid in installments: 2–36 days and amounts that add up to `total`,each requested as its own due. null for a single payment; send null to remove theplan. Recurring lines cannot have one. Added in December 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput_installments>? Installments { get; set; }
+#nullable restore
+#else
+        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput_installments> Installments { get; set; }
+#endif
         /// <summary>Free-text line name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -107,6 +115,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput_excise_duty_type>(); } },
                 { "excise_duty_value", n => { ExciseDutyValue = n.GetDoubleValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
+                { "installments", n => { Installments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput_installments>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput_installments.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "product_code", n => { ProductCode = n.GetStringValue(); } },
                 { "product_external_id", n => { ProductExternalId = n.GetStringValue(); } },
@@ -136,6 +145,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput_excise_duty_type>("excise_duty_type", ExciseDutyType);
             writer.WriteDoubleValue("excise_duty_value", ExciseDutyValue);
             writer.WriteLongValue("id", Id);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput_installments>("installments", Installments);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("product_code", ProductCode);
             writer.WriteStringValue("product_external_id", ProductExternalId);

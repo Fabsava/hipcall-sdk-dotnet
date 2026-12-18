@@ -172,6 +172,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         #pragma warning disable CS1591
         DealPayment_due_fulfilled,
         #pragma warning restore CS1591
+        [EnumMember(Value = "deal.payment_due_updated")]
+        #pragma warning disable CS1591
+        DealPayment_due_updated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "deal.payment_difference_written")]
+        #pragma warning disable CS1591
+        DealPayment_difference_written,
+        #pragma warning restore CS1591
         [EnumMember(Value = "deal.paused")]
         #pragma warning disable CS1591
         DealPaused,
@@ -187,6 +195,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         [EnumMember(Value = "deal.auto_pay_disabled")]
         #pragma warning disable CS1591
         DealAuto_pay_disabled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "deal.automatic_actions_changed")]
+        #pragma warning disable CS1591
+        DealAutomatic_actions_changed,
         #pragma warning restore CS1591
         [EnumMember(Value = "task.created")]
         #pragma warning disable CS1591

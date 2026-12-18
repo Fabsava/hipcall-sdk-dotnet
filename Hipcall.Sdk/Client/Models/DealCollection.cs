@@ -16,6 +16,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>`false` when «no automatic actions» is on for the deal (or, for an upsell, itsparent): the deal is never paused, ended or marked unpaid; it still turns overdue.Added in December 2026.</summary>
+        public bool? AutomaticActions { get; set; }
         /// <summary>ISO-4217, the deal&apos;s currency.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,6 +69,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "automatic_actions", n => { AutomaticActions = n.GetBoolValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "next_action", n => { NextAction = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_next_action>(global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_next_action.CreateFromDiscriminatorValue); } },
                 { "next_due_on", n => { NextDueOn = n.GetDateValue(); } },
@@ -83,6 +86,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("automatic_actions", AutomaticActions);
             writer.WriteStringValue("currency", Currency);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_next_action>("next_action", NextAction);
             writer.WriteDateValue("next_due_on", NextDueOn);

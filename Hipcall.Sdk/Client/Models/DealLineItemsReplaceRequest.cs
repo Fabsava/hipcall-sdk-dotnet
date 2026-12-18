@@ -21,6 +21,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public string BaseVersion { get; set; }
 #endif
+        /// <summary>hipcall/hq#5226: on a won deal, whether a change of a paid or started period writes adifference line. Omitted: the account or pipeline setting decides.</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest_difference_behavior? DifferenceBehavior { get; set; }
+        /// <summary>Why no difference is written. Required with `difference_behavior: skip`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DifferenceNote { get; set; }
+#nullable restore
+#else
+        public string DifferenceNote { get; set; }
+#endif
         /// <summary>The new list. A current line whose `id` is not sent is deleted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -56,6 +66,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "base_version", n => { BaseVersion = n.GetStringValue(); } },
+                { "difference_behavior", n => { DifferenceBehavior = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest_difference_behavior>(); } },
+                { "difference_note", n => { DifferenceNote = n.GetStringValue(); } },
                 { "line_items", n => { LineItems = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "lock_reason", n => { LockReason = n.GetStringValue(); } },
             };
@@ -68,6 +80,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("base_version", BaseVersion);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest_difference_behavior>("difference_behavior", DifferenceBehavior);
+            writer.WriteStringValue("difference_note", DifferenceNote);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput>("line_items", LineItems);
             writer.WriteStringValue("lock_reason", LockReason);
         }

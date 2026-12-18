@@ -15,6 +15,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Feedback board announcement id.</summary>
+        public int? AnnouncementId { get; set; }
         /// <summary>Article id.</summary>
         public int? ArticleId { get; set; }
         /// <summary>Knowledge base id.</summary>
@@ -39,7 +41,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public int? Revision { get; set; }
         /// <summary>Process version number.</summary>
         public int? Version { get; set; }
-        /// <summary>`article`: the published (or draft) text; `working_copy`: unpublished changes;`revision`: a past revision, which could be restored; `lesson`: an academy lesson;`procedure`: a process&apos;s unpublished working copy (its text or a step);`procedure_version`: a published version of a process (its text or a step).</summary>
+        /// <summary>`article`: the published (or draft) text; `working_copy`: unpublished changes;`revision`: a past revision, which could be restored; `lesson`: an academy lesson;`procedure`: a process&apos;s unpublished working copy (its text or a step);`procedure_version`: a published version of a process (its text or a step);`announcement`: a feedback board announcement (draft or published).</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage_where? Where { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage"/> and sets the default values.
@@ -66,6 +68,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "announcement_id", n => { AnnouncementId = n.GetIntValue(); } },
                 { "article_id", n => { ArticleId = n.GetIntValue(); } },
                 { "content_id", n => { ContentId = n.GetIntValue(); } },
                 { "course_id", n => { CourseId = n.GetIntValue(); } },
@@ -85,6 +88,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("announcement_id", AnnouncementId);
             writer.WriteIntValue("article_id", ArticleId);
             writer.WriteIntValue("content_id", ContentId);
             writer.WriteIntValue("course_id", CourseId);

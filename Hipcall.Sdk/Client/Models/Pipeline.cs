@@ -15,6 +15,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The pipeline&apos;s brand (GET /api/v3/brands). Null = the account&apos;s default brand. Read-only.</summary>
+        public int? BrandId { get; set; }
         /// <summary>Ending a deal&apos;s subscription needs a churn reason</summary>
         public bool? ChurnReasonRequired { get; set; }
         /// <summary>Churn reasons, by name</summary>
@@ -76,6 +78,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "brand_id", n => { BrandId = n.GetIntValue(); } },
                 { "churn_reason_required", n => { ChurnReasonRequired = n.GetBoolValue(); } },
                 { "churn_reasons", n => { ChurnReasons = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_churn_reasons>(global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_churn_reasons.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
@@ -91,6 +94,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("brand_id", BrandId);
             writer.WriteBoolValue("churn_reason_required", ChurnReasonRequired);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_churn_reasons>("churn_reasons", ChurnReasons);
             writer.WriteIntValue("id", Id);

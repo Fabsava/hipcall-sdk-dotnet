@@ -2,17 +2,22 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
 namespace Hipcall.Sdk.Deneme.Client.Models
 {
     /// <summary>
-    /// PATCH body for a payment due. Only `external_id` can be written; any other key isrejected with 422.
+    /// PATCH body for a payment due: `external_id`; or an edit by hand (`due_on` and/or`amount`, with `reason`); or `locked: false`. Any other key is rejected with 422.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PaymentDueUpdateRequest : IParsable
     {
+        /// <summary>New amount to pay, taxes included, in the due&apos;s currency (at most its decimal places).Not below `paid_amount`. The items and taxes are scaled to it. Locks the due. Added inDecember 2026.</summary>
+        public double? Amount { get; set; }
+        /// <summary>New last payment day, not before the due&apos;s request day (`issued_on`). Locks the due.Added in December 2026.</summary>
+        public Date? DueOn { get; set; }
         /// <summary>Your own identifier for this due, unique per account, e.g. your billing system&apos;sinvoice number.An integer is accepted and stored as its decimal string, so `123` and `&quot;123&quot;` are thesame value. Leading and trailing spaces are removed.Send `null` to clear it. A blank or whitespace-only value is rejected; leaving the keyout keeps the current value. A value another due of the account already has isrejected with 422 on `external_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -20,6 +25,24 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #nullable restore
 #else
         public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id ExternalId { get; set; }
+#endif
+        /// <summary>`false` removes the lock of a due edited by hand. Added in December 2026.</summary>
+        public bool? Locked { get; set; }
+        /// <summary>For a locked deal: why this change is made (see `PATCH /deals/{id}`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LockReason { get; set; }
+#nullable restore
+#else
+        public string LockReason { get; set; }
+#endif
+        /// <summary>Why the due is edited; required with `due_on` or `amount`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Reason { get; set; }
+#nullable restore
+#else
+        public string Reason { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -39,7 +62,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "amount", n => { Amount = n.GetDoubleValue(); } },
+                { "due_on", n => { DueOn = n.GetDateValue(); } },
                 { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id.CreateFromDiscriminatorValue); } },
+                { "lock_reason", n => { LockReason = n.GetStringValue(); } },
+                { "locked", n => { Locked = n.GetBoolValue(); } },
+                { "reason", n => { Reason = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -49,7 +77,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("amount", Amount);
+            writer.WriteDateValue("due_on", DueOn);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id>("external_id", ExternalId);
+            writer.WriteBoolValue("locked", Locked);
+            writer.WriteStringValue("lock_reason", LockReason);
+            writer.WriteStringValue("reason", Reason);
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="int"/>, <see cref="string"/>

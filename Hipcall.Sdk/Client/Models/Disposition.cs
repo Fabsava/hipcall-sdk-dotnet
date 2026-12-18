@@ -49,6 +49,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public int? Order { get; set; }
         /// <summary>Outcome category</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.Disposition_outcome? Outcome { get; set; }
+        /// <summary>Teams the disposition is limited to. Empty means every team. With `call_uuid`, the list already holds only the dispositions open to the call&apos;s teams.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? TeamIds { get; set; }
+#nullable restore
+#else
+        public List<int?> TeamIds { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Disposition"/> and sets the default values.
         /// </summary>
@@ -82,6 +90,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "order", n => { Order = n.GetIntValue(); } },
                 { "outcome", n => { Outcome = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Disposition_outcome>(); } },
+                { "team_ids", n => { TeamIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -99,6 +108,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("order", Order);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Disposition_outcome>("outcome", Outcome);
+            writer.WriteCollectionOfPrimitiveValues<int?>("team_ids", TeamIds);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

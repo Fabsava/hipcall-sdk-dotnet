@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Hipcall.Sdk.Deneme.Client.Models
 {
-    /// <summary>`article`: the published (or draft) text; `working_copy`: unpublished changes;`revision`: a past revision, which could be restored; `lesson`: an academy lesson;`procedure`: a process&apos;s unpublished working copy (its text or a step);`procedure_version`: a published version of a process (its text or a step).</summary>
+    /// <summary>`article`: the published (or draft) text; `working_copy`: unpublished changes;`revision`: a past revision, which could be restored; `lesson`: an academy lesson;`procedure`: a process&apos;s unpublished working copy (its text or a step);`procedure_version`: a published version of a process (its text or a step);`announcement`: a feedback board announcement (draft or published).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum MediaUsage_where
     {
@@ -30,6 +30,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         [EnumMember(Value = "procedure_version")]
         #pragma warning disable CS1591
         Procedure_version,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "announcement")]
+        #pragma warning disable CS1591
+        Announcement,
         #pragma warning restore CS1591
     }
 }

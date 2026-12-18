@@ -264,6 +264,129 @@ AssertTest("PUT /api/v3/app-installations/{installation_uuid}/settings",
     handler.LastRequest?.RequestUri?.AbsolutePath == $"/api/v3/app-installations/{installId}/settings",
     $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
 
+// 10. Deals (AutomaticActions, PaymentTerms, LineItems EndEarly & Cancel)
+var dealAutoActions = await client.Api.V3.Deals[42].AutomaticActions.PutAsync(new DealAutomaticActionsRequest
+{
+    Enabled = false,
+    Reason = "Ödeme erteleme"
+});
+AssertTest("PUT /api/v3/deals/{deal_id}/automatic-actions",
+    handler.LastRequest?.Method == HttpMethod.Put &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/deals/42/automatic-actions",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var dealPaymentTerms = await client.Api.V3.Deals[42].PaymentTerms.PutAsync(new DealPaymentTermsRequest());
+AssertTest("PUT /api/v3/deals/{deal_id}/payment-terms",
+    handler.LastRequest?.Method == HttpMethod.Put &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/deals/42/payment-terms",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var endEarlyLine = await client.Api.V3.Deals[42].LineItems[7L].EndEarly.PostAsync(new DealLineEndEarlyRequest
+{
+    Reason = "Müşteri talebi"
+});
+AssertTest("POST /api/v3/deals/{id}/line-items/{line_id}/end-early",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/deals/42/line-items/7/end-early",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var cancelEndEarlyLine = await client.Api.V3.Deals[42].LineItems[7L].EndEarly.Cancel.PostAsync(new DealLineEndEarlyCancelRequest());
+AssertTest("POST /api/v3/deals/{id}/line-items/{line_id}/end-early/cancel",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/deals/42/line-items/7/end-early/cancel",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+// 11. Ideas & Idea Announcements
+var ideas = await client.Api.V3.Ideas.GetAsync();
+AssertTest("GET /api/v3/ideas",
+    handler.LastRequest?.Method == HttpMethod.Get &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var createdIdea = await client.Api.V3.Ideas.PostAsync(new IdeaCreateRequest
+{
+    Title = "Yeni Özellik Önerisi"
+});
+AssertTest("POST /api/v3/ideas",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var singleIdea = await client.Api.V3.Ideas[15].GetAsync();
+AssertTest("GET /api/v3/ideas/{id}",
+    handler.LastRequest?.Method == HttpMethod.Get &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas/15",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var updatedIdea = await client.Api.V3.Ideas[15].PatchAsync(new IdeaUpdateRequest
+{
+    Title = "Güncel Özellik Önerisi"
+});
+AssertTest("PATCH /api/v3/ideas/{id}",
+    handler.LastRequest?.Method == HttpMethod.Patch &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas/15",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var ideaComment = await client.Api.V3.Ideas[15].Comments.PostAsync(new IdeaCommentRequest());
+AssertTest("POST /api/v3/ideas/{id}/comments",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas/15/comments",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var mergedIdea = await client.Api.V3.Ideas[15].Merge.PostAsync(new IdeaMergeRequest());
+AssertTest("POST /api/v3/ideas/{id}/merge",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas/15/merge",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var statusIdea = await client.Api.V3.Ideas[15].Status.PostAsync(new IdeaStatusRequest());
+AssertTest("POST /api/v3/ideas/{id}/status",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas/15/status",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var linkedTicket = await client.Api.V3.Ideas[15].Tickets.PostAsync(new IdeaTicketLinkRequest());
+AssertTest("POST /api/v3/ideas/{id}/tickets",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas/15/tickets",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var unlinkedTicket = await client.Api.V3.Ideas[15].Tickets[501].DeleteAsync();
+AssertTest("DELETE /api/v3/ideas/{id}/tickets/{ticket_id}",
+    handler.LastRequest?.Method == HttpMethod.Delete &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas/15/tickets/501",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var votedIdea = await client.Api.V3.Ideas[15].Votes.PostAsync(new IdeaVoteRequest());
+AssertTest("POST /api/v3/ideas/{id}/votes",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/ideas/15/votes",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var announcements = await client.Api.V3.IdeaAnnouncements.GetAsync();
+AssertTest("GET /api/v3/idea-announcements",
+    handler.LastRequest?.Method == HttpMethod.Get &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/idea-announcements",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var createdAnnouncement = await client.Api.V3.IdeaAnnouncements.PostAsync(new AnnouncementCreateRequest
+{
+    Title = "Yeni Duyuru"
+});
+AssertTest("POST /api/v3/idea-announcements",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/idea-announcements",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
+var publishedAnnouncement = await client.Api.V3.IdeaAnnouncements[3].Publish.PostAsync(new IdeaPublishRequest
+{
+    SendEmails = false
+});
+AssertTest("POST /api/v3/idea-announcements/{id}/publish",
+    handler.LastRequest?.Method == HttpMethod.Post &&
+    handler.LastRequest?.RequestUri?.AbsolutePath == "/api/v3/idea-announcements/3/publish",
+    $"-> Path: {handler.LastRequest?.RequestUri?.AbsolutePath}");
+
 Console.WriteLine($"\n=== TÜM TESTLER BAŞARIYLA GEÇTİ ({passed}/{passed}) ===");
 
 public sealed class MockHipcallHttpMessageHandler : HttpMessageHandler
@@ -296,7 +419,8 @@ public sealed class MockHipcallHttpMessageHandler : HttpMessageHandler
              path.EndsWith("/custom-fields") || path.EndsWith("/payments") || path.EndsWith("/webhooks") ||
              path.EndsWith("/webhook-event-types") || path.EndsWith("/deliveries") || path.EndsWith("/sip-connections") ||
              path.EndsWith("/speed-dials") || path.EndsWith("/offerings") || path.EndsWith("/contents") ||
-             path.EndsWith("/articles") || path.EndsWith("/media")))
+             path.EndsWith("/articles") || path.EndsWith("/media") || path.EndsWith("/ideas") ||
+             path.EndsWith("/idea-announcements")))
         {
             json = """{"data":[],"meta":{"count":0,"limit":10,"offset":0}}""";
         }

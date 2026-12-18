@@ -31,6 +31,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public global::Hipcall.Sdk.Deneme.Client.Models.PaginationMeta Meta { get; set; }
 #endif
+        /// <summary>Dues of lines paid in installments that are not opened yet, soonest first. Eachopens on `opens_on` and then appears in `data`. Not paged. Added in December 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments>? PlannedInstallments { get; set; }
+#nullable restore
+#else
+        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments> PlannedInstallments { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse"/> and sets the default values.
         /// </summary>
@@ -58,6 +66,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaginationMeta>(global::Hipcall.Sdk.Deneme.Client.Models.PaginationMeta.CreateFromDiscriminatorValue); } },
+                { "planned_installments", n => { PlannedInstallments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -69,6 +78,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>("data", Data);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaginationMeta>("meta", Meta);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments>("planned_installments", PlannedInstallments);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

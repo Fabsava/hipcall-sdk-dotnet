@@ -40,10 +40,10 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Deals.Item.PaymentSchedule.Item
         {
         }
         /// <summary>
-        /// Sets or clears the due&apos;s `external_id`, your own identifier for it (e.g. your invoicenumber). No other field can be written.Leaving `external_id` out of the body changes nothing; `null` clears it. A deal youcannot view, or a due of another deal, is a 404. An OAuth token needs the `deals:write`scope. Added in November 2026.
+        /// Sets or clears the due&apos;s `external_id`, your own identifier for it (e.g. your invoicenumber). Leaving `external_id` out of the body changes nothing; `null` clears it.**Editing an open due by hand** (added in December 2026): send `due_on` (the lastpayment day) and/or `amount` (what the customer pays, taxes included), with a `reason`.The due is then locked: changing the line items no longer recalculates it. Send`locked: false` (alone, or with `lock_reason`) to remove the lock; the due follows theline items again from their next change. Only a pending due that is not fully paid,not written off, not the cause of a pause and not announced for a card payment can beedited (422 with the refusal as `error`). `amount` cannot go below what is already paid(`below_paid`); when the taxes cannot round to it exactly the answer is 422`amount_not_reachable` with the nearest amount the due can take (`nearest_amount`).Needs the deal update permission and payment schedules switched on.A deal you cannot view, or a due of another deal, is a 404. An OAuth token needs the`deals:write` scope. Added in November 2026.
         /// </summary>
         /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueResponse"/></returns>
-        /// <param name="body">PATCH body for a payment due. Only `external_id` can be written; any other key isrejected with 422.</param>
+        /// <param name="body">PATCH body for a payment due: `external_id`; or an edit by hand (`due_on` and/or`amount`, with `reason`); or `locked: false`. Any other key is rejected with 422.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Hipcall.Sdk.Deneme.Client.Models.Unauthorized">When receiving a 401 status code</exception>
@@ -73,10 +73,10 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Deals.Item.PaymentSchedule.Item
             return await RequestAdapter.SendAsync<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueResponse>(requestInfo, global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets or clears the due&apos;s `external_id`, your own identifier for it (e.g. your invoicenumber). No other field can be written.Leaving `external_id` out of the body changes nothing; `null` clears it. A deal youcannot view, or a due of another deal, is a 404. An OAuth token needs the `deals:write`scope. Added in November 2026.
+        /// Sets or clears the due&apos;s `external_id`, your own identifier for it (e.g. your invoicenumber). Leaving `external_id` out of the body changes nothing; `null` clears it.**Editing an open due by hand** (added in December 2026): send `due_on` (the lastpayment day) and/or `amount` (what the customer pays, taxes included), with a `reason`.The due is then locked: changing the line items no longer recalculates it. Send`locked: false` (alone, or with `lock_reason`) to remove the lock; the due follows theline items again from their next change. Only a pending due that is not fully paid,not written off, not the cause of a pause and not announced for a card payment can beedited (422 with the refusal as `error`). `amount` cannot go below what is already paid(`below_paid`); when the taxes cannot round to it exactly the answer is 422`amount_not_reachable` with the nearest amount the due can take (`nearest_amount`).Needs the deal update permission and payment schedules switched on.A deal you cannot view, or a due of another deal, is a 404. An OAuth token needs the`deals:write` scope. Added in November 2026.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">PATCH body for a payment due. Only `external_id` can be written; any other key isrejected with 422.</param>
+        /// <param name="body">PATCH body for a payment due: `external_id`; or an edit by hand (`due_on` and/or`amount`, with `reason`); or `locked: false`. Any other key is rejected with 422.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

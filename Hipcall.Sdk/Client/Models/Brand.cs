@@ -15,7 +15,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Billing address. When null, use contact_address.</summary>
+        /// <summary>Billing address. The same on every brand (the company&apos;s). When null, use contact_address.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BillingAddress { get; set; }
@@ -69,7 +69,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public DateTimeOffset? InsertedAt { get; set; }
         /// <summary>Whether this is the account&apos;s default brand.</summary>
         public bool? IsDefault { get; set; }
-        /// <summary>Registered company name. When null, use name.</summary>
+        /// <summary>Registered company name. The same on every brand: one company, kept on the default brand. When null, use name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LegalName { get; set; }
@@ -149,7 +149,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public string SocialYoutubeUrl { get; set; }
 #endif
-        /// <summary>Tax or VAT number.</summary>
+        /// <summary>Tax or VAT number. The same on every brand (the company&apos;s).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TaxNumber { get; set; }

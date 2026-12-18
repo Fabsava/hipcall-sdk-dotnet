@@ -32,6 +32,18 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #endif
         /// <summary>The last payment day. Nothing happens on it; the due is overdue from the next day(the account&apos;s timezone). Written once when the due opens: a later settings changedoes not move it.</summary>
         public Date? DueOn { get; set; }
+        /// <summary>The last payment day before the first edit by hand; null if never edited. Added inDecember 2026.</summary>
+        public Date? EditedFromDueOn { get; set; }
+        /// <summary>`payable_amount` before the first edit by hand; null if never edited. Added inDecember 2026.</summary>
+        public double? EditedFromPayableAmount { get; set; }
+        /// <summary>The reason given with the last edit by hand. Added in December 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EditReason { get; set; }
+#nullable restore
+#else
+        public string EditReason { get; set; }
+#endif
         /// <summary>Your own identifier for this due, unique per account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -60,6 +72,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem> Items { get; set; }
 #endif
+        /// <summary>`regular`: a period of the payment schedule. `difference`: a due of its own for a pricerise in a paid period of a 3-, 6- or 12-month line. Added in December 2026.</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_kind? Kind { get; set; }
+        /// <summary>The due was edited by hand: changing the line items no longer recalculates it.`PATCH` with `locked: false` removes the lock. Added in December 2026.</summary>
+        public bool? Locked { get; set; }
+        /// <summary>When the due was last edited by hand. Added in December 2026.</summary>
+        public DateTimeOffset? LockedAt { get; set; }
         /// <summary>Money paid towards `payable_amount` so far (allocated payments, net of refunds). Realmoney: when the period has taxes it can be larger than `amount`.</summary>
         public double? PaidAmount { get; set; }
         /// <summary>When the due became fully paid: payments and credit cover `payable_amount`, nothing was writtenoff, and it was not answered «paid before the deal». A due whose amount is zero (everyline 100% discounted) is paid when it opens. Cleared if a refund or void makes it owedagain. `deal.payment_due_paid` is sent at this moment. Added in November 2026.</summary>
@@ -126,11 +144,17 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "before_start", n => { BeforeStart = n.GetBoolValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "due_on", n => { DueOn = n.GetDateValue(); } },
+                { "edit_reason", n => { EditReason = n.GetStringValue(); } },
+                { "edited_from_due_on", n => { EditedFromDueOn = n.GetDateValue(); } },
+                { "edited_from_payable_amount", n => { EditedFromPayableAmount = n.GetDoubleValue(); } },
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "fulfillments", n => { Fulfillments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "issued_on", n => { IssuedOn = n.GetDateValue(); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_kind>(); } },
+                { "locked", n => { Locked = n.GetBoolValue(); } },
+                { "locked_at", n => { LockedAt = n.GetDateTimeOffsetValue(); } },
                 { "paid_amount", n => { PaidAmount = n.GetDoubleValue(); } },
                 { "paid_at", n => { PaidAt = n.GetDateTimeOffsetValue(); } },
                 { "payable_amount", n => { PayableAmount = n.GetDoubleValue(); } },
@@ -160,11 +184,17 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteBoolValue("before_start", BeforeStart);
             writer.WriteStringValue("currency", Currency);
             writer.WriteDateValue("due_on", DueOn);
+            writer.WriteDateValue("edited_from_due_on", EditedFromDueOn);
+            writer.WriteDoubleValue("edited_from_payable_amount", EditedFromPayableAmount);
+            writer.WriteStringValue("edit_reason", EditReason);
             writer.WriteStringValue("external_id", ExternalId);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment>("fulfillments", Fulfillments);
             writer.WriteIntValue("id", Id);
             writer.WriteDateValue("issued_on", IssuedOn);
             writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem>("items", Items);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_kind>("kind", Kind);
+            writer.WriteBoolValue("locked", Locked);
+            writer.WriteDateTimeOffsetValue("locked_at", LockedAt);
             writer.WriteDoubleValue("paid_amount", PaidAmount);
             writer.WriteDateTimeOffsetValue("paid_at", PaidAt);
             writer.WriteDoubleValue("payable_amount", PayableAmount);

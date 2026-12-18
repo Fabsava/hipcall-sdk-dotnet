@@ -19,6 +19,8 @@ using Hipcall.Sdk.Deneme.Client.Api.V3.Dispositions;
 using Hipcall.Sdk.Deneme.Client.Api.V3.EmployeeSizes;
 using Hipcall.Sdk.Deneme.Client.Api.V3.Extensions;
 using Hipcall.Sdk.Deneme.Client.Api.V3.Greetings;
+using Hipcall.Sdk.Deneme.Client.Api.V3.IdeaAnnouncements;
+using Hipcall.Sdk.Deneme.Client.Api.V3.Ideas;
 using Hipcall.Sdk.Deneme.Client.Api.V3.Inbox;
 using Hipcall.Sdk.Deneme.Client.Api.V3.LifeCycles;
 using Hipcall.Sdk.Deneme.Client.Api.V3.Lookup;
@@ -153,6 +155,16 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3
         public global::Hipcall.Sdk.Deneme.Client.Api.V3.Greetings.GreetingsRequestBuilder Greetings
         {
             get => new global::Hipcall.Sdk.Deneme.Client.Api.V3.Greetings.GreetingsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ideaAnnouncements property</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Api.V3.IdeaAnnouncements.IdeaAnnouncementsRequestBuilder IdeaAnnouncements
+        {
+            get => new global::Hipcall.Sdk.Deneme.Client.Api.V3.IdeaAnnouncements.IdeaAnnouncementsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ideas property</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Api.V3.Ideas.IdeasRequestBuilder Ideas
+        {
+            get => new global::Hipcall.Sdk.Deneme.Client.Api.V3.Ideas.IdeasRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The inbox property</summary>
         public global::Hipcall.Sdk.Deneme.Client.Api.V3.Inbox.InboxRequestBuilder Inbox

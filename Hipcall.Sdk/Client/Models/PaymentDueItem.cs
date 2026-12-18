@@ -32,8 +32,18 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #endif
         /// <summary>Communications tax (ÖİV) rate, percent</summary>
         public double? CommunicationsTaxRate { get; set; }
+        /// <summary>For a `difference` item that is a credit coming off the due: the credit. nullotherwise. Added in December 2026.</summary>
+        public int? CreditId { get; set; }
         /// <summary>The deal line the item came from; null once that line is deleted. Added in December2026.</summary>
         public int? DealLineItemId { get; set; }
+        /// <summary>For a `difference` item: the change it comes from. null otherwise. Added in December2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource? Difference { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource Difference { get; set; }
+#endif
         /// <summary>Discount type</summary>
         public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_discount_type? DiscountType { get; set; }
         /// <summary>A percent, or an amount per period</summary>
@@ -42,6 +52,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_excise_duty_type? ExciseDutyType { get; set; }
         /// <summary>Excise duty: a percent, or an amount per unit</summary>
         public double? ExciseDutyValue { get; set; }
+        /// <summary>For a line paid in installments: which installment this is (`number` of `count`).null otherwise. Added in December 2026.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment? Installment { get; set; }
+#nullable restore
+#else
+        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment Installment { get; set; }
+#endif
+        /// <summary>`regular`: the line&apos;s price for the period. `difference`: the change of a price forthe rest of a period that was paid or had started (may be negative), or a credit thatlowers the due. Added in December 2026.</summary>
+        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_kind? Kind { get; set; }
         /// <summary>The line&apos;s name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -126,11 +146,15 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "billing_frequency", n => { BillingFrequency = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_billing_frequency>(); } },
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "communications_tax_rate", n => { CommunicationsTaxRate = n.GetDoubleValue(); } },
+                { "credit_id", n => { CreditId = n.GetIntValue(); } },
                 { "deal_line_item_id", n => { DealLineItemId = n.GetIntValue(); } },
+                { "difference", n => { Difference = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource.CreateFromDiscriminatorValue); } },
                 { "discount_type", n => { DiscountType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_discount_type>(); } },
                 { "discount_value", n => { DiscountValue = n.GetDoubleValue(); } },
                 { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_excise_duty_type>(); } },
                 { "excise_duty_value", n => { ExciseDutyValue = n.GetDoubleValue(); } },
+                { "installment", n => { Installment = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment.CreateFromDiscriminatorValue); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_kind>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "payable_amount", n => { PayableAmount = n.GetDoubleValue(); } },
                 { "period_end", n => { PeriodEnd = n.GetDateValue(); } },
@@ -160,11 +184,15 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_billing_frequency>("billing_frequency", BillingFrequency);
             writer.WriteStringValue("code", Code);
             writer.WriteDoubleValue("communications_tax_rate", CommunicationsTaxRate);
+            writer.WriteIntValue("credit_id", CreditId);
             writer.WriteIntValue("deal_line_item_id", DealLineItemId);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource>("difference", Difference);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_discount_type>("discount_type", DiscountType);
             writer.WriteDoubleValue("discount_value", DiscountValue);
             writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_excise_duty_type>("excise_duty_type", ExciseDutyType);
             writer.WriteDoubleValue("excise_duty_value", ExciseDutyValue);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment>("installment", Installment);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_kind>("kind", Kind);
             writer.WriteStringValue("name", Name);
             writer.WriteDoubleValue("payable_amount", PayableAmount);
             writer.WriteDateValue("period_end", PeriodEnd);

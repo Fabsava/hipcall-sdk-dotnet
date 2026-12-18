@@ -55,6 +55,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
 #else
         public global::Hipcall.Sdk.Deneme.Client.Models.Activity_deal Deal { get; set; }
 #endif
+        /// <summary>Where the row leads in the Hipcall apps: an app path (`/call/…`, `/conversations/…`, `/tasks/…`) or an absolute portal URL. `null` when there is nothing to open. Other clients may ignore it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DeepLink { get; set; }
+#nullable restore
+#else
+        public string DeepLink { get; set; }
+#endif
         /// <summary>Longer text: a note, a call summary, the outcome of a meeting. Call summaries need the content permission.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -151,6 +159,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "contact", n => { Contact = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Activity_contact>(global::Hipcall.Sdk.Deneme.Client.Models.Activity_contact.CreateFromDiscriminatorValue); } },
                 { "content", n => { Content = n.GetStringValue(); } },
                 { "deal", n => { Deal = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Activity_deal>(global::Hipcall.Sdk.Deneme.Client.Models.Activity_deal.CreateFromDiscriminatorValue); } },
+                { "deep_link", n => { DeepLink = n.GetStringValue(); } },
                 { "detail", n => { Detail = n.GetStringValue(); } },
                 { "edited", n => { Edited = n.GetBoolValue(); } },
                 { "group", n => { Group = n.GetStringValue(); } },
@@ -177,6 +186,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Activity_contact>("contact", Contact);
             writer.WriteStringValue("content", Content);
             writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Activity_deal>("deal", Deal);
+            writer.WriteStringValue("deep_link", DeepLink);
             writer.WriteStringValue("detail", Detail);
             writer.WriteBoolValue("edited", Edited);
             writer.WriteStringValue("group", Group);
