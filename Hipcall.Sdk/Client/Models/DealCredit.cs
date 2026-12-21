@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// An open credit from a negative difference that found no due: not money received; itcomes off the deal&apos;s next due, or moves to the deal that continues the subscription.Added in December 2026.
@@ -28,10 +28,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The negative difference the credit came from.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource? Difference { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource? Difference { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource Difference { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource Difference { get; set; }
 #endif
         /// <summary>The credit&apos;s id.</summary>
         public int? Id { get; set; }
@@ -40,7 +40,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The part not used yet.</summary>
         public double? RemainingAmount { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealCredit"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealCredit"/> and sets the default values.
         /// </summary>
         public DealCredit()
         {
@@ -49,12 +49,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealCredit"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealCredit"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealCredit CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealCredit CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealCredit();
+            return new global::Hipcall.Sdk.Client.Models.DealCredit();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -66,7 +66,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "difference", n => { Difference = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource.CreateFromDiscriminatorValue); } },
+                { "difference", n => { Difference = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource>(global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "origin_deal_id", n => { OriginDealId = n.GetIntValue(); } },
                 { "remaining_amount", n => { RemainingAmount = n.GetDoubleValue(); } },
@@ -81,7 +81,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource>("difference", Difference);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource>("difference", Difference);
             writer.WriteIntValue("id", Id);
             writer.WriteIntValue("origin_deal_id", OriginDealId);
             writer.WriteDoubleValue("remaining_amount", RemainingAmount);

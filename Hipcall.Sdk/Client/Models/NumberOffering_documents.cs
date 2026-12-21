@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// What a company and what an individual must give.
@@ -18,21 +18,21 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>For a company.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument>? Company { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument>? Company { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument> Company { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument> Company { get; set; }
 #endif
         /// <summary>For an individual.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument>? Individual { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument>? Individual { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument> Individual { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument> Individual { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.NumberOffering_documents"/> and sets the default values.
         /// </summary>
         public NumberOffering_documents()
         {
@@ -41,12 +41,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.NumberOffering_documents"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.NumberOffering_documents CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents();
+            return new global::Hipcall.Sdk.Client.Models.NumberOffering_documents();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -56,8 +56,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "company", n => { Company = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument>(global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "individual", n => { Individual = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument>(global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "company", n => { Company = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument>(global::Hipcall.Sdk.Client.Models.NumberOfferingDocument.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "individual", n => { Individual = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument>(global::Hipcall.Sdk.Client.Models.NumberOfferingDocument.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -67,8 +67,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument>("company", Company);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument>("individual", Individual);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument>("company", Company);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument>("individual", Individual);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

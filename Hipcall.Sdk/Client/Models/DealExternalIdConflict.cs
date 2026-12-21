@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The external_id is already used by a deal with another pipeline, primary company orprimary contact, or by a deleted deal. `existing` is that deal, when you can see it.
@@ -17,27 +17,27 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Error code</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict_error? Error { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealExternalIdConflict_error? Error { get; set; }
         /// <summary>Human-readable detail</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict_errors? Errors { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealExternalIdConflict_errors? Errors { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict_errors Errors { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealExternalIdConflict_errors Errors { get; set; }
 #endif
         /// <summary>The deal that holds this external_id, when you can see it</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealDetail? Existing { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealDetail? Existing { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealDetail Existing { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealDetail Existing { get; set; }
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealExternalIdConflict"/> and sets the default values.
         /// </summary>
         public DealExternalIdConflict()
         {
@@ -46,12 +46,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealExternalIdConflict"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealExternalIdConflict CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict();
+            return new global::Hipcall.Sdk.Client.Models.DealExternalIdConflict();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -61,9 +61,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "error", n => { Error = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict_error>(); } },
-                { "errors", n => { Errors = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict_errors>(global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict_errors.CreateFromDiscriminatorValue); } },
-                { "existing", n => { Existing = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealDetail>(global::Hipcall.Sdk.Deneme.Client.Models.DealDetail.CreateFromDiscriminatorValue); } },
+                { "error", n => { Error = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealExternalIdConflict_error>(); } },
+                { "errors", n => { Errors = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealExternalIdConflict_errors>(global::Hipcall.Sdk.Client.Models.DealExternalIdConflict_errors.CreateFromDiscriminatorValue); } },
+                { "existing", n => { Existing = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealDetail>(global::Hipcall.Sdk.Client.Models.DealDetail.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -73,9 +73,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict_error>("error", Error);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealExternalIdConflict_errors>("errors", Errors);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealDetail>("existing", Existing);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealExternalIdConflict_error>("error", Error);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealExternalIdConflict_errors>("errors", Errors);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealDetail>("existing", Existing);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

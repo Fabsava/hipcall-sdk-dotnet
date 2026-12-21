@@ -5,13 +5,13 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A difference not in a due yet: it joins the deal&apos;s next due when that opens. Added inDecember 2026.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class PendingDifference : global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource, IParsable
+    public partial class PendingDifference : global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource, IParsable
     {
         /// <summary>Negative for a credit for unused time.</summary>
         public double? Amount { get; set; }
@@ -30,12 +30,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PendingDifference"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PendingDifference"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::Hipcall.Sdk.Deneme.Client.Models.PendingDifference CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::Hipcall.Sdk.Client.Models.PendingDifference CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PendingDifference();
+            return new global::Hipcall.Sdk.Client.Models.PendingDifference();
         }
         /// <summary>
         /// The deserialization information for the current model

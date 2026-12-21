@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The record the activity comes from, if it has one.
@@ -20,10 +20,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Its id: an integer or a UUID string, depending on the kind.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Activity_source.Activity_source_id? Id { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Activity_source.Activity_source_id? Id { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Activity_source.Activity_source_id Id { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Activity_source.Activity_source_id Id { get; set; }
 #endif
         /// <summary>call, conversation, sms, email, note, task, deal, ticket, file…</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -34,7 +34,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Kind { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Activity_source"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Activity_source"/> and sets the default values.
         /// </summary>
         public Activity_source()
         {
@@ -43,12 +43,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Activity_source"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Activity_source"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Activity_source CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Activity_source CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Activity_source();
+            return new global::Hipcall.Sdk.Client.Models.Activity_source();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -59,7 +59,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "deleted", n => { Deleted = n.GetBoolValue(); } },
-                { "id", n => { Id = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Activity_source.Activity_source_id>(global::Hipcall.Sdk.Deneme.Client.Models.Activity_source.Activity_source_id.CreateFromDiscriminatorValue); } },
+                { "id", n => { Id = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Activity_source.Activity_source_id>(global::Hipcall.Sdk.Client.Models.Activity_source.Activity_source_id.CreateFromDiscriminatorValue); } },
                 { "kind", n => { Kind = n.GetStringValue(); } },
             };
         }
@@ -71,7 +71,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("deleted", Deleted);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Activity_source.Activity_source_id>("id", Id);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Activity_source.Activity_source_id>("id", Id);
             writer.WriteStringValue("kind", Kind);
             writer.WriteAdditionalData(AdditionalData);
         }
@@ -94,13 +94,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
-            /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Activity_source.Activity_source_id"/></returns>
+            /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Activity_source.Activity_source_id"/></returns>
             /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Hipcall.Sdk.Deneme.Client.Models.Activity_source.Activity_source_id CreateFromDiscriminatorValue(IParseNode parseNode)
+            public static global::Hipcall.Sdk.Client.Models.Activity_source.Activity_source_id CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
                 var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Hipcall.Sdk.Deneme.Client.Models.Activity_source.Activity_source_id();
+                var result = new global::Hipcall.Sdk.Client.Models.Activity_source.Activity_source_id();
                 if(parseNode.GetIntValue() is int integerValue)
                 {
                     result.Integer = integerValue;

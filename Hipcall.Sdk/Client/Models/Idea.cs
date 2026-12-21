@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// An idea on your feedback board: a feature request, a bug or other feedback.
@@ -46,10 +46,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Board status: a fixed `key` and the name your team gave it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Idea_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Idea_status? Status { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Idea_status Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Idea_status Status { get; set; }
 #endif
         /// <summary>Title.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -62,21 +62,21 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Topic of the board the idea is filed under.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Idea_topic? Topic { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Idea_topic? Topic { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Idea_topic Topic { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Idea_topic Topic { get; set; }
 #endif
         /// <summary>Kind of idea.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Idea_type? Type { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Idea_type? Type { get; set; }
         /// <summary>Last changed at (UTC).</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>`private` ideas are seen only by your team and their author.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Idea_visibility? Visibility { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Idea_visibility? Visibility { get; set; }
         /// <summary>Number of votes.</summary>
         public int? Votes { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Idea"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Idea"/> and sets the default values.
         /// </summary>
         public Idea()
         {
@@ -85,12 +85,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Idea"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Idea"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Idea CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Idea CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Idea();
+            return new global::Hipcall.Sdk.Client.Models.Idea();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -108,12 +108,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "merged_into_id", n => { MergedIntoId = n.GetIntValue(); } },
                 { "owner_user_id", n => { OwnerUserId = n.GetIntValue(); } },
                 { "published", n => { Published = n.GetBoolValue(); } },
-                { "status", n => { Status = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Idea_status>(global::Hipcall.Sdk.Deneme.Client.Models.Idea_status.CreateFromDiscriminatorValue); } },
+                { "status", n => { Status = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Idea_status>(global::Hipcall.Sdk.Client.Models.Idea_status.CreateFromDiscriminatorValue); } },
                 { "title", n => { Title = n.GetStringValue(); } },
-                { "topic", n => { Topic = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Idea_topic>(global::Hipcall.Sdk.Deneme.Client.Models.Idea_topic.CreateFromDiscriminatorValue); } },
-                { "type", n => { Type = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Idea_type>(); } },
+                { "topic", n => { Topic = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Idea_topic>(global::Hipcall.Sdk.Client.Models.Idea_topic.CreateFromDiscriminatorValue); } },
+                { "type", n => { Type = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Idea_type>(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
-                { "visibility", n => { Visibility = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Idea_visibility>(); } },
+                { "visibility", n => { Visibility = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Idea_visibility>(); } },
                 { "votes", n => { Votes = n.GetIntValue(); } },
             };
         }
@@ -132,12 +132,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("merged_into_id", MergedIntoId);
             writer.WriteIntValue("owner_user_id", OwnerUserId);
             writer.WriteBoolValue("published", Published);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Idea_status>("status", Status);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Idea_status>("status", Status);
             writer.WriteStringValue("title", Title);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Idea_topic>("topic", Topic);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Idea_type>("type", Type);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Idea_topic>("topic", Topic);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Idea_type>("type", Type);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Idea_visibility>("visibility", Visibility);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Idea_visibility>("visibility", Visibility);
             writer.WriteIntValue("votes", Votes);
             writer.WriteAdditionalData(AdditionalData);
         }

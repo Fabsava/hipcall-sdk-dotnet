@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The new status. `notify_followers` has no default: `true` emails everyone who followsthe idea.
@@ -24,16 +24,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Email the idea&apos;s followers about the change.</summary>
         public bool? NotifyFollowers { get; set; }
         /// <summary>Status key.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.IdeaStatusRequest_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.IdeaStatusRequest_status? Status { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.IdeaStatusRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.IdeaStatusRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.IdeaStatusRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.IdeaStatusRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.IdeaStatusRequest();
+            return new global::Hipcall.Sdk.Client.Models.IdeaStatusRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -45,7 +45,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "notify_followers", n => { NotifyFollowers = n.GetBoolValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.IdeaStatusRequest_status>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.IdeaStatusRequest_status>(); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("message", Message);
             writer.WriteBoolValue("notify_followers", NotifyFollowers);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.IdeaStatusRequest_status>("status", Status);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.IdeaStatusRequest_status>("status", Status);
         }
     }
 }

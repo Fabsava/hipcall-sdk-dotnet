@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The deal&apos;s own payment terms (hipcall/hq#5250): each group `null` when the deal followsits pipeline and account. They apply to dues that open from then on; open dues keeptheir dates. Added in December 2026.
@@ -18,21 +18,21 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The last payment day. `offset`: `days` from the period&apos;s first day (negative = before;in arrears, from the request day and never negative). `day_of_month`: the first `day`(1–31) on or after the period start and the request day; in a shorter month, its lastday. `null`: as the pipeline and account say.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day? LastDay { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day? LastDay { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day LastDay { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day LastDay { get; set; }
 #endif
         /// <summary>When payment is requested. `advance`: `days` before the period starts (0 = its firstday). `arrears`: `days` after the period ends (0 = its last day); a deal billed inarrears has no pay button in its quote. `null`: as the pipeline and account say.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_request? Request { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTerms_request? Request { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_request Request { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTerms_request Request { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealPaymentTerms"/> and sets the default values.
         /// </summary>
         public DealPaymentTerms()
         {
@@ -41,12 +41,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealPaymentTerms"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealPaymentTerms CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms();
+            return new global::Hipcall.Sdk.Client.Models.DealPaymentTerms();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -56,8 +56,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "last_day", n => { LastDay = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day>(global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day.CreateFromDiscriminatorValue); } },
-                { "request", n => { Request = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_request>(global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_request.CreateFromDiscriminatorValue); } },
+                { "last_day", n => { LastDay = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day>(global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day.CreateFromDiscriminatorValue); } },
+                { "request", n => { Request = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTerms_request>(global::Hipcall.Sdk.Client.Models.DealPaymentTerms_request.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -67,8 +67,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day>("last_day", LastDay);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_request>("request", Request);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day>("last_day", LastDay);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTerms_request>("request", Request);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

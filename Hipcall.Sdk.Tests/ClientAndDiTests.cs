@@ -1,10 +1,10 @@
 using System.Net;
 using System.Text;
-using Hipcall.Sdk.Deneme.Authentication;
-using Hipcall.Sdk.Deneme.Client;
-using Hipcall.Sdk.Deneme.Client.Models;
-using Hipcall.Sdk.Deneme.Configuration;
-using Hipcall.Sdk.Deneme.DependencyInjection;
+using Hipcall.Sdk.Authentication;
+using Hipcall.Sdk.Client;
+using Hipcall.Sdk.Client.Models;
+using Hipcall.Sdk.Configuration;
+using Hipcall.Sdk.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 

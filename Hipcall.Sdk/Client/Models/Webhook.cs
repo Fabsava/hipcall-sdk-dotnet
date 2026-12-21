@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A webhook: where events are sent, which ones, and how it is doing.
@@ -28,7 +28,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>When Hipcall turned it off.</summary>
         public DateTimeOffset? DisabledAt { get; set; }
         /// <summary>`http_410`: your server answered 410 Gone. `connection_revoked`: the account removed the app that set it up.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Webhook_disabled_reason? DisabledReason { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Webhook_disabled_reason? DisabledReason { get; set; }
         /// <summary>Subscribed event types; see List webhook event types.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -40,10 +40,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Delivery numbers of the last 24 hours.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth? Health { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookHealth? Health { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth Health { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookHealth Health { get; set; }
 #endif
         /// <summary>Webhook id.</summary>
         public Guid? Id { get; set; }
@@ -64,7 +64,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>False when links are switched on but the user who switched them on can no longer see communication content: they go out as null.</summary>
         public bool? RecordingLinksEffective { get; set; }
         /// <summary>`passive`: turned off by a person. `disabled`: turned off by Hipcall; see `disabled_reason`.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Webhook_state? State { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Webhook_state? State { get; set; }
         /// <summary>Last changed at.</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>HTTPS address events are POSTed to.</summary>
@@ -76,7 +76,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Url { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Webhook"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Webhook"/> and sets the default values.
         /// </summary>
         public Webhook()
         {
@@ -85,12 +85,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Webhook"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Webhook"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Webhook CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Webhook CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Webhook();
+            return new global::Hipcall.Sdk.Client.Models.Webhook();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -103,16 +103,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "created_by_user_id", n => { CreatedByUserId = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "disabled_at", n => { DisabledAt = n.GetDateTimeOffsetValue(); } },
-                { "disabled_reason", n => { DisabledReason = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Webhook_disabled_reason>(); } },
+                { "disabled_reason", n => { DisabledReason = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Webhook_disabled_reason>(); } },
                 { "event_types", n => { EventTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "health", n => { Health = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth>(global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth.CreateFromDiscriminatorValue); } },
+                { "health", n => { Health = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.WebhookHealth>(global::Hipcall.Sdk.Client.Models.WebhookHealth.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "include_recording_links", n => { IncludeRecordingLinks = n.GetBoolValue(); } },
                 { "inserted_at", n => { InsertedAt = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "oauth_application_id", n => { OauthApplicationId = n.GetGuidValue(); } },
                 { "recording_links_effective", n => { RecordingLinksEffective = n.GetBoolValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Webhook_state>(); } },
+                { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Webhook_state>(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -127,16 +127,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("created_by_user_id", CreatedByUserId);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("disabled_at", DisabledAt);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Webhook_disabled_reason>("disabled_reason", DisabledReason);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Webhook_disabled_reason>("disabled_reason", DisabledReason);
             writer.WriteCollectionOfPrimitiveValues<string>("event_types", EventTypes);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth>("health", Health);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.WebhookHealth>("health", Health);
             writer.WriteGuidValue("id", Id);
             writer.WriteBoolValue("include_recording_links", IncludeRecordingLinks);
             writer.WriteDateTimeOffsetValue("inserted_at", InsertedAt);
             writer.WriteStringValue("name", Name);
             writer.WriteGuidValue("oauth_application_id", OauthApplicationId);
             writer.WriteBoolValue("recording_links_effective", RecordingLinksEffective);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Webhook_state>("state", State);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Webhook_state>("state", State);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);

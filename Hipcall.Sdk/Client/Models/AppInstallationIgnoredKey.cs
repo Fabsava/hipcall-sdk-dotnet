@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A setting that was not stored, and why.
@@ -24,9 +24,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Key { get; set; }
 #endif
         /// <summary>forbidden_key: the key names a secret (token, password, secret, verifier, cookie, session) and must never be sent. The others name the part of the entry that broke the rules: the key itself, the entry not being an object, its type, value, default, label, group or options.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey_reason? Reason { get; set; }
+        public global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey_reason? Reason { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey"/> and sets the default values.
         /// </summary>
         public AppInstallationIgnoredKey()
         {
@@ -35,12 +35,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey();
+            return new global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -51,7 +51,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "key", n => { Key = n.GetStringValue(); } },
-                { "reason", n => { Reason = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey_reason>(); } },
+                { "reason", n => { Reason = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey_reason>(); } },
             };
         }
         /// <summary>
@@ -62,7 +62,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("key", Key);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey_reason>("reason", Reason);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey_reason>("reason", Reason);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The numbers the webhook&apos;s page in Hipcall shows. Counts cover the last 24 hours;`pending` is everything still waiting to be sent.
@@ -20,16 +20,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Of those, given up on after the last retry.</summary>
         public int? Failed { get; set; }
         /// <summary>`failing` when under 90% of finished deliveries succeeded and some are still waiting.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_health_state? HealthState { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookHealth_health_state? HealthState { get; set; }
         /// <summary>Last event queued for this webhook.</summary>
         public DateTimeOffset? LastDeliveryAt { get; set; }
         /// <summary>The most recent attempt that did not get a 2xx response.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure? LastFailure { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure? LastFailure { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure LastFailure { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure LastFailure { get; set; }
 #endif
         /// <summary>Last 2xx response from your server.</summary>
         public DateTimeOffset? LastSuccessAt { get; set; }
@@ -44,7 +44,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Deliveries created in the last 24 hours.</summary>
         public int? Total { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.WebhookHealth"/> and sets the default values.
         /// </summary>
         public WebhookHealth()
         {
@@ -53,12 +53,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookHealth"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.WebhookHealth CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth();
+            return new global::Hipcall.Sdk.Client.Models.WebhookHealth();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -70,9 +70,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "avg_duration_ms", n => { AvgDurationMs = n.GetIntValue(); } },
                 { "failed", n => { Failed = n.GetIntValue(); } },
-                { "health_state", n => { HealthState = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_health_state>(); } },
+                { "health_state", n => { HealthState = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.WebhookHealth_health_state>(); } },
                 { "last_delivery_at", n => { LastDeliveryAt = n.GetDateTimeOffsetValue(); } },
-                { "last_failure", n => { LastFailure = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure>(global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure.CreateFromDiscriminatorValue); } },
+                { "last_failure", n => { LastFailure = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure>(global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure.CreateFromDiscriminatorValue); } },
                 { "last_success_at", n => { LastSuccessAt = n.GetDateTimeOffsetValue(); } },
                 { "next_attempt_at", n => { NextAttemptAt = n.GetDateTimeOffsetValue(); } },
                 { "pending", n => { Pending = n.GetIntValue(); } },
@@ -90,9 +90,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("avg_duration_ms", AvgDurationMs);
             writer.WriteIntValue("failed", Failed);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_health_state>("health_state", HealthState);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.WebhookHealth_health_state>("health_state", HealthState);
             writer.WriteDateTimeOffsetValue("last_delivery_at", LastDeliveryAt);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure>("last_failure", LastFailure);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure>("last_failure", LastFailure);
             writer.WriteDateTimeOffsetValue("last_success_at", LastSuccessAt);
             writer.WriteDateTimeOffsetValue("next_attempt_at", NextAttemptAt);
             writer.WriteIntValue("pending", Pending);

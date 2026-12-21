@@ -1,10 +1,10 @@
-# Hipcall .NET SDK (Deneme)
+# Hipcall .NET SDK
 
-[![NuGet Version](https://img.shields.io/nuget/v/Hipcall.Sdk.Deneme.svg?style=flat-square)](https://www.nuget.org/packages/Hipcall.Sdk.Deneme)
+[![NuGet Version](https://img.shields.io/nuget/v/Hipcall.Sdk.svg?style=flat-square)](https://www.nuget.org/packages/Hipcall.Sdk)
 [![.NET](https://img.shields.io/badge/.NET-8.0-purple.svg?style=flat-square)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-Hipcall API V3 ile C# ve .NET projelerinizde tam entegrasyon sağlamak için geliştirilmiş, Kiota tabanlı resmi/deneme .NET SDK'sidir. Bu kütüphane, Hipcall'ın sunduğu telekomünikasyon, CRM ve iletişim altyapısını .NET ekosistemine modern, tip güvenli (type-safe) ve yüksek performanslı bir şekilde taşımayı hedefler.
+Hipcall API V3 ile C# ve .NET projelerinizde tam entegrasyon sağlamak için geliştirilmiş, Kiota tabanlı resmi .NET SDK'sidir. Bu kütüphane, Hipcall'ın sunduğu telekomünikasyon, CRM ve iletişim altyapısını .NET ekosistemine modern, tip güvenli (type-safe) ve yüksek performanslı bir şekilde taşımayı hedefler.
 
 ## 🚀 Özellikler
 
@@ -22,12 +22,12 @@ Paketi projenize NuGet üzerinden dahil edebilirsiniz:
 
 **.NET CLI ile:**
 ```bash
-dotnet add package Hipcall.Sdk.Deneme
+dotnet add package Hipcall.Sdk
 ```
 
 **Package Manager Console ile:**
 ```powershell
-Install-Package Hipcall.Sdk.Deneme
+Install-Package Hipcall.Sdk
 ```
 
 ## 🛠️ Hızlı Başlangıç (Quick Start)
@@ -44,7 +44,7 @@ SDK iki farklı kimlik doğrulama yöntemini destekler:
 `Program.cs` dosyanızda tek satırla ekleyin:
 
 ```csharp
-using Hipcall.Sdk.Deneme.DependencyInjection;
+using Hipcall.Sdk.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -61,7 +61,7 @@ var app = builder.Build();
 
 #### B) DI Olmadan (Konsol / Script / Arka Plan Görevleri)
 ```csharp
-using Hipcall.Sdk.Deneme.Client;
+using Hipcall.Sdk.Client;
 
 // Tek satırda istemciyi oluşturun
 var client = HipcallClient.Create("your_api_token_here");
@@ -77,7 +77,7 @@ Console.WriteLine($"Kullanıcı: {profile?.Data?.User?.FullName}");
 `Program.cs` dosyanızda OAuth2 ayarlarınızı girin:
 
 ```csharp
-using Hipcall.Sdk.Deneme.DependencyInjection;
+using Hipcall.Sdk.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -94,7 +94,7 @@ var app = builder.Build();
 OAuth2 kullanıldığında, varsayılan olarak token'lar bellekte (`InMemoryTokenStore`) tutulur. Sayfa yenilemelerinde veya uygulama yeniden başladığında oturumun kaybolmaması için kendi `ITokenStore` uygulamanızı (EF Core, Redis vb.) servislere ekleyebilirsiniz:
 
 ```csharp
-using Hipcall.Sdk.Deneme.Authentication;
+using Hipcall.Sdk.Authentication;
 
 public class MyDatabaseTokenStore : ITokenStore
 {
@@ -115,7 +115,7 @@ builder.Services.AddHipcallSdk(options => { ... });
 İstemciyi Dependency Injection üzerinden çekip doğrudan API çağrısı yapabilirsiniz:
 
 ```csharp
-using Hipcall.Sdk.Deneme.Client;
+using Hipcall.Sdk.Client;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]

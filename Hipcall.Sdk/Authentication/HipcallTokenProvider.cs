@@ -1,8 +1,8 @@
-using Hipcall.Sdk.Deneme.Configuration;
+using Hipcall.Sdk.Configuration;
 using Microsoft.Extensions.Options;
 using Microsoft.Kiota.Abstractions.Authentication;
 
-namespace Hipcall.Sdk.Deneme.Authentication;
+namespace Hipcall.Sdk.Authentication;
 
 /// <summary>
 /// Kiota <see cref="IAccessTokenProvider"/> that supports both static permanent API Tokens

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// One activity.
@@ -18,13 +18,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>One event on a contact, company or deal: a call, a conversation, a note, a dealchange, a meeting, a payment recorded by another system… `type` says which; name itwith the `label` of `GET /api/v3/activity-types`. `payload` is the type&apos;s data in itscurrent version; the ids in it are named in `names`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Activity? Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Activity? Data { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Activity Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Activity Data { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ActivityResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.ActivityResponse"/> and sets the default values.
         /// </summary>
         public ActivityResponse()
         {
@@ -33,12 +33,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ActivityResponse"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.ActivityResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.ActivityResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.ActivityResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.ActivityResponse();
+            return new global::Hipcall.Sdk.Client.Models.ActivityResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -48,7 +48,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Activity>(global::Hipcall.Sdk.Deneme.Client.Models.Activity.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Activity>(global::Hipcall.Sdk.Client.Models.Activity.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,7 +58,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Activity>("data", Data);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Activity>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

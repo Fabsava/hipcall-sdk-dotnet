@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Numbers for sale. Empty while this region does not sell numbers.
@@ -18,21 +18,21 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Numbers for sale.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering>? Data { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.NumberOffering>? Data { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering> Data { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.NumberOffering> Data { get; set; }
 #endif
         /// <summary>Describes the whole list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta? Meta { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOfferingMeta? Meta { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta Meta { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOfferingMeta Meta { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingListResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.NumberOfferingListResponse"/> and sets the default values.
         /// </summary>
         public NumberOfferingListResponse()
         {
@@ -41,12 +41,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingListResponse"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.NumberOfferingListResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingListResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.NumberOfferingListResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingListResponse();
+            return new global::Hipcall.Sdk.Client.Models.NumberOfferingListResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -56,8 +56,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering>(global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "meta", n => { Meta = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta>(global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.NumberOffering>(global::Hipcall.Sdk.Client.Models.NumberOffering.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.NumberOfferingMeta>(global::Hipcall.Sdk.Client.Models.NumberOfferingMeta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -67,8 +67,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering>("data", Data);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta>("meta", Meta);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.NumberOffering>("data", Data);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.NumberOfferingMeta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

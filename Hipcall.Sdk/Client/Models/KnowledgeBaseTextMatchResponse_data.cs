@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -17,15 +17,15 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>At most `limit`, best first.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles>? Articles { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles>? Articles { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles> Articles { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles> Articles { get; set; }
 #endif
         /// <summary>`menu_path_or_context` for a text of one or two words: it counted only inside a menu path or next to a context label.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_rule? Rule { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_rule? Rule { get; set; }
         /// <summary>Not searched: `too_short` when no part of the text has 3 characters, `too_many_placeholders` with more than 3 `%{name}` placeholders.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_skipped? Skipped { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_skipped? Skipped { get; set; }
         /// <summary>The text as sent, trimmed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -37,7 +37,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>How many articles contain it.</summary>
         public int? Total { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data"/> and sets the default values.
         /// </summary>
         public KnowledgeBaseTextMatchResponse_data()
         {
@@ -46,12 +46,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data();
+            return new global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -61,9 +61,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "articles", n => { Articles = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles>(global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "rule", n => { Rule = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_rule>(); } },
-                { "skipped", n => { Skipped = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_skipped>(); } },
+                { "articles", n => { Articles = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles>(global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "rule", n => { Rule = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_rule>(); } },
+                { "skipped", n => { Skipped = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_skipped>(); } },
                 { "text", n => { Text = n.GetStringValue(); } },
                 { "total", n => { Total = n.GetIntValue(); } },
             };
@@ -75,9 +75,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles>("articles", Articles);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_rule>("rule", Rule);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_skipped>("skipped", Skipped);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles>("articles", Articles);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_rule>("rule", Rule);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_skipped>("skipped", Skipped);
             writer.WriteStringValue("text", Text);
             writer.WriteIntValue("total", Total);
             writer.WriteAdditionalData(AdditionalData);

@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Ends a won deal&apos;s subscription (a churn).
@@ -19,10 +19,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Open related deals (renewal, upsell) to close as lost with this end</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealEndCreateRequest_close>? Close { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealEndCreateRequest_close>? Close { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealEndCreateRequest_close> Close { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealEndCreateRequest_close> Close { get; set; }
 #endif
         /// <summary>The subscription&apos;s last day</summary>
         public Date? EndedOn { get; set; }
@@ -53,12 +53,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealEndCreateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealEndCreateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealEndCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealEndCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealEndCreateRequest();
+            return new global::Hipcall.Sdk.Client.Models.DealEndCreateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -69,7 +69,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "churn_reason_id", n => { ChurnReasonId = n.GetLongValue(); } },
-                { "close", n => { Close = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealEndCreateRequest_close>(global::Hipcall.Sdk.Deneme.Client.Models.DealEndCreateRequest_close.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "close", n => { Close = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealEndCreateRequest_close>(global::Hipcall.Sdk.Client.Models.DealEndCreateRequest_close.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "ended_on", n => { EndedOn = n.GetDateValue(); } },
                 { "lock_reason", n => { LockReason = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
@@ -84,7 +84,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("churn_reason_id", ChurnReasonId);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealEndCreateRequest_close>("close", Close);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealEndCreateRequest_close>("close", Close);
             writer.WriteDateValue("ended_on", EndedOn);
             writer.WriteStringValue("lock_reason", LockReason);
             writer.WriteStringValue("note", Note);

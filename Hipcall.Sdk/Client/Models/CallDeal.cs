@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The deal a call is linked to, as the token&apos;s user sees it, and what theuser can link it to.A call is linked to at most one deal. A call that only appears on a dealbecause its contact or company is on that deal is not linked: `deal` is`null` for it.A call linked to a deleted deal reads as not linked. A call linked to adeal the user cannot see has `deal: null`, empty `options` and`excluded_deal_ids`, and every change answers 404: nobody can take acall off a deal they cannot see. The call&apos;s `deal_id` (GET/api/v3/calls/{call_id}) is still set for it, so `deal_id` set with`deal` null means &quot;linked to a deal you cannot see&quot;: show no dealchoices for that call.
@@ -18,10 +18,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The deal the call is linked to. Null when it is not linked to one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealRef? Deal { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealRef? Deal { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealRef Deal { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealRef Deal { get; set; }
 #endif
         /// <summary>Deals the call was removed from (&quot;not about this deal&quot;), oldestfirst, limited to deals the user can see. A call removed from a dealdoes not appear on that deal&apos;s page until it is linked to it again.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -32,7 +32,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public List<int?> ExcludedDealIds { get; set; }
 #endif
         /// <summary>How the call was linked. `origin`: the call was started from thedeal&apos;s page. `manual`: a user linked it. Null when `deal` is null.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.CallDeal_link? Link { get; set; }
+        public global::Hipcall.Sdk.Client.Models.CallDeal_link? Link { get; set; }
         /// <summary>When the call was linked, UTC. For an `origin` link, when the call was recorded. Null when `deal` is null.</summary>
         public DateTimeOffset? LinkedAt { get; set; }
         /// <summary>The user who linked the call (`manual` links). Null for `origin` links, when `deal` is null, or when that user was deleted.</summary>
@@ -40,13 +40,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>One-tap choices: the open deals of the call&apos;s contact and companythat the user can see, newest first, at most 20. Closed deals canstill be linked by id (find them with GET /api/v3/deals). Neverlists a deal in `excluded_deal_ids`: the user already said the callis not about it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealRef>? Options { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealRef>? Options { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealRef> Options { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealRef> Options { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.CallDeal"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.CallDeal"/> and sets the default values.
         /// </summary>
         public CallDeal()
         {
@@ -55,12 +55,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.CallDeal"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.CallDeal"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.CallDeal CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.CallDeal CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.CallDeal();
+            return new global::Hipcall.Sdk.Client.Models.CallDeal();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -70,12 +70,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "deal", n => { Deal = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealRef>(global::Hipcall.Sdk.Deneme.Client.Models.DealRef.CreateFromDiscriminatorValue); } },
+                { "deal", n => { Deal = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealRef>(global::Hipcall.Sdk.Client.Models.DealRef.CreateFromDiscriminatorValue); } },
                 { "excluded_deal_ids", n => { ExcludedDealIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
-                { "link", n => { Link = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.CallDeal_link>(); } },
+                { "link", n => { Link = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.CallDeal_link>(); } },
                 { "linked_at", n => { LinkedAt = n.GetDateTimeOffsetValue(); } },
                 { "linked_by_user_id", n => { LinkedByUserId = n.GetIntValue(); } },
-                { "options", n => { Options = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealRef>(global::Hipcall.Sdk.Deneme.Client.Models.DealRef.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "options", n => { Options = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealRef>(global::Hipcall.Sdk.Client.Models.DealRef.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -85,12 +85,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealRef>("deal", Deal);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealRef>("deal", Deal);
             writer.WriteCollectionOfPrimitiveValues<int?>("excluded_deal_ids", ExcludedDealIds);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.CallDeal_link>("link", Link);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.CallDeal_link>("link", Link);
             writer.WriteDateTimeOffsetValue("linked_at", LinkedAt);
             writer.WriteIntValue("linked_by_user_id", LinkedByUserId);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealRef>("options", Options);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealRef>("options", Options);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

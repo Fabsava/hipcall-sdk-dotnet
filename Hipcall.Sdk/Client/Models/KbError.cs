@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A refused knowledge base or media request. `error` is a stable code to branch on;`errors.detail` explains it in English.- 403: `insufficient_scope`, `publish_permission_required`,  `structure_permission_required`, or no `error` when the token&apos;s user lacks the  permission.- 409: `use_working_copy`, `not_revision_tracked`, `not_published`,  `approval_required`, `approval_not_required`, `nothing_to_submit`,  `already_published`, `in_review`, `not_in_review`, `no_eligible_approver`,  `retired`.- 412: `precondition_failed`.- 422: `name_taken` (with `article_id`, `content_id`, `name` of the article holding  the name), `identity_missing`, `identity_unavailable`, `order_mismatch`,  `category_not_found`, `content_incomplete` (with `fields`), `invalid_base64`,  `unsupported_type`, `too_large`, `private_required`, `invalid_texts`,  `search_timeout`.- 502: `storage_failed`.
@@ -27,15 +27,15 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>A human-readable `detail`, plus the fields some codes carry.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.KbError_errors? Errors { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KbError_errors? Errors { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.KbError_errors Errors { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KbError_errors Errors { get; set; }
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KbError"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.KbError"/> and sets the default values.
         /// </summary>
         public KbError()
         {
@@ -44,12 +44,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KbError"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.KbError"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.KbError CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.KbError CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.KbError();
+            return new global::Hipcall.Sdk.Client.Models.KbError();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -60,7 +60,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "error", n => { Error = n.GetStringValue(); } },
-                { "errors", n => { Errors = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.KbError_errors>(global::Hipcall.Sdk.Deneme.Client.Models.KbError_errors.CreateFromDiscriminatorValue); } },
+                { "errors", n => { Errors = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.KbError_errors>(global::Hipcall.Sdk.Client.Models.KbError_errors.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -71,7 +71,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("error", Error);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.KbError_errors>("errors", Errors);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.KbError_errors>("errors", Errors);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

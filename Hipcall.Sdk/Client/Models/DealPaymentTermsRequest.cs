@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Sets or clears the deal&apos;s payment terms. A group left out is not changed; `null` makesit follow the pipeline and account again.
@@ -16,10 +16,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The last payment day. `offset`: `days` from the period&apos;s first day (negative = before;in arrears, from the request day and never negative). `day_of_month`: the first `day`(1–31) on or after the period start and the request day; in a shorter month, its lastday. `null`: as the pipeline and account say.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_last_day? LastDay { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_last_day? LastDay { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_last_day LastDay { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_last_day LastDay { get; set; }
 #endif
         /// <summary>Why a locked deal is changed. Needed only when the deal is locked by a won partner dealand you have the permission to write through that lock; a manual lock cannot bewritten through. Recorded in the deal&apos;s audit log.Also needed to change who pays (`company_id`, or `contact_id` on a deal without acompany) on a deal tied to a card: a card payment was taken or auto-pay is onThat needs the &quot;Charge saved cards and refund card payments&quot; permission (409 `deal_locked`without it, 422 `lock_reason_required` without a reason) and turns auto-pay off.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -40,20 +40,20 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>When payment is requested. `advance`: `days` before the period starts (0 = its firstday). `arrears`: `days` after the period ends (0 = its last day); a deal billed inarrears has no pay button in its quote. `null`: as the pipeline and account say.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request? Request { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request? Request { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request Request { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request Request { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest();
+            return new global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -63,10 +63,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "last_day", n => { LastDay = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_last_day>(global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_last_day.CreateFromDiscriminatorValue); } },
+                { "last_day", n => { LastDay = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_last_day>(global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_last_day.CreateFromDiscriminatorValue); } },
                 { "lock_reason", n => { LockReason = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
-                { "request", n => { Request = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request>(global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request.CreateFromDiscriminatorValue); } },
+                { "request", n => { Request = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request>(global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -76,10 +76,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_last_day>("last_day", LastDay);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_last_day>("last_day", LastDay);
             writer.WriteStringValue("lock_reason", LockReason);
             writer.WriteStringValue("note", Note);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request>("request", Request);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request>("request", Request);
         }
     }
 }

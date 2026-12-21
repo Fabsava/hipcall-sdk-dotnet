@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Fields to change. Send only what changes. `state` alone works on any plan; the otherfields need a plan that includes webhooks.
@@ -24,10 +24,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Event types to send; replaces the current list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest_event_types?>? EventTypes { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest_event_types?>? EventTypes { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest_event_types?> EventTypes { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest_event_types?> EventTypes { get; set; }
 #endif
         /// <summary>Send links to call recordings and voicemail. Same requirements as on create.</summary>
         public bool? IncludeRecordingLinks { get; set; }
@@ -40,7 +40,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Name { get; set; }
 #endif
         /// <summary>`passive` stops sending and drops what was waiting; `active` sends events from now on.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest_state? State { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest_state? State { get; set; }
         /// <summary>HTTPS address events are POSTed to. A user name or password in the address is refused: verify each request with the `webhook-signature` header.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -52,12 +52,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest();
+            return new global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -68,10 +68,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "event_types", n => { EventTypes = n.GetCollectionOfEnumValues<global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest_event_types>()?.AsList(); } },
+                { "event_types", n => { EventTypes = n.GetCollectionOfEnumValues<global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest_event_types>()?.AsList(); } },
                 { "include_recording_links", n => { IncludeRecordingLinks = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest_state>(); } },
+                { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest_state>(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
         }
@@ -83,10 +83,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("description", Description);
-            writer.WriteCollectionOfEnumValues<global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest_event_types>("event_types", EventTypes);
+            writer.WriteCollectionOfEnumValues<global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest_event_types>("event_types", EventTypes);
             writer.WriteBoolValue("include_recording_links", IncludeRecordingLinks);
             writer.WriteStringValue("name", Name);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookUpdateRequest_state>("state", State);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.WebhookUpdateRequest_state>("state", State);
             writer.WriteStringValue("url", Url);
         }
     }

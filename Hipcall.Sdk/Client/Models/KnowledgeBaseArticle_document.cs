@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Document identity and periodic review, in a knowledge base with document control; null otherwise.
@@ -29,11 +29,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Next periodic review. Moves on publish and on a &quot;reviewed, no change&quot; mark.</summary>
         public Date? ReviewDueOn { get; set; }
         /// <summary>Against the token user&apos;s calendar day and the account&apos;s reminder window (`upcoming` = inside it), as the badge on the screen.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document_review_status? ReviewStatus { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document_review_status? ReviewStatus { get; set; }
         /// <summary>Document type id.</summary>
         public int? TypeId { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document"/> and sets the default values.
         /// </summary>
         public KnowledgeBaseArticle_document()
         {
@@ -42,12 +42,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document();
+            return new global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -60,7 +60,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "owner_user_id", n => { OwnerUserId = n.GetIntValue(); } },
                 { "review_due_on", n => { ReviewDueOn = n.GetDateValue(); } },
-                { "review_status", n => { ReviewStatus = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document_review_status>(); } },
+                { "review_status", n => { ReviewStatus = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document_review_status>(); } },
                 { "type_id", n => { TypeId = n.GetIntValue(); } },
             };
         }
@@ -74,7 +74,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteStringValue("code", Code);
             writer.WriteIntValue("owner_user_id", OwnerUserId);
             writer.WriteDateValue("review_due_on", ReviewDueOn);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document_review_status>("review_status", ReviewStatus);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document_review_status>("review_status", ReviewStatus);
             writer.WriteIntValue("type_id", TypeId);
             writer.WriteAdditionalData(AdditionalData);
         }

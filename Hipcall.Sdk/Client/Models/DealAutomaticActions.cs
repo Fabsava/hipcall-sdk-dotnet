@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// «No automatic actions» (hipcall/hq#5250). While `enabled` is false, an unpaid due stillturns overdue (events, webhooks, reminders, card retries go on), but the deal is neverpaused, ended or marked unpaid. Set on the family parent; an upsell follows it(`follows_deal_id`). Added in December 2026.
@@ -30,7 +30,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Reason { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealAutomaticActions"/> and sets the default values.
         /// </summary>
         public DealAutomaticActions()
         {
@@ -39,12 +39,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealAutomaticActions"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealAutomaticActions CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions();
+            return new global::Hipcall.Sdk.Client.Models.DealAutomaticActions();
         }
         /// <summary>
         /// The deserialization information for the current model

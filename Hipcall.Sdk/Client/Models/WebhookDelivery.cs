@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// One event sent to one webhook, with its attempts. Deliveries are kept for 30 days.
@@ -20,10 +20,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Attempts, first to last.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt>? Attempts { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.WebhookAttempt>? Attempts { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt> Attempts { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.WebhookAttempt> Attempts { get; set; }
 #endif
         /// <summary>The `webhook-id` header; the same for every webhook that got this event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,17 +64,17 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The body that was sent. Recording links are never stored and show as null here. Only in Get a webhook delivery.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload? Payload { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload? Payload { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload Payload { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload Payload { get; set; }
 #endif
         /// <summary>`cancelled`: dropped because the webhook was made passive or turned off before it went out.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookDelivery_status? Status { get; set; }
         /// <summary>When it got a 2xx response.</summary>
         public DateTimeOffset? SucceededAt { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.WebhookDelivery"/> and sets the default values.
         /// </summary>
         public WebhookDelivery()
         {
@@ -83,12 +83,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookDelivery"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.WebhookDelivery CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery();
+            return new global::Hipcall.Sdk.Client.Models.WebhookDelivery();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -99,7 +99,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "attempt_count", n => { AttemptCount = n.GetIntValue(); } },
-                { "attempts", n => { Attempts = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt>(global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "attempts", n => { Attempts = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.WebhookAttempt>(global::Hipcall.Sdk.Client.Models.WebhookAttempt.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "event_id", n => { EventId = n.GetStringValue(); } },
                 { "event_type", n => { EventType = n.GetStringValue(); } },
                 { "failed_at", n => { FailedAt = n.GetDateTimeOffsetValue(); } },
@@ -109,8 +109,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "last_status_code", n => { LastStatusCode = n.GetIntValue(); } },
                 { "next_attempt_at", n => { NextAttemptAt = n.GetDateTimeOffsetValue(); } },
                 { "occurred_at", n => { OccurredAt = n.GetDateTimeOffsetValue(); } },
-                { "payload", n => { Payload = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload>(global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload.CreateFromDiscriminatorValue); } },
-                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_status>(); } },
+                { "payload", n => { Payload = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload>(global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload.CreateFromDiscriminatorValue); } },
+                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.WebhookDelivery_status>(); } },
                 { "succeeded_at", n => { SucceededAt = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -122,7 +122,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("attempt_count", AttemptCount);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt>("attempts", Attempts);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.WebhookAttempt>("attempts", Attempts);
             writer.WriteStringValue("event_id", EventId);
             writer.WriteStringValue("event_type", EventType);
             writer.WriteDateTimeOffsetValue("failed_at", FailedAt);
@@ -132,8 +132,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("last_status_code", LastStatusCode);
             writer.WriteDateTimeOffsetValue("next_attempt_at", NextAttemptAt);
             writer.WriteDateTimeOffsetValue("occurred_at", OccurredAt);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload>("payload", Payload);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_status>("status", Status);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload>("payload", Payload);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.WebhookDelivery_status>("status", Status);
             writer.WriteDateTimeOffsetValue("succeeded_at", SucceededAt);
             writer.WriteAdditionalData(AdditionalData);
         }

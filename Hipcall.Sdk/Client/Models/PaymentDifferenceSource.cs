@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Where a difference comes from: a line of a won deal changed (or was deleted) in a periodthat was paid or had started. The difference is (new period amount − old period amount)× `days` ÷ `period_days`. Added in December 2026.
@@ -55,11 +55,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The quantity before the change; null when only the price changed.</summary>
         public double? QuantityBefore { get; set; }
         /// <summary>`switch_unused`: the unused part of the old deal after an upgrade or downgrade.`line_ended_early`: a line ended early without a refund, from the day after its lastday (or from the day it was written). `early_end_cancelled`: that early end wascancelled. Added in December 2026.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource_reason? Reason { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource_reason? Reason { get; set; }
         /// <summary>The due it corrects.</summary>
         public int? SourceDueId { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource"/> and sets the default values.
         /// </summary>
         public PaymentDifferenceSource()
         {
@@ -68,12 +68,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource();
+            return new global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -96,7 +96,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "period_start", n => { PeriodStart = n.GetDateValue(); } },
                 { "quantity_after", n => { QuantityAfter = n.GetDoubleValue(); } },
                 { "quantity_before", n => { QuantityBefore = n.GetDoubleValue(); } },
-                { "reason", n => { Reason = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource_reason>(); } },
+                { "reason", n => { Reason = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource_reason>(); } },
                 { "source_due_id", n => { SourceDueId = n.GetIntValue(); } },
             };
         }
@@ -120,7 +120,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteDateValue("period_start", PeriodStart);
             writer.WriteDoubleValue("quantity_after", QuantityAfter);
             writer.WriteDoubleValue("quantity_before", QuantityBefore);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource_reason>("reason", Reason);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource_reason>("reason", Reason);
             writer.WriteIntValue("source_due_id", SourceDueId);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Present only in the publish response.
@@ -18,7 +18,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>People who are emailed; 0 when send_emails was false.</summary>
         public int? Recipients { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementResponse_meta"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.AnnouncementResponse_meta"/> and sets the default values.
         /// </summary>
         public AnnouncementResponse_meta()
         {
@@ -27,12 +27,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementResponse_meta"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.AnnouncementResponse_meta"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementResponse_meta CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.AnnouncementResponse_meta CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementResponse_meta();
+            return new global::Hipcall.Sdk.Client.Models.AnnouncementResponse_meta();
         }
         /// <summary>
         /// The deserialization information for the current model

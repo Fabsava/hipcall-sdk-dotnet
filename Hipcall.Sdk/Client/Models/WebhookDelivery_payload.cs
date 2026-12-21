@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The body that was sent. Recording links are never stored and show as null here. Only in Get a webhook delivery.
@@ -16,7 +16,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload"/> and sets the default values.
         /// </summary>
         public WebhookDelivery_payload()
         {
@@ -25,12 +25,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookDelivery_payload();
+            return new global::Hipcall.Sdk.Client.Models.WebhookDelivery_payload();
         }
         /// <summary>
         /// The deserialization information for the current model

@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A line item of a deal: a copy of a catalog product taken when it was added, or free text. Amounts are net, in the deal&apos;s currency. Added in November 2026.
@@ -19,7 +19,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Number of billing periods; `null` = until cancelled</summary>
         public int? BillingCycles { get; set; }
         /// <summary>Billing frequency</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_billing_frequency? BillingFrequency { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealLineItem_billing_frequency? BillingFrequency { get; set; }
         /// <summary>Product code</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,7 +33,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Communications tax (ÖİV) rate, percent</summary>
         public double? CommunicationsTaxRate { get; set; }
         /// <summary>Discount type</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_discount_type? DiscountType { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealLineItem_discount_type? DiscountType { get; set; }
         /// <summary>Percent (0-100) or amount, deducted from the line total in every period</summary>
         public double? DiscountValue { get; set; }
         /// <summary>The line&apos;s last day of service when it was ended early without a refund(`POST /deals/{id}/line-items/{line_id}/end-early`); null otherwise. The line keepsits row; it stops counting in `mrr` and `arr` the day after. Added in December 2026.</summary>
@@ -49,7 +49,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Last day of the line&apos;s term (inclusive); `null` = the term follows `billing_cycles`. When set, a partial last period is prorated: whole months from the start date (or the deal&apos;s `service_starts_on`), then the remaining days over that month&apos;s length. The deal&apos;s `amount` includes the prorated value; `total` stays per period.</summary>
         public Date? EndsOn { get; set; }
         /// <summary>Excise duty (ÖTV) type</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_excise_duty_type? ExciseDutyType { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealLineItem_excise_duty_type? ExciseDutyType { get; set; }
         /// <summary>Excise duty: a percent, or an amount per unit</summary>
         public double? ExciseDutyValue { get; set; }
         /// <summary>ID</summary>
@@ -57,10 +57,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>A one-time line paid in installments: 2–36 days and amounts that add up to `total`,each requested as its own due. null for a single payment; send null to remove theplan. Recurring lines cannot have one. Added in December 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_installments>? Installments { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealLineItem_installments>? Installments { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_installments> Installments { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealLineItem_installments> Installments { get; set; }
 #endif
         /// <summary>Name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -75,10 +75,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The catalog product in `product_id`, `{id, name, external_id}`, as it is now in the catalog; `null` for a free-text line. Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product? Product { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealLineItem_product? Product { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product Product { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealLineItem_product Product { get; set; }
 #endif
         /// <summary>The catalog product it was copied from; `null` for a free-text line</summary>
         public int? ProductId { get; set; }
@@ -111,7 +111,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>VAT withholding, percent of the VAT (20 = 2/10)</summary>
         public double? VatWithholdingRate { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealLineItem"/> and sets the default values.
         /// </summary>
         public DealLineItem()
         {
@@ -120,12 +120,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealLineItem"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealLineItem CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem();
+            return new global::Hipcall.Sdk.Client.Models.DealLineItem();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -136,22 +136,22 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "billing_cycles", n => { BillingCycles = n.GetIntValue(); } },
-                { "billing_frequency", n => { BillingFrequency = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_billing_frequency>(); } },
+                { "billing_frequency", n => { BillingFrequency = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealLineItem_billing_frequency>(); } },
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "commissionable", n => { Commissionable = n.GetBoolValue(); } },
                 { "communications_tax_rate", n => { CommunicationsTaxRate = n.GetDoubleValue(); } },
-                { "discount_type", n => { DiscountType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_discount_type>(); } },
+                { "discount_type", n => { DiscountType = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealLineItem_discount_type>(); } },
                 { "discount_value", n => { DiscountValue = n.GetDoubleValue(); } },
                 { "ended_early_on", n => { EndedEarlyOn = n.GetDateValue(); } },
                 { "ended_early_reason", n => { EndedEarlyReason = n.GetStringValue(); } },
                 { "ends_on", n => { EndsOn = n.GetDateValue(); } },
-                { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_excise_duty_type>(); } },
+                { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealLineItem_excise_duty_type>(); } },
                 { "excise_duty_value", n => { ExciseDutyValue = n.GetDoubleValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "installments", n => { Installments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_installments>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_installments.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "installments", n => { Installments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealLineItem_installments>(global::Hipcall.Sdk.Client.Models.DealLineItem_installments.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "position", n => { Position = n.GetIntValue(); } },
-                { "product", n => { Product = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product.CreateFromDiscriminatorValue); } },
+                { "product", n => { Product = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealLineItem_product>(global::Hipcall.Sdk.Client.Models.DealLineItem_product.CreateFromDiscriminatorValue); } },
                 { "product_id", n => { ProductId = n.GetIntValue(); } },
                 { "quantity", n => { Quantity = n.GetDoubleValue(); } },
                 { "starts_on", n => { StartsOn = n.GetDateValue(); } },
@@ -171,22 +171,22 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("billing_cycles", BillingCycles);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_billing_frequency>("billing_frequency", BillingFrequency);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealLineItem_billing_frequency>("billing_frequency", BillingFrequency);
             writer.WriteStringValue("code", Code);
             writer.WriteBoolValue("commissionable", Commissionable);
             writer.WriteDoubleValue("communications_tax_rate", CommunicationsTaxRate);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_discount_type>("discount_type", DiscountType);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealLineItem_discount_type>("discount_type", DiscountType);
             writer.WriteDoubleValue("discount_value", DiscountValue);
             writer.WriteDateValue("ended_early_on", EndedEarlyOn);
             writer.WriteStringValue("ended_early_reason", EndedEarlyReason);
             writer.WriteDateValue("ends_on", EndsOn);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_excise_duty_type>("excise_duty_type", ExciseDutyType);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealLineItem_excise_duty_type>("excise_duty_type", ExciseDutyType);
             writer.WriteDoubleValue("excise_duty_value", ExciseDutyValue);
             writer.WriteIntValue("id", Id);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_installments>("installments", Installments);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealLineItem_installments>("installments", Installments);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("position", Position);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product>("product", Product);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealLineItem_product>("product", Product);
             writer.WriteIntValue("product_id", ProductId);
             writer.WriteDoubleValue("quantity", Quantity);
             writer.WriteDateValue("starts_on", StartsOn);

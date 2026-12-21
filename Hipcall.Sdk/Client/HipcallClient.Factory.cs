@@ -1,8 +1,8 @@
-using Hipcall.Sdk.Deneme.Authentication;
+using Hipcall.Sdk.Authentication;
 using Microsoft.Kiota.Abstractions.Authentication;
 using Microsoft.Kiota.Http.HttpClientLibrary;
 
-namespace Hipcall.Sdk.Deneme.Client;
+namespace Hipcall.Sdk.Client;
 
 public partial class HipcallClient
 {

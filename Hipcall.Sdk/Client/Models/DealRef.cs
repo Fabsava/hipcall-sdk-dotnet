@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A deal in short: enough to name it and place it in its pipeline. Fetch GET /api/v3/deals/{id} for the rest.
@@ -28,23 +28,23 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The pipeline the deal is in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealRef_pipeline? Pipeline { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealRef_pipeline? Pipeline { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealRef_pipeline Pipeline { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealRef_pipeline Pipeline { get; set; }
 #endif
         /// <summary>The stage the deal is at.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealRef_stage? Stage { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealRef_stage? Stage { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealRef_stage Stage { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealRef_stage Stage { get; set; }
 #endif
         /// <summary>`waiting` while the deal is open, then `won` or `lost`.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealRef_state? State { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealRef_state? State { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealRef"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealRef"/> and sets the default values.
         /// </summary>
         public DealRef()
         {
@@ -53,12 +53,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealRef"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealRef"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealRef CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealRef CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealRef();
+            return new global::Hipcall.Sdk.Client.Models.DealRef();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -70,9 +70,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "pipeline", n => { Pipeline = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealRef_pipeline>(global::Hipcall.Sdk.Deneme.Client.Models.DealRef_pipeline.CreateFromDiscriminatorValue); } },
-                { "stage", n => { Stage = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealRef_stage>(global::Hipcall.Sdk.Deneme.Client.Models.DealRef_stage.CreateFromDiscriminatorValue); } },
-                { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealRef_state>(); } },
+                { "pipeline", n => { Pipeline = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealRef_pipeline>(global::Hipcall.Sdk.Client.Models.DealRef_pipeline.CreateFromDiscriminatorValue); } },
+                { "stage", n => { Stage = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealRef_stage>(global::Hipcall.Sdk.Client.Models.DealRef_stage.CreateFromDiscriminatorValue); } },
+                { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealRef_state>(); } },
             };
         }
         /// <summary>
@@ -84,9 +84,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealRef_pipeline>("pipeline", Pipeline);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealRef_stage>("stage", Stage);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealRef_state>("state", State);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealRef_pipeline>("pipeline", Pipeline);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealRef_stage>("stage", Stage);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealRef_state>("state", State);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

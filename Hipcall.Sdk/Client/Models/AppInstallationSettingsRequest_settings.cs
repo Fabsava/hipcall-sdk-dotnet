@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Settings keyed by wire name (lowercase letters, digits and underscores,starting with a letter, at most 64 characters). Each value is an object:`value` and `default` (boolean, number, string of at most 255characters, or null), `type` (bool, enum, int, float or string),`group` (at most 64 characters), `label` (at most 128 characters) and,for enums, `options` (at most 32 scalars). `group` and `label` aretranslation keys and may not contain `%{`. An entry that breaks theserules, or whose key names a secret, is not stored and is listed in`ignored_keys`; the rest of the snapshot is stored.
@@ -16,7 +16,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings"/> and sets the default values.
         /// </summary>
         public AppInstallationSettingsRequest_settings()
         {
@@ -25,12 +25,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings();
+            return new global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings();
         }
         /// <summary>
         /// The deserialization information for the current model

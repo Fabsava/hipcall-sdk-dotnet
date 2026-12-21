@@ -5,13 +5,13 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A webhook together with its signing secret. Returned only when the webhook is createdand when its secret is replaced; no other response carries the secret.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class WebhookWithSecret : global::Hipcall.Sdk.Deneme.Client.Models.Webhook, IParsable
+    public partial class WebhookWithSecret : global::Hipcall.Sdk.Client.Models.Webhook, IParsable
     {
         /// <summary>After a replacement, requests are signed with the old secret as well until this time.</summary>
         public DateTimeOffset? PreviousSecretExpiresAt { get; set; }
@@ -26,12 +26,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookWithSecret"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookWithSecret"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::Hipcall.Sdk.Deneme.Client.Models.WebhookWithSecret CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::Hipcall.Sdk.Client.Models.WebhookWithSecret CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookWithSecret();
+            return new global::Hipcall.Sdk.Client.Models.WebhookWithSecret();
         }
         /// <summary>
         /// The deserialization information for the current model

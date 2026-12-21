@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A SIP connection: credentials a SIP device or service registers with, an extensionthat rings it, and the number it calls out from. Never carries the SIP password orthe termination password.
@@ -40,10 +40,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The account number used for outbound calls.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.SipConnection_number? Number { get; set; }
+        public global::Hipcall.Sdk.Client.Models.SipConnection_number? Number { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.SipConnection_number Number { get; set; }
+        public global::Hipcall.Sdk.Client.Models.SipConnection_number Number { get; set; }
 #endif
         /// <summary>Id of the account number used for outbound calls.</summary>
         public int? NumberId { get; set; }
@@ -84,7 +84,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Username { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.SipConnection"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.SipConnection"/> and sets the default values.
         /// </summary>
         public SipConnection()
         {
@@ -93,12 +93,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.SipConnection"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.SipConnection"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.SipConnection CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.SipConnection CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.SipConnection();
+            return new global::Hipcall.Sdk.Client.Models.SipConnection();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -113,7 +113,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "inserted_at", n => { InsertedAt = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "number", n => { Number = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.SipConnection_number>(global::Hipcall.Sdk.Deneme.Client.Models.SipConnection_number.CreateFromDiscriminatorValue); } },
+                { "number", n => { Number = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.SipConnection_number>(global::Hipcall.Sdk.Client.Models.SipConnection_number.CreateFromDiscriminatorValue); } },
                 { "number_id", n => { NumberId = n.GetIntValue(); } },
                 { "realm", n => { Realm = n.GetStringValue(); } },
                 { "termination_auth_enabled", n => { TerminationAuthEnabled = n.GetBoolValue(); } },
@@ -135,7 +135,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("id", Id);
             writer.WriteDateTimeOffsetValue("inserted_at", InsertedAt);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.SipConnection_number>("number", Number);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.SipConnection_number>("number", Number);
             writer.WriteIntValue("number_id", NumberId);
             writer.WriteStringValue("realm", Realm);
             writer.WriteBoolValue("termination_auth_enabled", TerminationAuthEnabled);

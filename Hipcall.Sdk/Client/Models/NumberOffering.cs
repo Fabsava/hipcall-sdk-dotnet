@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A country and number type for sale, its price in jeton and the documents it needs. Everyconstant comes as a stable key plus text in the requested language.
@@ -18,10 +18,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Every number renews on the 1st of the month; the first month is charged for the days left.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing? Billing { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_billing? Billing { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing Billing { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_billing Billing { get; set; }
 #endif
         /// <summary>The portal page the number is bought on. Numbers are bought in the portal only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -58,10 +58,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>What a company and what an individual must give.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents? Documents { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_documents? Documents { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents Documents { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_documents Documents { get; set; }
 #endif
         /// <summary>`&lt;country&gt;-&lt;number_type&gt;`, e.g. `GB-local`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -74,7 +74,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The buyer&apos;s address must be where the number is.</summary>
         public bool? LocalityMatters { get; set; }
         /// <summary>Number type key.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_number_type? NumberType { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_number_type? NumberType { get; set; }
         /// <summary>The number type in the requested language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,13 +86,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Price in jeton. `0` is free.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price? Price { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_price? Price { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price Price { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_price Price { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.NumberOffering"/> and sets the default values.
         /// </summary>
         public NumberOffering()
         {
@@ -101,12 +101,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.NumberOffering"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.NumberOffering CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering();
+            return new global::Hipcall.Sdk.Client.Models.NumberOffering();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -116,17 +116,17 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "billing", n => { Billing = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing>(global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing.CreateFromDiscriminatorValue); } },
+                { "billing", n => { Billing = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.NumberOffering_billing>(global::Hipcall.Sdk.Client.Models.NumberOffering_billing.CreateFromDiscriminatorValue); } },
                 { "buy_url", n => { BuyUrl = n.GetStringValue(); } },
                 { "calling_code", n => { CallingCode = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "country_name", n => { CountryName = n.GetStringValue(); } },
-                { "documents", n => { Documents = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents>(global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents.CreateFromDiscriminatorValue); } },
+                { "documents", n => { Documents = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.NumberOffering_documents>(global::Hipcall.Sdk.Client.Models.NumberOffering_documents.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "locality_matters", n => { LocalityMatters = n.GetBoolValue(); } },
-                { "number_type", n => { NumberType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_number_type>(); } },
+                { "number_type", n => { NumberType = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.NumberOffering_number_type>(); } },
                 { "number_type_name", n => { NumberTypeName = n.GetStringValue(); } },
-                { "price", n => { Price = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price>(global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price.CreateFromDiscriminatorValue); } },
+                { "price", n => { Price = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.NumberOffering_price>(global::Hipcall.Sdk.Client.Models.NumberOffering_price.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -136,17 +136,17 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing>("billing", Billing);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.NumberOffering_billing>("billing", Billing);
             writer.WriteStringValue("buy_url", BuyUrl);
             writer.WriteStringValue("calling_code", CallingCode);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("country_name", CountryName);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_documents>("documents", Documents);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.NumberOffering_documents>("documents", Documents);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("locality_matters", LocalityMatters);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_number_type>("number_type", NumberType);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.NumberOffering_number_type>("number_type", NumberType);
             writer.WriteStringValue("number_type_name", NumberTypeName);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price>("price", Price);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.NumberOffering_price>("price", Price);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

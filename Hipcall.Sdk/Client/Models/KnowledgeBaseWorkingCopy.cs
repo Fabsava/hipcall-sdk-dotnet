@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Unpublished changes of a published article. Readers never see them.
@@ -44,15 +44,15 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>References in the body that point at nothing in this account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references>? UnresolvedReferences { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references>? UnresolvedReferences { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references> UnresolvedReferences { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references> UnresolvedReferences { get; set; }
 #endif
         /// <summary>Last changed at.</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy"/> and sets the default values.
         /// </summary>
         public KnowledgeBaseWorkingCopy()
         {
@@ -61,12 +61,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy();
+            return new global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -80,7 +80,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "unresolved_references", n => { UnresolvedReferences = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references>(global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "unresolved_references", n => { UnresolvedReferences = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references>(global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -95,7 +95,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteStringValue("body", Body);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("name", Name);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references>("unresolved_references", UnresolvedReferences);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.KnowledgeBaseWorkingCopy_unresolved_references>("unresolved_references", UnresolvedReferences);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }

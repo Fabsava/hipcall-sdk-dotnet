@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// One activity type. Labels are in the requesting user&apos;s language and are for displayonly: always key off `type`.
@@ -20,10 +20,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Payload fields of the current version. Only on writable types.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.ActivityType_fields>? Fields { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.ActivityType_fields>? Fields { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.ActivityType_fields> Fields { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.ActivityType_fields> Fields { get; set; }
 #endif
         /// <summary>Group key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -62,7 +62,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Whether `POST /api/v3/activities` accepts this type.</summary>
         public bool? Writable { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ActivityType"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.ActivityType"/> and sets the default values.
         /// </summary>
         public ActivityType()
         {
@@ -71,12 +71,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ActivityType"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.ActivityType"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.ActivityType CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.ActivityType CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.ActivityType();
+            return new global::Hipcall.Sdk.Client.Models.ActivityType();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -87,7 +87,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
-                { "fields", n => { Fields = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.ActivityType_fields>(global::Hipcall.Sdk.Deneme.Client.Models.ActivityType_fields.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "fields", n => { Fields = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.ActivityType_fields>(global::Hipcall.Sdk.Client.Models.ActivityType_fields.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "group", n => { Group = n.GetStringValue(); } },
                 { "group_label", n => { GroupLabel = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
@@ -104,7 +104,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("enabled", Enabled);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.ActivityType_fields>("fields", Fields);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.ActivityType_fields>("fields", Fields);
             writer.WriteStringValue("group", Group);
             writer.WriteStringValue("group_label", GroupLabel);
             writer.WriteStringValue("label", Label);

@@ -5,55 +5,55 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A deal with its line items (GET /deals/:id). `line_items` is empty and `amount_source` absent when the account does not use products.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class DealDetail : global::Hipcall.Sdk.Deneme.Client.Models.Deal, IParsable
+    public partial class DealDetail : global::Hipcall.Sdk.Client.Models.Deal, IParsable
     {
         /// <summary>`line_items`: `amount` is the first-year value of the line items and cannot be edited by hand. `manual`: the deal has no line items. Present only when the account uses products. Added in November 2026.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealDetail_amount_source? AmountSource { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealDetail_amount_source? AmountSource { get; set; }
         /// <summary>«No automatic actions» (hipcall/hq#5250). While `enabled` is false, an unpaid due stillturns overdue (events, webhooks, reminders, card retries go on), but the deal is neverpaused, ended or marked unpaid. Set on the family parent; an upsell follows it(`follows_deal_id`). Added in December 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions? AutomaticActions { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealAutomaticActions? AutomaticActions { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions AutomaticActions { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealAutomaticActions AutomaticActions { get; set; }
 #endif
         /// <summary>Whether the customer&apos;s saved card is charged automatically for this deal on eachdue&apos;s last payment day. `null` when it was never turned on. Only the customer turnsit on (when saving a card while paying, or on their payment page); it cannot be setor changed through the API. Dues that fell due before it was turned on are nevercharged automatically. Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay? AutoPay { get; private set; }
+        public global::Hipcall.Sdk.Client.Models.DealAutoPay? AutoPay { get; private set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay AutoPay { get; private set; }
+        public global::Hipcall.Sdk.Client.Models.DealAutoPay AutoPay { get; private set; }
 #endif
         /// <summary>The deal&apos;s payment state now (hipcall/hq#5177). `null` when the deal has no paymentschedule, is not won, or the account does not use payment schedules. Every deal webhookcarries it too, so a listener can act on `status` without another call. The statediagram, the events and a stop/resume recipe: «Unpaid dues» in the API guide.Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCollection? Collection { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCollection? Collection { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCollection Collection { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCollection Collection { get; set; }
 #endif
         /// <summary>Open credits from negative differences (not money received). Added in December 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealCredit>? Credits { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealCredit>? Credits { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealCredit> Credits { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealCredit> Credits { get; set; }
 #endif
         /// <summary>The deal&apos;s line items, in order. Empty when the account does not use products. Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem>? LineItems { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealLineItem>? LineItems { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem> LineItems { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealLineItem> LineItems { get; set; }
 #endif
         /// <summary>A version of `line_items`: send it as `base_version` to `PUT /deals/{id}/line-items`, which refuses the change when the lines changed since. `null` when the account does not use products. Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -66,36 +66,36 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The deal&apos;s unpaid dues, past and future, the earliest first (the full schedule: `GET /deals/{deal_id}/payment-schedule`). Empty when the account does not use payment schedules. Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>? OpenPaymentDues { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentDue>? OpenPaymentDues { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue> OpenPaymentDues { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentDue> OpenPaymentDues { get; set; }
 #endif
         /// <summary>The deal&apos;s own payment terms (hipcall/hq#5250): each group `null` when the deal followsits pipeline and account. They apply to dues that open from then on; open dues keeptheir dates. Added in December 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms? PaymentTerms { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTerms? PaymentTerms { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms PaymentTerms { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTerms PaymentTerms { get; set; }
 #endif
         /// <summary>Differences of a price change in a paid or started period that are not in a due yet; each joins the next due when it opens. Added in December 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PendingDifference>? PendingDifferences { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PendingDifference>? PendingDifferences { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PendingDifference> PendingDifferences { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PendingDifference> PendingDifferences { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealDetail"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealDetail"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::Hipcall.Sdk.Deneme.Client.Models.DealDetail CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::Hipcall.Sdk.Client.Models.DealDetail CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealDetail();
+            return new global::Hipcall.Sdk.Client.Models.DealDetail();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -105,16 +105,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "amount_source", n => { AmountSource = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealDetail_amount_source>(); } },
-                { "auto_pay", n => { AutoPay = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay>(global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay.CreateFromDiscriminatorValue); } },
-                { "automatic_actions", n => { AutomaticActions = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions>(global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions.CreateFromDiscriminatorValue); } },
-                { "collection", n => { Collection = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection>(global::Hipcall.Sdk.Deneme.Client.Models.DealCollection.CreateFromDiscriminatorValue); } },
-                { "credits", n => { Credits = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealCredit>(global::Hipcall.Sdk.Deneme.Client.Models.DealCredit.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "line_items", n => { LineItems = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "amount_source", n => { AmountSource = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealDetail_amount_source>(); } },
+                { "auto_pay", n => { AutoPay = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealAutoPay>(global::Hipcall.Sdk.Client.Models.DealAutoPay.CreateFromDiscriminatorValue); } },
+                { "automatic_actions", n => { AutomaticActions = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealAutomaticActions>(global::Hipcall.Sdk.Client.Models.DealAutomaticActions.CreateFromDiscriminatorValue); } },
+                { "collection", n => { Collection = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealCollection>(global::Hipcall.Sdk.Client.Models.DealCollection.CreateFromDiscriminatorValue); } },
+                { "credits", n => { Credits = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealCredit>(global::Hipcall.Sdk.Client.Models.DealCredit.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "line_items", n => { LineItems = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealLineItem>(global::Hipcall.Sdk.Client.Models.DealLineItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "line_items_version", n => { LineItemsVersion = n.GetStringValue(); } },
-                { "open_payment_dues", n => { OpenPaymentDues = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "payment_terms", n => { PaymentTerms = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms>(global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms.CreateFromDiscriminatorValue); } },
-                { "pending_differences", n => { PendingDifferences = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PendingDifference>(global::Hipcall.Sdk.Deneme.Client.Models.PendingDifference.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "open_payment_dues", n => { OpenPaymentDues = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentDue>(global::Hipcall.Sdk.Client.Models.PaymentDue.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "payment_terms", n => { PaymentTerms = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTerms>(global::Hipcall.Sdk.Client.Models.DealPaymentTerms.CreateFromDiscriminatorValue); } },
+                { "pending_differences", n => { PendingDifferences = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PendingDifference>(global::Hipcall.Sdk.Client.Models.PendingDifference.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -125,15 +125,15 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealDetail_amount_source>("amount_source", AmountSource);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutomaticActions>("automatic_actions", AutomaticActions);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection>("collection", Collection);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealCredit>("credits", Credits);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem>("line_items", LineItems);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealDetail_amount_source>("amount_source", AmountSource);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealAutomaticActions>("automatic_actions", AutomaticActions);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealCollection>("collection", Collection);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealCredit>("credits", Credits);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealLineItem>("line_items", LineItems);
             writer.WriteStringValue("line_items_version", LineItemsVersion);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>("open_payment_dues", OpenPaymentDues);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms>("payment_terms", PaymentTerms);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PendingDifference>("pending_differences", PendingDifferences);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentDue>("open_payment_dues", OpenPaymentDues);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealPaymentTerms>("payment_terms", PaymentTerms);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PendingDifference>("pending_differences", PendingDifferences);
         }
     }
 }

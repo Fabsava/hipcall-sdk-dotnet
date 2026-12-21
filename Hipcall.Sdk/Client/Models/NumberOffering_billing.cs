@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Every number renews on the 1st of the month; the first month is charged for the days left.
@@ -16,11 +16,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>How the first month is charged.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing_first_month? FirstMonth { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_billing_first_month? FirstMonth { get; set; }
         /// <summary>Renewal day.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing_renews_on? RenewsOn { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOffering_billing_renews_on? RenewsOn { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.NumberOffering_billing"/> and sets the default values.
         /// </summary>
         public NumberOffering_billing()
         {
@@ -29,12 +29,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.NumberOffering_billing"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.NumberOffering_billing CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing();
+            return new global::Hipcall.Sdk.Client.Models.NumberOffering_billing();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -44,8 +44,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "first_month", n => { FirstMonth = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing_first_month>(); } },
-                { "renews_on", n => { RenewsOn = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing_renews_on>(); } },
+                { "first_month", n => { FirstMonth = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.NumberOffering_billing_first_month>(); } },
+                { "renews_on", n => { RenewsOn = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.NumberOffering_billing_renews_on>(); } },
             };
         }
         /// <summary>
@@ -55,8 +55,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing_first_month>("first_month", FirstMonth);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_billing_renews_on>("renews_on", RenewsOn);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.NumberOffering_billing_first_month>("first_month", FirstMonth);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.NumberOffering_billing_renews_on>("renews_on", RenewsOn);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

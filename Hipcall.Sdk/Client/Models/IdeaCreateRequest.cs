@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A new idea, filed by your team. It is public and published, in the review status.With `contact_id` the customer who asked for it gets its vote.
@@ -34,16 +34,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Topic of the board.</summary>
         public int? TopicId { get; set; }
         /// <summary>Kind of idea; it must be enabled on the board.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.IdeaCreateRequest_type? Type { get; set; }
+        public global::Hipcall.Sdk.Client.Models.IdeaCreateRequest_type? Type { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.IdeaCreateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.IdeaCreateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.IdeaCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.IdeaCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.IdeaCreateRequest();
+            return new global::Hipcall.Sdk.Client.Models.IdeaCreateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -57,7 +57,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "contact_id", n => { ContactId = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "topic_id", n => { TopicId = n.GetIntValue(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.IdeaCreateRequest_type>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.IdeaCreateRequest_type>(); } },
             };
         }
         /// <summary>
@@ -71,7 +71,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("contact_id", ContactId);
             writer.WriteStringValue("title", Title);
             writer.WriteIntValue("topic_id", TopicId);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.IdeaCreateRequest_type>("type", Type);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.IdeaCreateRequest_type>("type", Type);
         }
     }
 }

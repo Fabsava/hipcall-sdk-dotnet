@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -28,10 +28,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The installments property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments_installments>? Installments { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments_installments>? Installments { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments_installments> Installments { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments_installments> Installments { get; set; }
 #endif
         /// <summary>The opens_on property</summary>
         public Date? OpensOn { get; set; }
@@ -40,7 +40,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The period_start property</summary>
         public Date? PeriodStart { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments"/> and sets the default values.
         /// </summary>
         public PaymentScheduleListResponse_planned_installments()
         {
@@ -49,12 +49,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments();
+            return new global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -66,7 +66,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "due_on", n => { DueOn = n.GetDateValue(); } },
-                { "installments", n => { Installments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments_installments>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments_installments.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "installments", n => { Installments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments_installments>(global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments_installments.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "opens_on", n => { OpensOn = n.GetDateValue(); } },
                 { "payable_amount", n => { PayableAmount = n.GetDoubleValue(); } },
                 { "period_start", n => { PeriodStart = n.GetDateValue(); } },
@@ -81,7 +81,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("currency", Currency);
             writer.WriteDateValue("due_on", DueOn);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentScheduleListResponse_planned_installments_installments>("installments", Installments);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentScheduleListResponse_planned_installments_installments>("installments", Installments);
             writer.WriteDateValue("opens_on", OpensOn);
             writer.WriteDoubleValue("payable_amount", PayableAmount);
             writer.WriteDateValue("period_start", PeriodStart);

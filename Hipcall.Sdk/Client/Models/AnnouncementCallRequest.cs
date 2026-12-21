@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Calls a phone number, plays a message to whoever answers and hangs up. Give exactlyone of `greeting_id`, `audio_url` or `tts`.
@@ -40,15 +40,15 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Read this text out. Text-to-speech is billed per character.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest_tts? Tts { get; set; }
+        public global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest_tts? Tts { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest_tts Tts { get; set; }
+        public global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest_tts Tts { get; set; }
 #endif
         /// <summary>When true (the default), the message starts once the callee answers. When false,it starts as soon as the carrier opens the audio path, which some carriers do whilethe phone is still ringing. A call that waits for answer and is never answeredproduces no call record and no call events.</summary>
         public bool? WaitForAnswer { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest"/> and sets the default values.
         /// </summary>
         public AnnouncementCallRequest()
         {
@@ -58,12 +58,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest();
+            return new global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -79,7 +79,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "number_id", n => { NumberId = n.GetIntValue(); } },
                 { "pause_ms", n => { PauseMs = n.GetIntValue(); } },
                 { "repeat", n => { Repeat = n.GetIntValue(); } },
-                { "tts", n => { Tts = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest_tts>(global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest_tts.CreateFromDiscriminatorValue); } },
+                { "tts", n => { Tts = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest_tts>(global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest_tts.CreateFromDiscriminatorValue); } },
                 { "wait_for_answer", n => { WaitForAnswer = n.GetBoolValue(); } },
             };
         }
@@ -96,7 +96,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("number_id", NumberId);
             writer.WriteIntValue("pause_ms", PauseMs);
             writer.WriteIntValue("repeat", Repeat);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.AnnouncementCallRequest_tts>("tts", Tts);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.AnnouncementCallRequest_tts>("tts", Tts);
             writer.WriteBoolValue("wait_for_answer", WaitForAnswer);
         }
     }

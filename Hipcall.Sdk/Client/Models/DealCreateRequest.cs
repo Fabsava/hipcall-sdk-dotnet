@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// POST body for a new deal. The deal starts waiting in `stage_id`; win or lose it with`POST /deals/{id}/won` / `/lost`.
@@ -49,28 +49,28 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Custom field values by slug (`GET /custom-fields?resource=deal`), e.g.`{&quot;seats&quot;: 12, &quot;segment&quot;: &quot;SMB&quot;}`. Text and dropdown fields take a string, numbers anumber, yes/no fields a boolean, dates `YYYY-MM-DD`, multi-select fields an array ofoptions. `null` clears a value. An unknown or inactive slug, or a value of the wrongtype, is a 422 keyed by the slug.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest_custom_fields? CustomFields { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCreateRequest_custom_fields? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest_custom_fields CustomFields { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCreateRequest_custom_fields CustomFields { get; set; }
 #endif
         /// <summary>Expected close day</summary>
         public Date? ExpectedCloseOn { get; set; }
         /// <summary>Your own identifier for this deal, unique per account, e.g. your billing system&apos;ssubscription number. Makes the request safe to retry: the same `external_id` withthe same pipeline, primary company and primary contact returns the deal it created(200) instead of a second one; with anything else it is a 409`external_id_conflict`. An integer is stored as its decimal string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest.DealCreateRequest_external_id? ExternalId { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCreateRequest.DealCreateRequest_external_id? ExternalId { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest.DealCreateRequest_external_id ExternalId { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCreateRequest.DealCreateRequest_external_id ExternalId { get; set; }
 #endif
         /// <summary>Line items, in order. Needs products switched on for the account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput>? LineItems { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealLineItemInput>? LineItems { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput> LineItems { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealLineItemInput> LineItems { get; set; }
 #endif
         /// <summary>Deal name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -89,12 +89,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealCreateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest();
+            return new global::Hipcall.Sdk.Client.Models.DealCreateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -111,10 +111,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "contact_id", n => { ContactId = n.GetLongValue(); } },
                 { "contact_ids", n => { ContactIds = n.GetCollectionOfPrimitiveValues<long?>()?.AsList(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest_custom_fields>(global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest_custom_fields.CreateFromDiscriminatorValue); } },
+                { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealCreateRequest_custom_fields>(global::Hipcall.Sdk.Client.Models.DealCreateRequest_custom_fields.CreateFromDiscriminatorValue); } },
                 { "expected_close_on", n => { ExpectedCloseOn = n.GetDateValue(); } },
-                { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest.DealCreateRequest_external_id>(global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest.DealCreateRequest_external_id.CreateFromDiscriminatorValue); } },
-                { "line_items", n => { LineItems = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealCreateRequest.DealCreateRequest_external_id>(global::Hipcall.Sdk.Client.Models.DealCreateRequest.DealCreateRequest_external_id.CreateFromDiscriminatorValue); } },
+                { "line_items", n => { LineItems = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealLineItemInput>(global::Hipcall.Sdk.Client.Models.DealLineItemInput.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sdr_user_id", n => { SdrUserId = n.GetLongValue(); } },
                 { "service_starts_on", n => { ServiceStartsOn = n.GetDateValue(); } },
@@ -135,10 +135,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteLongValue("contact_id", ContactId);
             writer.WriteCollectionOfPrimitiveValues<long?>("contact_ids", ContactIds);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest_custom_fields>("custom_fields", CustomFields);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealCreateRequest_custom_fields>("custom_fields", CustomFields);
             writer.WriteDateValue("expected_close_on", ExpectedCloseOn);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest.DealCreateRequest_external_id>("external_id", ExternalId);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput>("line_items", LineItems);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealCreateRequest.DealCreateRequest_external_id>("external_id", ExternalId);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealLineItemInput>("line_items", LineItems);
             writer.WriteStringValue("name", Name);
             writer.WriteLongValue("sdr_user_id", SdrUserId);
             writer.WriteDateValue("service_starts_on", ServiceStartsOn);
@@ -163,12 +163,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
-            /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest.DealCreateRequest_external_id"/></returns>
+            /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealCreateRequest.DealCreateRequest_external_id"/></returns>
             /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest.DealCreateRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
+            public static global::Hipcall.Sdk.Client.Models.DealCreateRequest.DealCreateRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Hipcall.Sdk.Deneme.Client.Models.DealCreateRequest.DealCreateRequest_external_id();
+                var result = new global::Hipcall.Sdk.Client.Models.DealCreateRequest.DealCreateRequest_external_id();
                 if(parseNode.GetIntValue() is int integerValue)
                 {
                     result.Integer = integerValue;

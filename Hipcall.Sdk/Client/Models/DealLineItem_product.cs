@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The catalog product in `product_id`, `{id, name, external_id}`, as it is now in the catalog; `null` for a free-text line. Added in November 2026.
@@ -34,7 +34,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Name { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealLineItem_product"/> and sets the default values.
         /// </summary>
         public DealLineItem_product()
         {
@@ -43,12 +43,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealLineItem_product"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealLineItem_product CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealLineItem_product();
+            return new global::Hipcall.Sdk.Client.Models.DealLineItem_product();
         }
         /// <summary>
         /// The deserialization information for the current model

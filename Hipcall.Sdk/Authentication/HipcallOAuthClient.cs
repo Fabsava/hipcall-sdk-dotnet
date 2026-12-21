@@ -1,8 +1,8 @@
 using System.Net.Http.Json;
-using Hipcall.Sdk.Deneme.Configuration;
+using Hipcall.Sdk.Configuration;
 using Microsoft.Extensions.Options;
 
-namespace Hipcall.Sdk.Deneme.Authentication;
+namespace Hipcall.Sdk.Authentication;
 
 /// <summary>
 /// Minimal client for the Hipcall OAuth2 token endpoint. Client credentials come from

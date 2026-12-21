@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The RFC 5806 `Diversion` of an inbound call that was forwarded to one ofyour numbers, or `null` when it was not forwarded. Only inbound external andWhatsApp calls can carry it; outbound and internal calls are always `null`.It is not stored, so it is sent on every `call.*` event of the call but neverappears in the calls endpoints. On a call forwarded more than once it is theoldest hop, i.e. the number the caller originally dialled.
@@ -40,7 +40,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Reason { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.WebhookCall_diversion"/> and sets the default values.
         /// </summary>
         public WebhookCall_diversion()
         {
@@ -49,12 +49,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookCall_diversion"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.WebhookCall_diversion CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion();
+            return new global::Hipcall.Sdk.Client.Models.WebhookCall_diversion();
         }
         /// <summary>
         /// The deserialization information for the current model

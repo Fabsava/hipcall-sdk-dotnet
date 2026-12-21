@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// What happens to the service after the refund. `null` while undecided (a lostchargeback, until someone decides). Added in December 2026.
@@ -21,13 +21,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Who decided (null for a decision applied by the system)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef? DecidedBy { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentUserRef? DecidedBy { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef DecidedBy { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentUserRef DecidedBy { get; set; }
 #endif
         /// <summary>`continue`: the refunded part is closed on the dues and nothing is owed again.`end_lines`: the same, and the chosen recurring lines end. `end_all`: the same,and the subscription ends. `collect`: the customer still owes the refunded part.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService_decision? Decision { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefundService_decision? Decision { get; set; }
         /// <summary>The day the lines or the subscription end</summary>
         public Date? EndsOn { get; set; }
         /// <summary>Removing the lines or ending the subscription failed after the refund wasrecorded (the refund stays); retried from the deal page. `pending` while that stephas not run yet: the `deal.payment_refunded` webhook goes out just before it.</summary>
@@ -41,10 +41,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The lines that end (`end_lines`)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundServiceLine>? Lines { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentRefundServiceLine>? Lines { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundServiceLine> Lines { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentRefundServiceLine> Lines { get; set; }
 #endif
         /// <summary>Why</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -57,7 +57,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Whether the ended lines are also removed from the deal</summary>
         public bool? RemoveLines { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.PaymentRefundService"/> and sets the default values.
         /// </summary>
         public PaymentRefundService()
         {
@@ -66,12 +66,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentRefundService"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentRefundService CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService();
+            return new global::Hipcall.Sdk.Client.Models.PaymentRefundService();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -82,11 +82,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "decided_at", n => { DecidedAt = n.GetDateTimeOffsetValue(); } },
-                { "decided_by", n => { DecidedBy = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef.CreateFromDiscriminatorValue); } },
-                { "decision", n => { Decision = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService_decision>(); } },
+                { "decided_by", n => { DecidedBy = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentUserRef>(global::Hipcall.Sdk.Client.Models.PaymentUserRef.CreateFromDiscriminatorValue); } },
+                { "decision", n => { Decision = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefundService_decision>(); } },
                 { "ends_on", n => { EndsOn = n.GetDateValue(); } },
                 { "followup_error", n => { FollowupError = n.GetStringValue(); } },
-                { "lines", n => { Lines = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundServiceLine>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundServiceLine.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "lines", n => { Lines = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentRefundServiceLine>(global::Hipcall.Sdk.Client.Models.PaymentRefundServiceLine.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "remove_lines", n => { RemoveLines = n.GetBoolValue(); } },
             };
@@ -99,11 +99,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("decided_at", DecidedAt);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef>("decided_by", DecidedBy);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService_decision>("decision", Decision);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentUserRef>("decided_by", DecidedBy);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefundService_decision>("decision", Decision);
             writer.WriteDateValue("ends_on", EndsOn);
             writer.WriteStringValue("followup_error", FollowupError);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundServiceLine>("lines", Lines);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentRefundServiceLine>("lines", Lines);
             writer.WriteStringValue("note", Note);
             writer.WriteBoolValue("remove_lines", RemoveLines);
             writer.WriteAdditionalData(AdditionalData);

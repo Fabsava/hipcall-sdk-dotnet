@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Who recorded the subscription&apos;s end, `{id, full_name, email}`; `null` without an end or when the system wrote it. Added in November 2026.
@@ -34,7 +34,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The id property</summary>
         public int? Id { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Deal_ended_by_user"/> and sets the default values.
         /// </summary>
         public Deal_ended_by_user()
         {
@@ -43,12 +43,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Deal_ended_by_user"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Deal_ended_by_user CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Deal_ended_by_user();
+            return new global::Hipcall.Sdk.Client.Models.Deal_ended_by_user();
         }
         /// <summary>
         /// The deserialization information for the current model

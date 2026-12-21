@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// One document or detail the buyer must give before the number is bought.
@@ -16,7 +16,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Where the address may be: anywhere, in the number&apos;s country, or where the number is. `null` when the document states no address.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument_address_scope? AddressScope { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOfferingDocument_address_scope? AddressScope { get; set; }
         /// <summary>`address_scope` as a sentence in the requested language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -44,7 +44,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Name { get; set; }
 #endif
         /// <summary>How it is given: an uploaded file, an address, contact details or text.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument_value_kind? ValueKind { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOfferingDocument_value_kind? ValueKind { get; set; }
         /// <summary>`value_kind` in the requested language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,7 +54,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string ValueKindName { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.NumberOfferingDocument"/> and sets the default values.
         /// </summary>
         public NumberOfferingDocument()
         {
@@ -63,12 +63,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.NumberOfferingDocument"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.NumberOfferingDocument CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument();
+            return new global::Hipcall.Sdk.Client.Models.NumberOfferingDocument();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -78,12 +78,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "address_scope", n => { AddressScope = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument_address_scope>(); } },
+                { "address_scope", n => { AddressScope = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument_address_scope>(); } },
                 { "address_scope_name", n => { AddressScopeName = n.GetStringValue(); } },
                 { "doc_type", n => { DocType = n.GetStringValue(); } },
                 { "max_age_days", n => { MaxAgeDays = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "value_kind", n => { ValueKind = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument_value_kind>(); } },
+                { "value_kind", n => { ValueKind = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument_value_kind>(); } },
                 { "value_kind_name", n => { ValueKindName = n.GetStringValue(); } },
             };
         }
@@ -94,12 +94,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument_address_scope>("address_scope", AddressScope);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument_address_scope>("address_scope", AddressScope);
             writer.WriteStringValue("address_scope_name", AddressScopeName);
             writer.WriteStringValue("doc_type", DocType);
             writer.WriteIntValue("max_age_days", MaxAgeDays);
             writer.WriteStringValue("name", Name);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingDocument_value_kind>("value_kind", ValueKind);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.NumberOfferingDocument_value_kind>("value_kind", ValueKind);
             writer.WriteStringValue("value_kind_name", ValueKindName);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -5,31 +5,31 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The `data` of a `call.*` webhook event: the Call object plus fields that only exist on the live call events and are never returned by the calls endpoints.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class WebhookCall : global::Hipcall.Sdk.Deneme.Client.Models.Call, IParsable
+    public partial class WebhookCall : global::Hipcall.Sdk.Client.Models.Call, IParsable
     {
         /// <summary>The RFC 5806 `Diversion` of an inbound call that was forwarded to one ofyour numbers, or `null` when it was not forwarded. Only inbound external andWhatsApp calls can carry it; outbound and internal calls are always `null`.It is not stored, so it is sent on every `call.*` event of the call but neverappears in the calls endpoints. On a call forwarded more than once it is theoldest hop, i.e. the number the caller originally dialled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion? Diversion { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookCall_diversion? Diversion { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion Diversion { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookCall_diversion Diversion { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookCall"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::Hipcall.Sdk.Client.Models.WebhookCall CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall();
+            return new global::Hipcall.Sdk.Client.Models.WebhookCall();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -39,7 +39,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "diversion", n => { Diversion = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion>(global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion.CreateFromDiscriminatorValue); } },
+                { "diversion", n => { Diversion = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.WebhookCall_diversion>(global::Hipcall.Sdk.Client.Models.WebhookCall_diversion.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -50,7 +50,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookCall_diversion>("diversion", Diversion);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.WebhookCall_diversion>("diversion", Diversion);
         }
     }
 }

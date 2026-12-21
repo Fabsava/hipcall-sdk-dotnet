@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The last payment day. `offset`: `days` from the period&apos;s first day (negative = before;in arrears, from the request day and never negative). `day_of_month`: the first `day`(1–31) on or after the period start and the request day; in a shorter month, its lastday. `null`: as the pipeline and account say.
@@ -18,16 +18,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The days property</summary>
         public int? Days { get; set; }
         /// <summary>The mode property</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day_mode? Mode { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day_mode? Mode { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day();
+            return new global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -39,7 +39,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "day", n => { Day = n.GetIntValue(); } },
                 { "days", n => { Days = n.GetIntValue(); } },
-                { "mode", n => { Mode = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day_mode>(); } },
+                { "mode", n => { Mode = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day_mode>(); } },
             };
         }
         /// <summary>
@@ -51,7 +51,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("day", Day);
             writer.WriteIntValue("days", Days);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTerms_last_day_mode>("mode", Mode);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealPaymentTerms_last_day_mode>("mode", Mode);
         }
     }
 }
