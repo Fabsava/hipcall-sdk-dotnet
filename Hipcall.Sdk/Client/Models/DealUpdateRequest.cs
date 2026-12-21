@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// PATCH body for a deal. A key left out keeps its value; `null` clears it where it can becleared (`name`, `amount` and `currency` cannot). The stage, the outcome, the line itemsand the end have their own endpoints.
@@ -49,20 +49,20 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Custom field values by slug (`GET /custom-fields?resource=deal`), e.g.`{&quot;seats&quot;: 12, &quot;segment&quot;: &quot;SMB&quot;}`. Text and dropdown fields take a string, numbers anumber, yes/no fields a boolean, dates `YYYY-MM-DD`, multi-select fields an array ofoptions. `null` clears a value. An unknown or inactive slug, or a value of the wrongtype, is a 422 keyed by the slug.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest_custom_fields? CustomFields { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealUpdateRequest_custom_fields? CustomFields { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest_custom_fields CustomFields { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealUpdateRequest_custom_fields CustomFields { get; set; }
 #endif
         /// <summary>Expected close day</summary>
         public Date? ExpectedCloseOn { get; set; }
         /// <summary>Your own identifier for this deal, unique per account. Any non-empty string, e.g. aUUID or your billing system&apos;s subscription number.An integer is accepted and stored as its decimal string, so `123` and `&quot;123&quot;` are thesame value. Leading and trailing spaces are removed.Send `null` to clear it. A blank or whitespace-only value is rejected; leaving the keyout keeps the current value. A value another deal of the account already has isrejected with 422 on `external_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id? ExternalId { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id? ExternalId { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id ExternalId { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id ExternalId { get; set; }
 #endif
         /// <summary>Why a locked deal is changed. Needed only when the deal is locked by a won partner dealand you have the permission to write through that lock; a manual lock cannot bewritten through. Recorded in the deal&apos;s audit log.Also needed to change who pays (`company_id`, or `contact_id` on a deal without acompany) on a deal tied to a card: a card payment was taken or auto-pay is onThat needs the &quot;Charge saved cards and refund card payments&quot; permission (409 `deal_locked`without it, 422 `lock_reason_required` without a reason) and turns auto-pay off.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -91,12 +91,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealUpdateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest();
+            return new global::Hipcall.Sdk.Client.Models.DealUpdateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -113,9 +113,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "contact_id", n => { ContactId = n.GetLongValue(); } },
                 { "contact_ids", n => { ContactIds = n.GetCollectionOfPrimitiveValues<long?>()?.AsList(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest_custom_fields>(global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest_custom_fields.CreateFromDiscriminatorValue); } },
+                { "custom_fields", n => { CustomFields = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealUpdateRequest_custom_fields>(global::Hipcall.Sdk.Client.Models.DealUpdateRequest_custom_fields.CreateFromDiscriminatorValue); } },
                 { "expected_close_on", n => { ExpectedCloseOn = n.GetDateValue(); } },
-                { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id>(global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id.CreateFromDiscriminatorValue); } },
+                { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id>(global::Hipcall.Sdk.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id.CreateFromDiscriminatorValue); } },
                 { "lock_reason", n => { LockReason = n.GetStringValue(); } },
                 { "lost_reason_id", n => { LostReasonId = n.GetLongValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -138,9 +138,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteLongValue("contact_id", ContactId);
             writer.WriteCollectionOfPrimitiveValues<long?>("contact_ids", ContactIds);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest_custom_fields>("custom_fields", CustomFields);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealUpdateRequest_custom_fields>("custom_fields", CustomFields);
             writer.WriteDateValue("expected_close_on", ExpectedCloseOn);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id>("external_id", ExternalId);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id>("external_id", ExternalId);
             writer.WriteStringValue("lock_reason", LockReason);
             writer.WriteLongValue("lost_reason_id", LostReasonId);
             writer.WriteStringValue("name", Name);
@@ -167,12 +167,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
-            /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id"/></returns>
+            /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id"/></returns>
             /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
+            public static global::Hipcall.Sdk.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Hipcall.Sdk.Deneme.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id();
+                var result = new global::Hipcall.Sdk.Client.Models.DealUpdateRequest.DealUpdateRequest_external_id();
                 if(parseNode.GetIntValue() is int integerValue)
                 {
                     result.Integer = integerValue;

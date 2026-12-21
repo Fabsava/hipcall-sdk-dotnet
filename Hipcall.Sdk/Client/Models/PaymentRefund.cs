@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Money sent back to the customer from a payment.
@@ -39,9 +39,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Refund id</summary>
         public int? Id { get; set; }
         /// <summary>`chargeback`: the customer&apos;s bank won a dispute and took the money back. Added in November 2026.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_kind? Kind { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefund_kind? Kind { get; set; }
         /// <summary>How the money was sent back</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_method? Method { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefund_method? Method { get; set; }
         /// <summary>A short detail beside the method, e.g. the bank</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -63,17 +63,17 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>What happens to the service after the refund; null while undecided. Added in December 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService? Service { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefundService? Service { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService Service { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefundService Service { get; set; }
 #endif
         /// <summary>Who recorded it: a user on screen, the API, or a payment provider</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_source? Source { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefund_source? Source { get; set; }
         /// <summary>A refund through a payment provider is `pending` until the provider confirms it;only a `succeeded` refund took money off the payment. Manual and API refunds arealways `succeeded`. Added in November 2026.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefund_status? Status { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.PaymentRefund"/> and sets the default values.
         /// </summary>
         public PaymentRefund()
         {
@@ -82,12 +82,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentRefund"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentRefund CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund();
+            return new global::Hipcall.Sdk.Client.Models.PaymentRefund();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -102,14 +102,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "failure_reason", n => { FailureReason = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_kind>(); } },
-                { "method", n => { Method = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_method>(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefund_kind>(); } },
+                { "method", n => { Method = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefund_method>(); } },
                 { "method_detail", n => { MethodDetail = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "refunded_on", n => { RefundedOn = n.GetDateValue(); } },
-                { "service", n => { Service = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService.CreateFromDiscriminatorValue); } },
-                { "source", n => { Source = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_source>(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_status>(); } },
+                { "service", n => { Service = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentRefundService>(global::Hipcall.Sdk.Client.Models.PaymentRefundService.CreateFromDiscriminatorValue); } },
+                { "source", n => { Source = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefund_source>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefund_status>(); } },
             };
         }
         /// <summary>
@@ -124,14 +124,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteStringValue("external_id", ExternalId);
             writer.WriteStringValue("failure_reason", FailureReason);
             writer.WriteIntValue("id", Id);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_kind>("kind", Kind);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_method>("method", Method);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefund_kind>("kind", Kind);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefund_method>("method", Method);
             writer.WriteStringValue("method_detail", MethodDetail);
             writer.WriteStringValue("note", Note);
             writer.WriteDateValue("refunded_on", RefundedOn);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundService>("service", Service);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_source>("source", Source);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund_status>("status", Status);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentRefundService>("service", Service);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefund_source>("source", Source);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentRefund_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

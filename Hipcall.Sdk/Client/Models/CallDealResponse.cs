@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Response schema for the deal of a call
@@ -18,13 +18,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The deal a call is linked to, as the token&apos;s user sees it, and what theuser can link it to.A call is linked to at most one deal. A call that only appears on a dealbecause its contact or company is on that deal is not linked: `deal` is`null` for it.A call linked to a deleted deal reads as not linked. A call linked to adeal the user cannot see has `deal: null`, empty `options` and`excluded_deal_ids`, and every change answers 404: nobody can take acall off a deal they cannot see. The call&apos;s `deal_id` (GET/api/v3/calls/{call_id}) is still set for it, so `deal_id` set with`deal` null means &quot;linked to a deal you cannot see&quot;: show no dealchoices for that call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.CallDeal? Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.CallDeal? Data { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.CallDeal Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.CallDeal Data { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.CallDealResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.CallDealResponse"/> and sets the default values.
         /// </summary>
         public CallDealResponse()
         {
@@ -33,12 +33,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.CallDealResponse"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.CallDealResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.CallDealResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.CallDealResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.CallDealResponse();
+            return new global::Hipcall.Sdk.Client.Models.CallDealResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -48,7 +48,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.CallDeal>(global::Hipcall.Sdk.Deneme.Client.Models.CallDeal.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.CallDeal>(global::Hipcall.Sdk.Client.Models.CallDeal.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,7 +58,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.CallDeal>("data", Data);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.CallDeal>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

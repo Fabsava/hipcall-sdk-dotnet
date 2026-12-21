@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// An activity from another system. Name exactly one of `contact` or `company`.
@@ -16,18 +16,18 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The company it is about: exactly one of these fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_company? Company { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_company? Company { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_company Company { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_company Company { get; set; }
 #endif
         /// <summary>The contact it is about: exactly one of these fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_contact? Contact { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_contact? Contact { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_contact Contact { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_contact Contact { get; set; }
 #endif
         /// <summary>A deal of that contact or company to link the activity to.</summary>
         public int? DealId { get; set; }
@@ -44,10 +44,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The type&apos;s fields, as listed by its activity type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_payload? Payload { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_payload? Payload { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_payload Payload { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_payload Payload { get; set; }
 #endif
         /// <summary>A type with `writable: true` in `GET /api/v3/activity-types`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -62,12 +62,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.ActivityCreateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.ActivityCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest();
+            return new global::Hipcall.Sdk.Client.Models.ActivityCreateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -77,12 +77,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "company", n => { Company = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_company>(global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_company.CreateFromDiscriminatorValue); } },
-                { "contact", n => { Contact = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_contact>(global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_contact.CreateFromDiscriminatorValue); } },
+                { "company", n => { Company = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_company>(global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_company.CreateFromDiscriminatorValue); } },
+                { "contact", n => { Contact = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_contact>(global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_contact.CreateFromDiscriminatorValue); } },
                 { "deal_id", n => { DealId = n.GetIntValue(); } },
                 { "external_key", n => { ExternalKey = n.GetStringValue(); } },
                 { "occurred_at", n => { OccurredAt = n.GetDateTimeOffsetValue(); } },
-                { "payload", n => { Payload = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_payload>(global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_payload.CreateFromDiscriminatorValue); } },
+                { "payload", n => { Payload = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_payload>(global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_payload.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "version", n => { Version = n.GetIntValue(); } },
             };
@@ -94,12 +94,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_company>("company", Company);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_contact>("contact", Contact);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_company>("company", Company);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_contact>("contact", Contact);
             writer.WriteIntValue("deal_id", DealId);
             writer.WriteStringValue("external_key", ExternalKey);
             writer.WriteDateTimeOffsetValue("occurred_at", OccurredAt);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ActivityCreateRequest_payload>("payload", Payload);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.ActivityCreateRequest_payload>("payload", Payload);
             writer.WriteStringValue("type", Type);
             writer.WriteIntValue("version", Version);
         }

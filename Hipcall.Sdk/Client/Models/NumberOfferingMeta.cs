@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Describes the whole list.
@@ -28,10 +28,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Jeton per unit of each currency, e.g. `{&quot;USD&quot;: 80}`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta_jeton_per_currency_unit? JetonPerCurrencyUnit { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOfferingMeta_jeton_per_currency_unit? JetonPerCurrencyUnit { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta_jeton_per_currency_unit JetonPerCurrencyUnit { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOfferingMeta_jeton_per_currency_unit JetonPerCurrencyUnit { get; set; }
 #endif
         /// <summary>Language of the text fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -42,11 +42,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Locale { get; set; }
 #endif
         /// <summary>Unit of every price.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta_price_unit? PriceUnit { get; set; }
+        public global::Hipcall.Sdk.Client.Models.NumberOfferingMeta_price_unit? PriceUnit { get; set; }
         /// <summary>Version of this shape. Fields are only ever added.</summary>
         public int? SchemaVersion { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.NumberOfferingMeta"/> and sets the default values.
         /// </summary>
         public NumberOfferingMeta()
         {
@@ -55,12 +55,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.NumberOfferingMeta"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.NumberOfferingMeta CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta();
+            return new global::Hipcall.Sdk.Client.Models.NumberOfferingMeta();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -72,9 +72,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "call_prices_url", n => { CallPricesUrl = n.GetStringValue(); } },
                 { "generated_at", n => { GeneratedAt = n.GetDateTimeOffsetValue(); } },
-                { "jeton_per_currency_unit", n => { JetonPerCurrencyUnit = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta_jeton_per_currency_unit>(global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta_jeton_per_currency_unit.CreateFromDiscriminatorValue); } },
+                { "jeton_per_currency_unit", n => { JetonPerCurrencyUnit = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.NumberOfferingMeta_jeton_per_currency_unit>(global::Hipcall.Sdk.Client.Models.NumberOfferingMeta_jeton_per_currency_unit.CreateFromDiscriminatorValue); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
-                { "price_unit", n => { PriceUnit = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta_price_unit>(); } },
+                { "price_unit", n => { PriceUnit = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.NumberOfferingMeta_price_unit>(); } },
                 { "schema_version", n => { SchemaVersion = n.GetIntValue(); } },
             };
         }
@@ -87,9 +87,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("call_prices_url", CallPricesUrl);
             writer.WriteDateTimeOffsetValue("generated_at", GeneratedAt);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta_jeton_per_currency_unit>("jeton_per_currency_unit", JetonPerCurrencyUnit);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.NumberOfferingMeta_jeton_per_currency_unit>("jeton_per_currency_unit", JetonPerCurrencyUnit);
             writer.WriteStringValue("locale", Locale);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.NumberOfferingMeta_price_unit>("price_unit", PriceUnit);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.NumberOfferingMeta_price_unit>("price_unit", PriceUnit);
             writer.WriteIntValue("schema_version", SchemaVersion);
             writer.WriteAdditionalData(AdditionalData);
         }

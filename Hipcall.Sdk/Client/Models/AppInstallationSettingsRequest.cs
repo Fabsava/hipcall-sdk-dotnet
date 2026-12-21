@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A full snapshot of one app installation&apos;s settings. Every setting is sent,every time; a setting left out is recorded as removed. Unknown top-levelfields are ignored.
@@ -16,7 +16,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Which Hipcall app sent the snapshot.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_app? App { get; set; }
+        public global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_app? App { get; set; }
         /// <summary>App version, e.g. 2.4.0.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -52,17 +52,17 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string OsVersion { get; set; }
 #endif
         /// <summary>Operating system the app runs on.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_platform? Platform { get; set; }
+        public global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_platform? Platform { get; set; }
         /// <summary>Settings keyed by wire name (lowercase letters, digits and underscores,starting with a letter, at most 64 characters). Each value is an object:`value` and `default` (boolean, number, string of at most 255characters, or null), `type` (bool, enum, int, float or string),`group` (at most 64 characters), `label` (at most 128 characters) and,for enums, `options` (at most 32 scalars). `group` and `label` aretranslation keys and may not contain `%{`. An entry that breaks theserules, or whose key names a secret, is not stored and is listed in`ignored_keys`; the rest of the snapshot is stored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings? Settings { get; set; }
+        public global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings? Settings { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings Settings { get; set; }
+        public global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings Settings { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest"/> and sets the default values.
         /// </summary>
         public AppInstallationSettingsRequest()
         {
@@ -71,12 +71,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest();
+            return new global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -86,14 +86,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "app", n => { App = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_app>(); } },
+                { "app", n => { App = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_app>(); } },
                 { "app_version", n => { AppVersion = n.GetStringValue(); } },
                 { "build_number", n => { BuildNumber = n.GetStringValue(); } },
                 { "captured_at", n => { CapturedAt = n.GetDateTimeOffsetValue(); } },
                 { "device_model", n => { DeviceModel = n.GetStringValue(); } },
                 { "os_version", n => { OsVersion = n.GetStringValue(); } },
-                { "platform", n => { Platform = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_platform>(); } },
-                { "settings", n => { Settings = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings>(global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings.CreateFromDiscriminatorValue); } },
+                { "platform", n => { Platform = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_platform>(); } },
+                { "settings", n => { Settings = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings>(global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -103,14 +103,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_app>("app", App);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_app>("app", App);
             writer.WriteStringValue("app_version", AppVersion);
             writer.WriteStringValue("build_number", BuildNumber);
             writer.WriteDateTimeOffsetValue("captured_at", CapturedAt);
             writer.WriteStringValue("device_model", DeviceModel);
             writer.WriteStringValue("os_version", OsVersion);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_platform>("platform", Platform);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsRequest_settings>("settings", Settings);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_platform>("platform", Platform);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.AppInstallationSettingsRequest_settings>("settings", Settings);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// One place whose text uses the file.
@@ -42,9 +42,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Process version number.</summary>
         public int? Version { get; set; }
         /// <summary>`article`: the published (or draft) text; `working_copy`: unpublished changes;`revision`: a past revision, which could be restored; `lesson`: an academy lesson;`procedure`: a process&apos;s unpublished working copy (its text or a step);`procedure_version`: a published version of a process (its text or a step);`announcement`: a feedback board announcement (draft or published).</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage_where? Where { get; set; }
+        public global::Hipcall.Sdk.Client.Models.MediaUsage_where? Where { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.MediaUsage"/> and sets the default values.
         /// </summary>
         public MediaUsage()
         {
@@ -53,12 +53,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.MediaUsage"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.MediaUsage CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage();
+            return new global::Hipcall.Sdk.Client.Models.MediaUsage();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -78,7 +78,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "procedure_id", n => { ProcedureId = n.GetIntValue(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
                 { "version", n => { Version = n.GetIntValue(); } },
-                { "where", n => { Where = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage_where>(); } },
+                { "where", n => { Where = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.MediaUsage_where>(); } },
             };
         }
         /// <summary>
@@ -98,7 +98,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("procedure_id", ProcedureId);
             writer.WriteIntValue("revision", Revision);
             writer.WriteIntValue("version", Version);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.MediaUsage_where>("where", Where);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.MediaUsage_where>("where", Where);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

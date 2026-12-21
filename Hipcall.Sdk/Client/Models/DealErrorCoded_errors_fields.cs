@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -23,9 +23,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Field { get; set; }
 #endif
         /// <summary>Only `required` and `required_everywhere` refuse</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealErrorCoded_errors_fields_level? Level { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealErrorCoded_errors_fields_level? Level { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealErrorCoded_errors_fields"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealErrorCoded_errors_fields"/> and sets the default values.
         /// </summary>
         public DealErrorCoded_errors_fields()
         {
@@ -34,12 +34,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealErrorCoded_errors_fields"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealErrorCoded_errors_fields"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealErrorCoded_errors_fields CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealErrorCoded_errors_fields CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealErrorCoded_errors_fields();
+            return new global::Hipcall.Sdk.Client.Models.DealErrorCoded_errors_fields();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -50,7 +50,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "field", n => { Field = n.GetStringValue(); } },
-                { "level", n => { Level = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealErrorCoded_errors_fields_level>(); } },
+                { "level", n => { Level = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealErrorCoded_errors_fields_level>(); } },
             };
         }
         /// <summary>
@@ -61,7 +61,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("field", Field);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealErrorCoded_errors_fields_level>("level", Level);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealErrorCoded_errors_fields_level>("level", Level);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

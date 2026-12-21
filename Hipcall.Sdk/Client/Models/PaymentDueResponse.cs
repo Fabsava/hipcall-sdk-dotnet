@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A single payment due
@@ -18,13 +18,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>An expected payment of a won deal: what the customer owes for the service period`period_start`–`period_end`, generated from the deal&apos;s line items. Lines whose periodsstart on the same day share one due. Three dates: the period, the request day(`issued_on`, when the payment was asked for) and the last payment day (`due_on`; thedue is overdue from the next day, in the account&apos;s timezone). The account&apos;s settingsplace both relative to the period&apos;s first day; by default the request opens 7 daysbefore and the last payment day is the period&apos;s first day. Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue? Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDue? Data { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDue Data { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.PaymentDueResponse"/> and sets the default values.
         /// </summary>
         public PaymentDueResponse()
         {
@@ -33,12 +33,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueResponse"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentDueResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentDueResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueResponse();
+            return new global::Hipcall.Sdk.Client.Models.PaymentDueResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -48,7 +48,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDue>(global::Hipcall.Sdk.Client.Models.PaymentDue.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,7 +58,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue>("data", Data);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDue>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

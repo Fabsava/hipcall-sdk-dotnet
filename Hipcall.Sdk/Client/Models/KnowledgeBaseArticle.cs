@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// An article. `mode` says how it is edited: `untracked` (in place), `draft` (trackedbut never published: in place, the first publish is revision 00), `published`(tracked and published: name, description and body change through the workingcopy). `body` is returned by the single-article endpoints only.
@@ -40,10 +40,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Document identity and periodic review, in a knowledge base with document control; null otherwise.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document? Document { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document? Document { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document Document { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document Document { get; set; }
 #endif
         /// <summary>Your key linking this article to its counterpart elsewhere.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -76,7 +76,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string MetaTitle { get; set; }
 #endif
         /// <summary>How the article is edited (see above).</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_mode? Mode { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_mode? Mode { get; set; }
         /// <summary>Title; unique in the account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,14 +94,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Slug { get; set; }
 #endif
         /// <summary>Status.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_status? Status { get; set; }
         /// <summary>References in the body that point at nothing in this account (single-article endpoints only).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_unresolved_references>? UnresolvedReferences { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_unresolved_references>? UnresolvedReferences { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_unresolved_references> UnresolvedReferences { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_unresolved_references> UnresolvedReferences { get; set; }
 #endif
         /// <summary>Last changed at.</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
@@ -116,7 +116,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Used in `article:` references in bodies.</summary>
         public Guid? Uuid { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle"/> and sets the default values.
         /// </summary>
         public KnowledgeBaseArticle()
         {
@@ -125,12 +125,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle();
+            return new global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -145,18 +145,18 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "content_id", n => { ContentId = n.GetIntValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "document", n => { Document = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document>(global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document.CreateFromDiscriminatorValue); } },
+                { "document", n => { Document = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document>(global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document.CreateFromDiscriminatorValue); } },
                 { "external_key", n => { ExternalKey = n.GetStringValue(); } },
                 { "has_working_copy", n => { HasWorkingCopy = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "in_review", n => { InReview = n.GetBoolValue(); } },
                 { "meta_description", n => { MetaDescription = n.GetStringValue(); } },
                 { "meta_title", n => { MetaTitle = n.GetStringValue(); } },
-                { "mode", n => { Mode = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_mode>(); } },
+                { "mode", n => { Mode = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_mode>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_status>(); } },
-                { "unresolved_references", n => { UnresolvedReferences = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_unresolved_references>(global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_unresolved_references.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_status>(); } },
+                { "unresolved_references", n => { UnresolvedReferences = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_unresolved_references>(global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_unresolved_references.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
                 { "uuid", n => { Uuid = n.GetGuidValue(); } },
@@ -174,18 +174,18 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("content_id", ContentId);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("description", Description);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_document>("document", Document);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_document>("document", Document);
             writer.WriteStringValue("external_key", ExternalKey);
             writer.WriteBoolValue("has_working_copy", HasWorkingCopy);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("in_review", InReview);
             writer.WriteStringValue("meta_description", MetaDescription);
             writer.WriteStringValue("meta_title", MetaTitle);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_mode>("mode", Mode);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_mode>("mode", Mode);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("slug", Slug);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_status>("status", Status);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseArticle_unresolved_references>("unresolved_references", UnresolvedReferences);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_status>("status", Status);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.KnowledgeBaseArticle_unresolved_references>("unresolved_references", UnresolvedReferences);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
             writer.WriteStringValue("url", Url);
             writer.WriteGuidValue("uuid", Uuid);

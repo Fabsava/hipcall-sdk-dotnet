@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Billing info to write. Only the keys you send change; `null` or anempty string clears one. Send `&quot;billing&quot;: null` to clear them all.Checked before anything else is written, so a refusal leaves the record unchanged:`country` is two letters (stored upper-case); for `TR` the `tax_id` is 10 or 11 digits, for `GB`a VAT number (`GB` + 9 or 12 digits, spaces ignored), elsewhere at most 64characters. `tax_office` is kept for `TR` only. Errors come back under`errors.billing`.
@@ -64,12 +64,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.BillingInput"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.BillingInput"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.BillingInput CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.BillingInput CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.BillingInput();
+            return new global::Hipcall.Sdk.Client.Models.BillingInput();
         }
         /// <summary>
         /// The deserialization information for the current model

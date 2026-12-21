@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The deal&apos;s payment state now (hipcall/hq#5177). `null` when the deal has no paymentschedule, is not won, or the account does not use payment schedules. Every deal webhookcarries it too, so a listener can act on `status` without another call. The statediagram, the events and a stop/resume recipe: «Unpaid dues» in the API guide.Added in November 2026.
@@ -29,10 +29,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>What the account&apos;s rule will do, and on which day, if nothing is paid: `pause`,`end` or `mark_unpaid`. Null when nothing is scheduled (no rule, or the rule onlymarks dues overdue). With a «when card retries end» rule the day is when theretries are planned to end.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_next_action? NextAction { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCollection_next_action? NextAction { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_next_action NextAction { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCollection_next_action NextAction { get; set; }
 #endif
         /// <summary>The nearest last payment day still owed (or of the next due to open).</summary>
         public Date? NextDueOn { get; set; }
@@ -43,9 +43,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The last day a payment resumes a paused deal; the subscription ends the day after.Null while paused means no limit.</summary>
         public Date? PauseEndsOn { get; set; }
         /// <summary>`current`: nothing is overdue. `overdue`: a due passed its last payment day unpaid.`paused`: the account&apos;s rule paused the deal: the service should be stopped untilthe overdue due is paid; `pause_ends_on` is the last day a payment resumes it.`unpaid`: the account&apos;s «if unpaid» rule marked the deal unpaid (when the cardretries ended, or a number of days after the last payment day); new dues still openbut no card attempt runs, until the marked dues are paid or written off.`ended_unpaid`: the subscription ended because the payment was not received(`end_cause: payment_failed`).</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealCollection_status? Status { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealCollection"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealCollection"/> and sets the default values.
         /// </summary>
         public DealCollection()
         {
@@ -54,12 +54,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealCollection"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealCollection"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealCollection CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealCollection CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealCollection();
+            return new global::Hipcall.Sdk.Client.Models.DealCollection();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -71,12 +71,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "automatic_actions", n => { AutomaticActions = n.GetBoolValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "next_action", n => { NextAction = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_next_action>(global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_next_action.CreateFromDiscriminatorValue); } },
+                { "next_action", n => { NextAction = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealCollection_next_action>(global::Hipcall.Sdk.Client.Models.DealCollection_next_action.CreateFromDiscriminatorValue); } },
                 { "next_due_on", n => { NextDueOn = n.GetDateValue(); } },
                 { "overdue_amount", n => { OverdueAmount = n.GetDoubleValue(); } },
                 { "pause_ends_on", n => { PauseEndsOn = n.GetDateValue(); } },
                 { "paused_on", n => { PausedOn = n.GetDateValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_status>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealCollection_status>(); } },
             };
         }
         /// <summary>
@@ -88,12 +88,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("automatic_actions", AutomaticActions);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_next_action>("next_action", NextAction);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealCollection_next_action>("next_action", NextAction);
             writer.WriteDateValue("next_due_on", NextDueOn);
             writer.WriteDoubleValue("overdue_amount", OverdueAmount);
             writer.WriteDateValue("paused_on", PausedOn);
             writer.WriteDateValue("pause_ends_on", PauseEndsOn);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealCollection_status>("status", Status);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealCollection_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

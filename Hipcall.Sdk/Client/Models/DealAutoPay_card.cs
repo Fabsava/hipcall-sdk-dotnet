@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The card that is charged, while auto-pay is on.
@@ -32,7 +32,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Last4 { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealAutoPay_card"/> and sets the default values.
         /// </summary>
         public DealAutoPay_card()
         {
@@ -41,12 +41,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealAutoPay_card"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealAutoPay_card CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card();
+            return new global::Hipcall.Sdk.Client.Models.DealAutoPay_card();
         }
         /// <summary>
         /// The deserialization information for the current model

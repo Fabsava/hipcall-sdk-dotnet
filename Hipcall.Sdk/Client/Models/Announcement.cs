@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A &quot;What&apos;s new&quot; post on your feedback board. Unpublished posts are drafts.
@@ -48,7 +48,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Last changed at (UTC).</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Announcement"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Announcement"/> and sets the default values.
         /// </summary>
         public Announcement()
         {
@@ -57,12 +57,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Announcement"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Announcement"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Announcement CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Announcement CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Announcement();
+            return new global::Hipcall.Sdk.Client.Models.Announcement();
         }
         /// <summary>
         /// The deserialization information for the current model

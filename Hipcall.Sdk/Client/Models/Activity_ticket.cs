@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The ticket it is linked to, if any.
@@ -18,7 +18,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Ticket id.</summary>
         public int? Id { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Activity_ticket"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Activity_ticket"/> and sets the default values.
         /// </summary>
         public Activity_ticket()
         {
@@ -27,12 +27,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Activity_ticket"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Activity_ticket"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Activity_ticket CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Activity_ticket CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Activity_ticket();
+            return new global::Hipcall.Sdk.Client.Models.Activity_ticket();
         }
         /// <summary>
         /// The deserialization information for the current model

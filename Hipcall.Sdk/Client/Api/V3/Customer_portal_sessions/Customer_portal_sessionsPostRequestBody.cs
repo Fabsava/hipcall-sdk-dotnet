@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions
+namespace Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -25,7 +25,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions
         /// <summary>The contact_id property</summary>
         public long? ContactId { get; set; }
         /// <summary>The flow property</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody_flow? Flow { get; set; }
+        public global::Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody_flow? Flow { get; set; }
         /// <summary>Where the back link leads; https only</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -35,21 +35,21 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions
         public string ReturnUrl { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody"/> and sets the default values.
         /// </summary>
         public Customer_portal_sessionsPostRequestBody()
         {
-            Flow = global::Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody_flow.Payments;
+            Flow = global::Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody_flow.Payments;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody();
+            return new global::Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -62,7 +62,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions
                 { "company_external_id", n => { CompanyExternalId = n.GetStringValue(); } },
                 { "company_id", n => { CompanyId = n.GetLongValue(); } },
                 { "contact_id", n => { ContactId = n.GetLongValue(); } },
-                { "flow", n => { Flow = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody_flow>(); } },
+                { "flow", n => { Flow = n.GetEnumValue<global::Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody_flow>(); } },
                 { "return_url", n => { ReturnUrl = n.GetStringValue(); } },
             };
         }
@@ -76,7 +76,7 @@ namespace Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions
             writer.WriteStringValue("company_external_id", CompanyExternalId);
             writer.WriteLongValue("company_id", CompanyId);
             writer.WriteLongValue("contact_id", ContactId);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody_flow>("flow", Flow);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions.Customer_portal_sessionsPostRequestBody_flow>("flow", Flow);
             writer.WriteStringValue("return_url", ReturnUrl);
         }
     }

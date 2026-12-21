@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// One line item&apos;s share of a due, as it was when the due was generated. Editing ordeleting the line later does not change it.
@@ -21,7 +21,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>`amount` + `tax_amount`. Added in November 2026.</summary>
         public double? AmountWithTaxes { get; set; }
         /// <summary>How often the line is billed</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_billing_frequency? BillingFrequency { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueItem_billing_frequency? BillingFrequency { get; set; }
         /// <summary>The line&apos;s code</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -39,29 +39,29 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>For a `difference` item: the change it comes from. null otherwise. Added in December2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource? Difference { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource? Difference { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource Difference { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource Difference { get; set; }
 #endif
         /// <summary>Discount type</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_discount_type? DiscountType { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueItem_discount_type? DiscountType { get; set; }
         /// <summary>A percent, or an amount per period</summary>
         public double? DiscountValue { get; set; }
         /// <summary>Excise duty (ÖTV) type</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_excise_duty_type? ExciseDutyType { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueItem_excise_duty_type? ExciseDutyType { get; set; }
         /// <summary>Excise duty: a percent, or an amount per unit</summary>
         public double? ExciseDutyValue { get; set; }
         /// <summary>For a line paid in installments: which installment this is (`number` of `count`).null otherwise. Added in December 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment? Installment { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueItem_installment? Installment { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment Installment { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueItem_installment Installment { get; set; }
 #endif
         /// <summary>`regular`: the line&apos;s price for the period. `difference`: the change of a price forthe rest of a period that was paid or had started (may be negative), or a credit thatlowers the due. Added in December 2026.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_kind? Kind { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueItem_kind? Kind { get; set; }
         /// <summary>The line&apos;s name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -81,10 +81,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The catalog product of the line, or null for a free-text line.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_product? Product { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueItem_product? Product { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_product Product { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueItem_product Product { get; set; }
 #endif
         /// <summary>The line&apos;s last period is shorter than a whole one; `amount` is prorated.</summary>
         public bool? Prorated { get; set; }
@@ -117,7 +117,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>VAT withholding, percent of the VAT (20 = 2/10)</summary>
         public double? VatWithholdingRate { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.PaymentDueItem"/> and sets the default values.
         /// </summary>
         public PaymentDueItem()
         {
@@ -126,12 +126,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentDueItem"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentDueItem CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem();
+            return new global::Hipcall.Sdk.Client.Models.PaymentDueItem();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -143,24 +143,24 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "amount_with_taxes", n => { AmountWithTaxes = n.GetDoubleValue(); } },
-                { "billing_frequency", n => { BillingFrequency = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_billing_frequency>(); } },
+                { "billing_frequency", n => { BillingFrequency = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_billing_frequency>(); } },
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "communications_tax_rate", n => { CommunicationsTaxRate = n.GetDoubleValue(); } },
                 { "credit_id", n => { CreditId = n.GetIntValue(); } },
                 { "deal_line_item_id", n => { DealLineItemId = n.GetIntValue(); } },
-                { "difference", n => { Difference = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource.CreateFromDiscriminatorValue); } },
-                { "discount_type", n => { DiscountType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_discount_type>(); } },
+                { "difference", n => { Difference = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource>(global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource.CreateFromDiscriminatorValue); } },
+                { "discount_type", n => { DiscountType = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_discount_type>(); } },
                 { "discount_value", n => { DiscountValue = n.GetDoubleValue(); } },
-                { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_excise_duty_type>(); } },
+                { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_excise_duty_type>(); } },
                 { "excise_duty_value", n => { ExciseDutyValue = n.GetDoubleValue(); } },
-                { "installment", n => { Installment = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment.CreateFromDiscriminatorValue); } },
-                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_kind>(); } },
+                { "installment", n => { Installment = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_installment>(global::Hipcall.Sdk.Client.Models.PaymentDueItem_installment.CreateFromDiscriminatorValue); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_kind>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "payable_amount", n => { PayableAmount = n.GetDoubleValue(); } },
                 { "period_end", n => { PeriodEnd = n.GetDateValue(); } },
                 { "period_start", n => { PeriodStart = n.GetDateValue(); } },
                 { "position", n => { Position = n.GetIntValue(); } },
-                { "product", n => { Product = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_product>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_product.CreateFromDiscriminatorValue); } },
+                { "product", n => { Product = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_product>(global::Hipcall.Sdk.Client.Models.PaymentDueItem_product.CreateFromDiscriminatorValue); } },
                 { "prorated", n => { Prorated = n.GetBoolValue(); } },
                 { "quantity", n => { Quantity = n.GetDoubleValue(); } },
                 { "tax_amount", n => { TaxAmount = n.GetDoubleValue(); } },
@@ -181,24 +181,24 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteDoubleValue("amount_with_taxes", AmountWithTaxes);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_billing_frequency>("billing_frequency", BillingFrequency);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_billing_frequency>("billing_frequency", BillingFrequency);
             writer.WriteStringValue("code", Code);
             writer.WriteDoubleValue("communications_tax_rate", CommunicationsTaxRate);
             writer.WriteIntValue("credit_id", CreditId);
             writer.WriteIntValue("deal_line_item_id", DealLineItemId);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDifferenceSource>("difference", Difference);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_discount_type>("discount_type", DiscountType);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDifferenceSource>("difference", Difference);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_discount_type>("discount_type", DiscountType);
             writer.WriteDoubleValue("discount_value", DiscountValue);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_excise_duty_type>("excise_duty_type", ExciseDutyType);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_excise_duty_type>("excise_duty_type", ExciseDutyType);
             writer.WriteDoubleValue("excise_duty_value", ExciseDutyValue);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_installment>("installment", Installment);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_kind>("kind", Kind);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_installment>("installment", Installment);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_kind>("kind", Kind);
             writer.WriteStringValue("name", Name);
             writer.WriteDoubleValue("payable_amount", PayableAmount);
             writer.WriteDateValue("period_end", PeriodEnd);
             writer.WriteDateValue("period_start", PeriodStart);
             writer.WriteIntValue("position", Position);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem_product>("product", Product);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDueItem_product>("product", Product);
             writer.WriteBoolValue("prorated", Prorated);
             writer.WriteDoubleValue("quantity", Quantity);
             writer.WriteDoubleValue("tax_amount", TaxAmount);

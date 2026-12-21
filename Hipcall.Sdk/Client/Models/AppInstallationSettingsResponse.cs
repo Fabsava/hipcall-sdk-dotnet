@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The outcome of a settings snapshot.
@@ -28,13 +28,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Settings that were not stored, sorted by key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey>? IgnoredKeys { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey>? IgnoredKeys { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey> IgnoredKeys { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey> IgnoredKeys { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.AppInstallationSettingsResponse"/> and sets the default values.
         /// </summary>
         public AppInstallationSettingsResponse()
         {
@@ -43,12 +43,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsResponse"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.AppInstallationSettingsResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.AppInstallationSettingsResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationSettingsResponse();
+            return new global::Hipcall.Sdk.Client.Models.AppInstallationSettingsResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -60,7 +60,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "applied", n => { Applied = n.GetBoolValue(); } },
                 { "changed_keys", n => { ChangedKeys = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "ignored_keys", n => { IgnoredKeys = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey>(global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "ignored_keys", n => { IgnoredKeys = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey>(global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -72,7 +72,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("applied", Applied);
             writer.WriteCollectionOfPrimitiveValues<string>("changed_keys", ChangedKeys);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.AppInstallationIgnoredKey>("ignored_keys", IgnoredKeys);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.AppInstallationIgnoredKey>("ignored_keys", IgnoredKeys);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

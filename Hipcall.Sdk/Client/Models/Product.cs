@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A catalog item deals are sold from. Prices are net, one per currency. A deal line copiesthe product when it is added, so changing a product never changes a deal; a line&apos;s`product_id` points here.
@@ -18,14 +18,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>How often the product is billed.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Product_billing_frequency? BillingFrequency { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Product_billing_frequency? BillingFrequency { get; set; }
         /// <summary>The product&apos;s category; `null` when it has none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Product_category? Category { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Product_category? Category { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Product_category Category { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Product_category Category { get; set; }
 #endif
         /// <summary>Short code people and invoices see, unique per account ignoring case.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -48,7 +48,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Description { get; set; }
 #endif
         /// <summary>Whether `excise_duty_value` is a percent or an amount.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Product_excise_duty_type? ExciseDutyType { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Product_excise_duty_type? ExciseDutyType { get; set; }
         /// <summary>Excise duty, see `excise_duty_type`.</summary>
         public double? ExciseDutyValue { get; set; }
         /// <summary>Your own identifier for the product (accounting, billing), unique per account; `null` when not set.</summary>
@@ -74,10 +74,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Net prices, one per currency.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.Product_prices>? Prices { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.Product_prices>? Prices { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.Product_prices> Prices { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.Product_prices> Prices { get; set; }
 #endif
         /// <summary>Customer-facing description shown under the product on quote pages (markdown, at most 500 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -110,7 +110,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>VAT withholding rate.</summary>
         public double? VatWithholdingRate { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Product"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Product"/> and sets the default values.
         /// </summary>
         public Product()
         {
@@ -119,12 +119,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Product"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Product"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Product CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Product CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Product();
+            return new global::Hipcall.Sdk.Client.Models.Product();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -135,19 +135,19 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "active", n => { Active = n.GetBoolValue(); } },
-                { "billing_frequency", n => { BillingFrequency = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Product_billing_frequency>(); } },
-                { "category", n => { Category = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Product_category>(global::Hipcall.Sdk.Deneme.Client.Models.Product_category.CreateFromDiscriminatorValue); } },
+                { "billing_frequency", n => { BillingFrequency = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Product_billing_frequency>(); } },
+                { "category", n => { Category = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Product_category>(global::Hipcall.Sdk.Client.Models.Product_category.CreateFromDiscriminatorValue); } },
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "commissionable", n => { Commissionable = n.GetBoolValue(); } },
                 { "communications_tax_rate", n => { CommunicationsTaxRate = n.GetDoubleValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Product_excise_duty_type>(); } },
+                { "excise_duty_type", n => { ExciseDutyType = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Product_excise_duty_type>(); } },
                 { "excise_duty_value", n => { ExciseDutyValue = n.GetDoubleValue(); } },
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "inserted_at", n => { InsertedAt = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "prices", n => { Prices = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Product_prices>(global::Hipcall.Sdk.Deneme.Client.Models.Product_prices.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "prices", n => { Prices = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.Product_prices>(global::Hipcall.Sdk.Client.Models.Product_prices.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "quote_description", n => { QuoteDescription = n.GetStringValue(); } },
                 { "unit", n => { Unit = n.GetStringValue(); } },
                 { "unit_code", n => { UnitCode = n.GetStringValue(); } },
@@ -164,19 +164,19 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active", Active);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Product_billing_frequency>("billing_frequency", BillingFrequency);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Product_category>("category", Category);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Product_billing_frequency>("billing_frequency", BillingFrequency);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Product_category>("category", Category);
             writer.WriteStringValue("code", Code);
             writer.WriteBoolValue("commissionable", Commissionable);
             writer.WriteDoubleValue("communications_tax_rate", CommunicationsTaxRate);
             writer.WriteStringValue("description", Description);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Product_excise_duty_type>("excise_duty_type", ExciseDutyType);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Product_excise_duty_type>("excise_duty_type", ExciseDutyType);
             writer.WriteDoubleValue("excise_duty_value", ExciseDutyValue);
             writer.WriteStringValue("external_id", ExternalId);
             writer.WriteIntValue("id", Id);
             writer.WriteDateTimeOffsetValue("inserted_at", InsertedAt);
             writer.WriteStringValue("name", Name);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Product_prices>("prices", Prices);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.Product_prices>("prices", Prices);
             writer.WriteStringValue("quote_description", QuoteDescription);
             writer.WriteStringValue("unit", Unit);
             writer.WriteStringValue("unit_code", UnitCode);

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Fields to change. Send only what changes. The status has its own endpoint.
@@ -42,18 +42,18 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Topic of the board.</summary>
         public int? TopicId { get; set; }
         /// <summary>Kind of idea; it must be enabled on the board.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest_type? Type { get; set; }
+        public global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest_type? Type { get; set; }
         /// <summary>`private` hides the idea from the public board.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest_visibility? Visibility { get; set; }
+        public global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest_visibility? Visibility { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest();
+            return new global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -68,8 +68,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "owner_user_id", n => { OwnerUserId = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "topic_id", n => { TopicId = n.GetIntValue(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest_type>(); } },
-                { "visibility", n => { Visibility = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest_visibility>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest_type>(); } },
+                { "visibility", n => { Visibility = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest_visibility>(); } },
             };
         }
         /// <summary>
@@ -84,8 +84,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteIntValue("owner_user_id", OwnerUserId);
             writer.WriteStringValue("title", Title);
             writer.WriteIntValue("topic_id", TopicId);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest_type>("type", Type);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.IdeaUpdateRequest_visibility>("visibility", Visibility);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest_type>("type", Type);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.IdeaUpdateRequest_visibility>("visibility", Visibility);
         }
     }
 }

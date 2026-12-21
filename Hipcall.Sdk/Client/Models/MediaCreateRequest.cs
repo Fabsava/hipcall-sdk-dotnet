@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// An image to upload: WebP, JPEG, PNG or GIF, at most 8 MB. The type is read from thefile&apos;s bytes, not from its name. Send `private`, or `content_id` to make the file asvisible as that knowledge base (public base → public file).
@@ -52,12 +52,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.MediaCreateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.MediaCreateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.MediaCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.MediaCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.MediaCreateRequest();
+            return new global::Hipcall.Sdk.Client.Models.MediaCreateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model

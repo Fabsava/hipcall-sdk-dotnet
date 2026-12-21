@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// PATCH body for a payment due: `external_id`; or an edit by hand (`due_on` and/or`amount`, with `reason`); or `locked: false`. Any other key is rejected with 422.
@@ -21,10 +21,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Your own identifier for this due, unique per account, e.g. your billing system&apos;sinvoice number.An integer is accepted and stored as its decimal string, so `123` and `&quot;123&quot;` are thesame value. Leading and trailing spaces are removed.Send `null` to clear it. A blank or whitespace-only value is rejected; leaving the keyout keeps the current value. A value another due of the account already has isrejected with 422 on `external_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id? ExternalId { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id? ExternalId { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id ExternalId { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id ExternalId { get; set; }
 #endif
         /// <summary>`false` removes the lock of a due edited by hand. Added in December 2026.</summary>
         public bool? Locked { get; set; }
@@ -47,12 +47,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest();
+            return new global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -64,7 +64,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "due_on", n => { DueOn = n.GetDateValue(); } },
-                { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id.CreateFromDiscriminatorValue); } },
+                { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id>(global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id.CreateFromDiscriminatorValue); } },
                 { "lock_reason", n => { LockReason = n.GetStringValue(); } },
                 { "locked", n => { Locked = n.GetBoolValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
@@ -79,7 +79,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteDateValue("due_on", DueOn);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id>("external_id", ExternalId);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id>("external_id", ExternalId);
             writer.WriteBoolValue("locked", Locked);
             writer.WriteStringValue("lock_reason", LockReason);
             writer.WriteStringValue("reason", Reason);
@@ -103,12 +103,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
-            /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id"/></returns>
+            /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id"/></returns>
             /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
+            public static global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id();
+                var result = new global::Hipcall.Sdk.Client.Models.PaymentDueUpdateRequest.PaymentDueUpdateRequest_external_id();
                 if(parseNode.GetIntValue() is int integerValue)
                 {
                     result.Integer = integerValue;

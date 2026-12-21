@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// When payment is requested. `advance`: `days` before the period starts (0 = its firstday). `arrears`: `days` after the period ends (0 = its last day); a deal billed inarrears has no pay button in its quote. `null`: as the pipeline and account say.
@@ -16,16 +16,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The days property</summary>
         public int? Days { get; set; }
         /// <summary>The mode property</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request_mode? Mode { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request_mode? Mode { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request();
+            return new global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -36,7 +36,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "days", n => { Days = n.GetIntValue(); } },
-                { "mode", n => { Mode = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request_mode>(); } },
+                { "mode", n => { Mode = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request_mode>(); } },
             };
         }
         /// <summary>
@@ -47,7 +47,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("days", Days);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealPaymentTermsRequest_request_mode>("mode", Mode);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealPaymentTermsRequest_request_mode>("mode", Mode);
         }
     }
 }

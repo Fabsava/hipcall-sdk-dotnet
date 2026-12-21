@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Price in jeton. `0` is free.
@@ -20,7 +20,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Once, when the number is bought.</summary>
         public int? SetupJeton { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.NumberOffering_price"/> and sets the default values.
         /// </summary>
         public NumberOffering_price()
         {
@@ -29,12 +29,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.NumberOffering_price"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.NumberOffering_price CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.NumberOffering_price();
+            return new global::Hipcall.Sdk.Client.Models.NumberOffering_price();
         }
         /// <summary>
         /// The deserialization information for the current model

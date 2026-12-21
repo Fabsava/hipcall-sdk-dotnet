@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// PUT body for the deal of a call. Exactly one key:- `{&quot;deal_id&quot;: 112}` links the call to deal 112, replacing any link it  had. Linking to the deal it is already on changes nothing.- `{&quot;deal_id&quot;: null}` unlinks it.- `{&quot;none&quot;: true}` answers &quot;not about a deal&quot;: unlinks it and removes it  from every open deal of its contact and company the user can see (all  of them, not only those in `options`), and from the deal it was  linked to, even a closed one. Sending it again changes nothing.Never send a null partner: `{&quot;deal_id&quot;: null, &quot;none&quot;: true}` has bothkeys and is rejected.
@@ -20,12 +20,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.CallDealUpdateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.CallDealUpdateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.CallDealUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.CallDealUpdateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.CallDealUpdateRequest();
+            return new global::Hipcall.Sdk.Client.Models.CallDealUpdateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model

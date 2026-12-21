@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A speed dial: an extension that, when dialled, asks your web service where to send thecall. Never carries the web service password.
@@ -36,7 +36,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Name { get; set; }
 #endif
         /// <summary>`active` answers calls; `passive` does not.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.SpeedDial_state? State { get; set; }
+        public global::Hipcall.Sdk.Client.Models.SpeedDial_state? State { get; set; }
         /// <summary>Last changed at.</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>Whether Hipcall sends a username and password to the web service.</summary>
@@ -58,7 +58,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string WebServiceUsername { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.SpeedDial"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.SpeedDial"/> and sets the default values.
         /// </summary>
         public SpeedDial()
         {
@@ -67,12 +67,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.SpeedDial"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.SpeedDial"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.SpeedDial CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.SpeedDial CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.SpeedDial();
+            return new global::Hipcall.Sdk.Client.Models.SpeedDial();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -86,7 +86,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "inserted_at", n => { InsertedAt = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.SpeedDial_state>(); } },
+                { "state", n => { State = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.SpeedDial_state>(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "web_service_auth", n => { WebServiceAuth = n.GetBoolValue(); } },
                 { "web_service_url", n => { WebServiceUrl = n.GetStringValue(); } },
@@ -104,7 +104,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteGuidValue("id", Id);
             writer.WriteDateTimeOffsetValue("inserted_at", InsertedAt);
             writer.WriteStringValue("name", Name);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.SpeedDial_state>("state", State);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.SpeedDial_state>("state", State);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
             writer.WriteBoolValue("web_service_auth", WebServiceAuth);
             writer.WriteStringValue("web_service_url", WebServiceUrl);

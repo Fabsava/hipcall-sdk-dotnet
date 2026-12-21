@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// One HTTP request made for a delivery.
@@ -48,9 +48,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>HTTP status your server returned; null when no response arrived.</summary>
         public int? StatusCode { get; set; }
         /// <summary>`auto`: the retry schedule. `manual`: a resend. `test`: a test event.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt_trigger? Trigger { get; set; }
+        public global::Hipcall.Sdk.Client.Models.WebhookAttempt_trigger? Trigger { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.WebhookAttempt"/> and sets the default values.
         /// </summary>
         public WebhookAttempt()
         {
@@ -59,12 +59,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookAttempt"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.WebhookAttempt CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt();
+            return new global::Hipcall.Sdk.Client.Models.WebhookAttempt();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -81,7 +81,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "inserted_at", n => { InsertedAt = n.GetDateTimeOffsetValue(); } },
                 { "response_body", n => { ResponseBody = n.GetStringValue(); } },
                 { "status_code", n => { StatusCode = n.GetIntValue(); } },
-                { "trigger", n => { Trigger = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt_trigger>(); } },
+                { "trigger", n => { Trigger = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.WebhookAttempt_trigger>(); } },
             };
         }
         /// <summary>
@@ -98,7 +98,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteDateTimeOffsetValue("inserted_at", InsertedAt);
             writer.WriteStringValue("response_body", ResponseBody);
             writer.WriteIntValue("status_code", StatusCode);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.WebhookAttempt_trigger>("trigger", Trigger);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.WebhookAttempt_trigger>("trigger", Trigger);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

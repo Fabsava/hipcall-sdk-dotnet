@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A sales pipeline with its stages and reasons.
@@ -22,20 +22,20 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Churn reasons, by name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_churn_reasons>? ChurnReasons { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.Pipeline_churn_reasons>? ChurnReasons { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_churn_reasons> ChurnReasons { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.Pipeline_churn_reasons> ChurnReasons { get; set; }
 #endif
         /// <summary>ID</summary>
         public int? Id { get; set; }
         /// <summary>Lost reasons, by name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_lost_reasons>? LostReasons { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.Pipeline_lost_reasons>? LostReasons { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_lost_reasons> LostReasons { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.Pipeline_lost_reasons> LostReasons { get; set; }
 #endif
         /// <summary>Name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -48,13 +48,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stages, in pipeline order</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_stages>? Stages { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.Pipeline_stages>? Stages { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_stages> Stages { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.Pipeline_stages> Stages { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Pipeline"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Pipeline"/> and sets the default values.
         /// </summary>
         public Pipeline()
         {
@@ -63,12 +63,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Pipeline"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Pipeline"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Pipeline CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Pipeline CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Pipeline();
+            return new global::Hipcall.Sdk.Client.Models.Pipeline();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -80,11 +80,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "brand_id", n => { BrandId = n.GetIntValue(); } },
                 { "churn_reason_required", n => { ChurnReasonRequired = n.GetBoolValue(); } },
-                { "churn_reasons", n => { ChurnReasons = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_churn_reasons>(global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_churn_reasons.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "churn_reasons", n => { ChurnReasons = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.Pipeline_churn_reasons>(global::Hipcall.Sdk.Client.Models.Pipeline_churn_reasons.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "lost_reasons", n => { LostReasons = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_lost_reasons>(global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_lost_reasons.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "lost_reasons", n => { LostReasons = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.Pipeline_lost_reasons>(global::Hipcall.Sdk.Client.Models.Pipeline_lost_reasons.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "stages", n => { Stages = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_stages>(global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_stages.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "stages", n => { Stages = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.Pipeline_stages>(global::Hipcall.Sdk.Client.Models.Pipeline_stages.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -96,11 +96,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("brand_id", BrandId);
             writer.WriteBoolValue("churn_reason_required", ChurnReasonRequired);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_churn_reasons>("churn_reasons", ChurnReasons);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.Pipeline_churn_reasons>("churn_reasons", ChurnReasons);
             writer.WriteIntValue("id", Id);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_lost_reasons>("lost_reasons", LostReasons);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.Pipeline_lost_reasons>("lost_reasons", LostReasons);
             writer.WriteStringValue("name", Name);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.Pipeline_stages>("stages", Stages);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.Pipeline_stages>("stages", Stages);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

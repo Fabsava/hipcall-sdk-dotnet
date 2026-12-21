@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// An expected payment of a won deal: what the customer owes for the service period`period_start`–`period_end`, generated from the deal&apos;s line items. Lines whose periodsstart on the same day share one due. Three dates: the period, the request day(`issued_on`, when the payment was asked for) and the last payment day (`due_on`; thedue is overdue from the next day, in the account&apos;s timezone). The account&apos;s settingsplace both relative to the period&apos;s first day; by default the request opens 7 daysbefore and the last payment day is the period&apos;s first day. Added in November 2026.
@@ -55,10 +55,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>«Processed» texts systems wrote back on this due, newest first(`POST /deals/{deal_id}/payment-schedule/{id}/fulfillments`). Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment>? Fulfillments { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentFulfillment>? Fulfillments { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment> Fulfillments { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentFulfillment> Fulfillments { get; set; }
 #endif
         /// <summary>Due id</summary>
         public int? Id { get; set; }
@@ -67,13 +67,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The line items that fall due on this day, in line order</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem>? Items { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentDueItem>? Items { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem> Items { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentDueItem> Items { get; set; }
 #endif
         /// <summary>`regular`: a period of the payment schedule. `difference`: a due of its own for a pricerise in a paid period of a 3-, 6- or 12-month line. Added in December 2026.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_kind? Kind { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDue_kind? Kind { get; set; }
         /// <summary>The due was edited by hand: changing the line items no longer recalculates it.`PATCH` with `locked: false` removes the lock. Added in December 2026.</summary>
         public bool? Locked { get; set; }
         /// <summary>When the due was last edited by hand. Added in December 2026.</summary>
@@ -89,13 +89,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>First day of the period the due pays for</summary>
         public Date? PeriodStart { get; set; }
         /// <summary>For a `before_start` due: whether that period was paid before the deal. `null` whennot answered.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_prior_settlement? PriorSettlement { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDue_prior_settlement? PriorSettlement { get; set; }
         /// <summary>The part of `payable_amount` a refund gave back and closed: the person who refundeddecided the service continues, some lines end, or the subscription ends, so it is notowed again. Never a write-off. Added in December 2026.</summary>
         public double? RefundClosedAmount { get; set; }
         /// <summary>Still owed: `payable_amount − paid_amount − written_off_amount −refund_closed_amount`. Added in November 2026.</summary>
         public double? RemainingAmount { get; set; }
         /// <summary>`pending`: expected. `cancelled`: no longer expected (the deal was reopened or lost, thesubscription ended before it, or the line items changed); kept for the record.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDue_status? Status { get; set; }
         /// <summary>The period&apos;s taxes (excise duty, communications tax, VAT), summed over the items. Anestimate made when the due opened; the invoice decides. Added in November 2026.</summary>
         public double? TaxAmount { get; set; }
         /// <summary>VAT withheld by the customer and paid to the tax office; not paid to the seller. Added inNovember 2026.</summary>
@@ -109,13 +109,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string WriteOffReason { get; set; }
 #endif
         /// <summary>`user`: written off by a person. `pause_limit`: by the unpaid-due flow.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_write_off_source? WriteOffSource { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentDue_write_off_source? WriteOffSource { get; set; }
         /// <summary>The part of `payable_amount` closed as uncollectible (written off) by a user or, whenthe pause limit ended the subscription, by the system. What is still owed is`remaining_amount`. Added in November 2026.</summary>
         public double? WrittenOffAmount { get; set; }
         /// <summary>When the due was written off; null when it was not.</summary>
         public DateTimeOffset? WrittenOffAt { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.PaymentDue"/> and sets the default values.
         /// </summary>
         public PaymentDue()
         {
@@ -124,12 +124,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentDue"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentDue CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue();
+            return new global::Hipcall.Sdk.Client.Models.PaymentDue();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -148,11 +148,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "edited_from_due_on", n => { EditedFromDueOn = n.GetDateValue(); } },
                 { "edited_from_payable_amount", n => { EditedFromPayableAmount = n.GetDoubleValue(); } },
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
-                { "fulfillments", n => { Fulfillments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "fulfillments", n => { Fulfillments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentFulfillment>(global::Hipcall.Sdk.Client.Models.PaymentFulfillment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "issued_on", n => { IssuedOn = n.GetDateValue(); } },
-                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_kind>(); } },
+                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentDueItem>(global::Hipcall.Sdk.Client.Models.PaymentDueItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDue_kind>(); } },
                 { "locked", n => { Locked = n.GetBoolValue(); } },
                 { "locked_at", n => { LockedAt = n.GetDateTimeOffsetValue(); } },
                 { "paid_amount", n => { PaidAmount = n.GetDoubleValue(); } },
@@ -160,14 +160,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "payable_amount", n => { PayableAmount = n.GetDoubleValue(); } },
                 { "period_end", n => { PeriodEnd = n.GetDateValue(); } },
                 { "period_start", n => { PeriodStart = n.GetDateValue(); } },
-                { "prior_settlement", n => { PriorSettlement = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_prior_settlement>(); } },
+                { "prior_settlement", n => { PriorSettlement = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDue_prior_settlement>(); } },
                 { "refund_closed_amount", n => { RefundClosedAmount = n.GetDoubleValue(); } },
                 { "remaining_amount", n => { RemainingAmount = n.GetDoubleValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_status>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDue_status>(); } },
                 { "tax_amount", n => { TaxAmount = n.GetDoubleValue(); } },
                 { "vat_withholding_amount", n => { VatWithholdingAmount = n.GetDoubleValue(); } },
                 { "write_off_reason", n => { WriteOffReason = n.GetStringValue(); } },
-                { "write_off_source", n => { WriteOffSource = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_write_off_source>(); } },
+                { "write_off_source", n => { WriteOffSource = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDue_write_off_source>(); } },
                 { "written_off_amount", n => { WrittenOffAmount = n.GetDoubleValue(); } },
                 { "written_off_at", n => { WrittenOffAt = n.GetDateTimeOffsetValue(); } },
             };
@@ -188,11 +188,11 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteDoubleValue("edited_from_payable_amount", EditedFromPayableAmount);
             writer.WriteStringValue("edit_reason", EditReason);
             writer.WriteStringValue("external_id", ExternalId);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment>("fulfillments", Fulfillments);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentFulfillment>("fulfillments", Fulfillments);
             writer.WriteIntValue("id", Id);
             writer.WriteDateValue("issued_on", IssuedOn);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDueItem>("items", Items);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_kind>("kind", Kind);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentDueItem>("items", Items);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDue_kind>("kind", Kind);
             writer.WriteBoolValue("locked", Locked);
             writer.WriteDateTimeOffsetValue("locked_at", LockedAt);
             writer.WriteDoubleValue("paid_amount", PaidAmount);
@@ -200,14 +200,14 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteDoubleValue("payable_amount", PayableAmount);
             writer.WriteDateValue("period_end", PeriodEnd);
             writer.WriteDateValue("period_start", PeriodStart);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_prior_settlement>("prior_settlement", PriorSettlement);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDue_prior_settlement>("prior_settlement", PriorSettlement);
             writer.WriteDoubleValue("refund_closed_amount", RefundClosedAmount);
             writer.WriteDoubleValue("remaining_amount", RemainingAmount);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_status>("status", Status);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDue_status>("status", Status);
             writer.WriteDoubleValue("tax_amount", TaxAmount);
             writer.WriteDoubleValue("vat_withholding_amount", VatWithholdingAmount);
             writer.WriteStringValue("write_off_reason", WriteOffReason);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentDue_write_off_source>("write_off_source", WriteOffSource);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentDue_write_off_source>("write_off_source", WriteOffSource);
             writer.WriteDoubleValue("written_off_amount", WrittenOffAmount);
             writer.WriteDateTimeOffsetValue("written_off_at", WrittenOffAt);
             writer.WriteAdditionalData(AdditionalData);

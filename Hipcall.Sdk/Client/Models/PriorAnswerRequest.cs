@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Whether the periods before the payment schedule were paid outside Hipcall.
@@ -14,16 +14,16 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     public partial class PriorAnswerRequest : IParsable
     {
         /// <summary>`paid`: settled before the schedule, nothing is owed. `unpaid`: the dues stay open.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PriorAnswerRequest_answer? Answer { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PriorAnswerRequest_answer? Answer { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PriorAnswerRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PriorAnswerRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PriorAnswerRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PriorAnswerRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PriorAnswerRequest();
+            return new global::Hipcall.Sdk.Client.Models.PriorAnswerRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -33,7 +33,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "answer", n => { Answer = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PriorAnswerRequest_answer>(); } },
+                { "answer", n => { Answer = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PriorAnswerRequest_answer>(); } },
             };
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PriorAnswerRequest_answer>("answer", Answer);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PriorAnswerRequest_answer>("answer", Answer);
         }
     }
 }

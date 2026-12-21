@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The deal&apos;s whole line item list, in order.
@@ -22,7 +22,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string BaseVersion { get; set; }
 #endif
         /// <summary>hipcall/hq#5226: on a won deal, whether a change of a paid or started period writes adifference line. Omitted: the account or pipeline setting decides.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest_difference_behavior? DifferenceBehavior { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealLineItemsReplaceRequest_difference_behavior? DifferenceBehavior { get; set; }
         /// <summary>Why no difference is written. Required with `difference_behavior: skip`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -34,10 +34,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The new list. A current line whose `id` is not sent is deleted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput>? LineItems { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealLineItemInput>? LineItems { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput> LineItems { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.DealLineItemInput> LineItems { get; set; }
 #endif
         /// <summary>Why a locked deal is changed. Needed only when the deal is locked by a won partner dealand you have the permission to write through that lock; a manual lock cannot bewritten through. Recorded in the deal&apos;s audit log.Also needed to change who pays (`company_id`, or `contact_id` on a deal without acompany) on a deal tied to a card: a card payment was taken or auto-pay is onThat needs the &quot;Charge saved cards and refund card payments&quot; permission (409 `deal_locked`without it, 422 `lock_reason_required` without a reason) and turns auto-pay off.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -50,12 +50,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealLineItemsReplaceRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealLineItemsReplaceRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest();
+            return new global::Hipcall.Sdk.Client.Models.DealLineItemsReplaceRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -66,9 +66,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "base_version", n => { BaseVersion = n.GetStringValue(); } },
-                { "difference_behavior", n => { DifferenceBehavior = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest_difference_behavior>(); } },
+                { "difference_behavior", n => { DifferenceBehavior = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealLineItemsReplaceRequest_difference_behavior>(); } },
                 { "difference_note", n => { DifferenceNote = n.GetStringValue(); } },
-                { "line_items", n => { LineItems = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput>(global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "line_items", n => { LineItems = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealLineItemInput>(global::Hipcall.Sdk.Client.Models.DealLineItemInput.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "lock_reason", n => { LockReason = n.GetStringValue(); } },
             };
         }
@@ -80,9 +80,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("base_version", BaseVersion);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemsReplaceRequest_difference_behavior>("difference_behavior", DifferenceBehavior);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealLineItemsReplaceRequest_difference_behavior>("difference_behavior", DifferenceBehavior);
             writer.WriteStringValue("difference_note", DifferenceNote);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.DealLineItemInput>("line_items", LineItems);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.DealLineItemInput>("line_items", LineItems);
             writer.WriteStringValue("lock_reason", LockReason);
         }
     }

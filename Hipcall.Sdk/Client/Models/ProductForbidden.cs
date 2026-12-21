@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The product catalog was refused: `products_disabled` when the account does not useproducts (Settings › Sales › Products is off), `insufficient_scope` when an OAuth tokenhas none of the `deals`, `deals:read`, `deals:write` scopes.
@@ -17,19 +17,19 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Why the request was refused.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden_error? Error { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ProductForbidden_error? Error { get; set; }
         /// <summary>A human-readable `detail`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden_errors? Errors { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ProductForbidden_errors? Errors { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden_errors Errors { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ProductForbidden_errors Errors { get; set; }
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.ProductForbidden"/> and sets the default values.
         /// </summary>
         public ProductForbidden()
         {
@@ -38,12 +38,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.ProductForbidden"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.ProductForbidden CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden();
+            return new global::Hipcall.Sdk.Client.Models.ProductForbidden();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -53,8 +53,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "error", n => { Error = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden_error>(); } },
-                { "errors", n => { Errors = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden_errors>(global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden_errors.CreateFromDiscriminatorValue); } },
+                { "error", n => { Error = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.ProductForbidden_error>(); } },
+                { "errors", n => { Errors = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.ProductForbidden_errors>(global::Hipcall.Sdk.Client.Models.ProductForbidden_errors.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -64,8 +64,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden_error>("error", Error);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ProductForbidden_errors>("errors", Errors);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.ProductForbidden_error>("error", Error);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.ProductForbidden_errors>("errors", Errors);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

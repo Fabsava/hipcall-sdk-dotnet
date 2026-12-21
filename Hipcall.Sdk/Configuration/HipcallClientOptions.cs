@@ -1,4 +1,4 @@
-namespace Hipcall.Sdk.Deneme.Configuration;
+namespace Hipcall.Sdk.Configuration;
 
 /// <summary>
 /// Options for the Hipcall SDK. Bind or configure them via

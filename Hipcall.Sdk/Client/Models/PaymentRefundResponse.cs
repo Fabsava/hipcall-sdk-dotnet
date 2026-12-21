@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The refund, and its payment as it is now.
@@ -18,21 +18,21 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Money sent back to the customer from a payment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund? Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefund? Data { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentRefund Data { get; set; }
 #endif
         /// <summary>The refunded payment as it is now</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment? Payment { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment? Payment { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment Payment { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment Payment { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.PaymentRefundResponse"/> and sets the default values.
         /// </summary>
         public PaymentRefundResponse()
         {
@@ -41,12 +41,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundResponse"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentRefundResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentRefundResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefundResponse();
+            return new global::Hipcall.Sdk.Client.Models.PaymentRefundResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -56,8 +56,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund.CreateFromDiscriminatorValue); } },
-                { "payment", n => { Payment = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment>(global::Hipcall.Sdk.Deneme.Client.Models.Payment.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentRefund>(global::Hipcall.Sdk.Client.Models.PaymentRefund.CreateFromDiscriminatorValue); } },
+                { "payment", n => { Payment = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Payment>(global::Hipcall.Sdk.Client.Models.Payment.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -67,8 +67,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund>("data", Data);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment>("payment", Payment);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentRefund>("data", Data);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Payment>("payment", Payment);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The most recent attempt that did not get a 2xx response.
@@ -38,7 +38,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>HTTP status your server returned; null when no response arrived.</summary>
         public int? StatusCode { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure"/> and sets the default values.
         /// </summary>
         public WebhookHealth_last_failure()
         {
@@ -47,12 +47,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.WebhookHealth_last_failure();
+            return new global::Hipcall.Sdk.Client.Models.WebhookHealth_last_failure();
         }
         /// <summary>
         /// The deserialization information for the current model

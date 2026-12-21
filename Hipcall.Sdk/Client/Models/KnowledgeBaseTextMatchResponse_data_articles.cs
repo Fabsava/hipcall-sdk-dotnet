@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -29,10 +29,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Up to 3 matching lines of the body, menu paths first.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines>? Lines { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines>? Lines { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines> Lines { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines> Lines { get; set; }
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -51,9 +51,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Url { get; set; }
 #endif
         /// <summary>Why it counted.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_why? Why { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_why? Why { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles"/> and sets the default values.
         /// </summary>
         public KnowledgeBaseTextMatchResponse_data_articles()
         {
@@ -62,12 +62,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles();
+            return new global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -80,10 +80,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "external_key", n => { ExternalKey = n.GetStringValue(); } },
                 { "has_working_copy", n => { HasWorkingCopy = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "lines", n => { Lines = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines>(global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "lines", n => { Lines = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines>(global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
-                { "why", n => { Why = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_why>(); } },
+                { "why", n => { Why = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_why>(); } },
             };
         }
         /// <summary>
@@ -96,10 +96,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteStringValue("external_key", ExternalKey);
             writer.WriteBoolValue("has_working_copy", HasWorkingCopy);
             writer.WriteIntValue("id", Id);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines>("lines", Lines);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_lines>("lines", Lines);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("url", Url);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_why>("why", Why);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBaseTextMatchResponse_data_articles_why>("why", Why);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

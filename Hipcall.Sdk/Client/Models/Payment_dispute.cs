@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A chargeback on a card payment: `open`, then `won` (nothing moved) or `lost` (a `chargeback` refund). Added in November 2026.
@@ -22,9 +22,9 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The opened_at property</summary>
         public DateTimeOffset? OpenedAt { get; set; }
         /// <summary>The status property</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_dispute_status? Status { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Payment_dispute"/> and sets the default values.
         /// </summary>
         public Payment_dispute()
         {
@@ -33,12 +33,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Payment_dispute"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Payment_dispute CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute();
+            return new global::Hipcall.Sdk.Client.Models.Payment_dispute();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -51,7 +51,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "closed_at", n => { ClosedAt = n.GetDateTimeOffsetValue(); } },
                 { "opened_at", n => { OpenedAt = n.GetDateTimeOffsetValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute_status>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Payment_dispute_status>(); } },
             };
         }
         /// <summary>
@@ -64,7 +64,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteDateTimeOffsetValue("closed_at", ClosedAt);
             writer.WriteDateTimeOffsetValue("opened_at", OpenedAt);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute_status>("status", Status);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Payment_dispute_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

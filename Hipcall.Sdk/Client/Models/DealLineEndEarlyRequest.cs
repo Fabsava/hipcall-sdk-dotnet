@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Ends a won deal&apos;s recurring line early, without a refund (hipcall/hq#5440).
@@ -15,7 +15,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     public partial class DealLineEndEarlyRequest : IParsable
     {
         /// <summary>Overrides the account or pipeline setting «When a paid period&apos;s price changes» for thischange. With `skip` the `reason` is the note.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealLineEndEarlyRequest_difference_behavior? DifferenceBehavior { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealLineEndEarlyRequest_difference_behavior? DifferenceBehavior { get; set; }
         /// <summary>The line&apos;s last day of service (inclusive): from the line&apos;s start to the end of theterm. A past day is allowed; the difference then counts from today.</summary>
         public Date? EndedOn { get; set; }
         /// <summary>Why a locked deal is changed. Needed only when the deal is locked by a won partner dealand you have the permission to write through that lock; a manual lock cannot bewritten through. Recorded in the deal&apos;s audit log.Also needed to change who pays (`company_id`, or `contact_id` on a deal without acompany) on a deal tied to a card: a card payment was taken or auto-pay is onThat needs the &quot;Charge saved cards and refund card payments&quot; permission (409 `deal_locked`without it, 422 `lock_reason_required` without a reason) and turns auto-pay off.</summary>
@@ -37,12 +37,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealLineEndEarlyRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealLineEndEarlyRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealLineEndEarlyRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealLineEndEarlyRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealLineEndEarlyRequest();
+            return new global::Hipcall.Sdk.Client.Models.DealLineEndEarlyRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -52,7 +52,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "difference_behavior", n => { DifferenceBehavior = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineEndEarlyRequest_difference_behavior>(); } },
+                { "difference_behavior", n => { DifferenceBehavior = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealLineEndEarlyRequest_difference_behavior>(); } },
                 { "ended_on", n => { EndedOn = n.GetDateValue(); } },
                 { "lock_reason", n => { LockReason = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
@@ -65,7 +65,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealLineEndEarlyRequest_difference_behavior>("difference_behavior", DifferenceBehavior);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealLineEndEarlyRequest_difference_behavior>("difference_behavior", DifferenceBehavior);
             writer.WriteDateValue("ended_on", EndedOn);
             writer.WriteStringValue("lock_reason", LockReason);
             writer.WriteStringValue("reason", Reason);

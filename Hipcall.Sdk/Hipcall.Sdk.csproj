@@ -4,10 +4,10 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <PackageId>Hipcall.Sdk.Deneme</PackageId>
-    <RootNamespace>Hipcall.Sdk.Deneme</RootNamespace>
-    <AssemblyName>Hipcall.Sdk.Deneme</AssemblyName>
-    <Version>1.0.7</Version>
+    <PackageId>Hipcall.Sdk</PackageId>
+    <RootNamespace>Hipcall.Sdk</RootNamespace>
+    <AssemblyName>Hipcall.Sdk</AssemblyName>
+    <Version>1.0.8</Version>
     <Authors>Abdulvahap Fansa, Hipcall</Authors>
     <Company>Hipcall</Company>
     <Description>Hipcall API'leri ile entegrasyon sağlamak için resmi C# .NET 8 SDK'si. OAuth2 desteği ve tüm REST API endpointlerini içerir.</Description>

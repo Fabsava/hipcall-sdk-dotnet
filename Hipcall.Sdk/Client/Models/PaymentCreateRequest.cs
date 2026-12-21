@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A payment received on a won deal.
@@ -27,13 +27,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Your own identifier, unique per account. Send it so a retried request cannot recordtwice: the same value with the same amount and date returns the record already made(200); with a different amount or date it is refused with 409. Without it, a retriedrequest records a second time. An integer is stored as its decimal string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id? ExternalId { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id? ExternalId { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id ExternalId { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id ExternalId { get; set; }
 #endif
         /// <summary>How it was paid</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest_method? Method { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentCreateRequest_method? Method { get; set; }
         /// <summary>A short detail beside the method, e.g. the bank</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,12 +55,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentCreateRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.PaymentCreateRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest();
+            return new global::Hipcall.Sdk.Client.Models.PaymentCreateRequest();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -72,8 +72,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             {
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id.CreateFromDiscriminatorValue); } },
-                { "method", n => { Method = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest_method>(); } },
+                { "external_id", n => { ExternalId = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id>(global::Hipcall.Sdk.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id.CreateFromDiscriminatorValue); } },
+                { "method", n => { Method = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.PaymentCreateRequest_method>(); } },
                 { "method_detail", n => { MethodDetail = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "paid_on", n => { PaidOn = n.GetDateValue(); } },
@@ -88,8 +88,8 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id>("external_id", ExternalId);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest_method>("method", Method);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id>("external_id", ExternalId);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.PaymentCreateRequest_method>("method", Method);
             writer.WriteStringValue("method_detail", MethodDetail);
             writer.WriteStringValue("note", Note);
             writer.WriteDateValue("paid_on", PaidOn);
@@ -113,12 +113,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
-            /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id"/></returns>
+            /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id"/></returns>
             /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
+            public static global::Hipcall.Sdk.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Hipcall.Sdk.Deneme.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id();
+                var result = new global::Hipcall.Sdk.Client.Models.PaymentCreateRequest.PaymentCreateRequest_external_id();
                 if(parseNode.GetIntValue() is int integerValue)
                 {
                     result.Integer = integerValue;

@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A payment received on a won deal. Money fills the oldest unpaid due first; what isleft waits as the customer&apos;s credit and goes to the next due when it opens.
@@ -19,10 +19,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The dues this payment pays, the oldest first</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentAllocation>? Allocations { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentAllocation>? Allocations { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentAllocation> Allocations { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentAllocation> Allocations { get; set; }
 #endif
         /// <summary>In `currency`</summary>
         public double? Amount { get; set; }
@@ -41,18 +41,18 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The deal the payment was received on.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_deal? Deal { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_deal? Deal { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_deal Deal { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_deal Deal { get; set; }
 #endif
         /// <summary>A chargeback on a card payment: `open`, then `won` (nothing moved) or `lost` (a `chargeback` refund). Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute? Dispute { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_dispute? Dispute { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute Dispute { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_dispute Dispute { get; set; }
 #endif
         /// <summary>Your own identifier for this payment, unique per account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -65,23 +65,23 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>For a `failed` payment: why, and the due it tried. Added in November 2026.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_failure? Failure { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_failure? Failure { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_failure Failure { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_failure Failure { get; set; }
 #endif
         /// <summary>What systems listening to payments wrote back after processing it, the newest first</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment>? Fulfillments { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentFulfillment>? Fulfillments { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment> Fulfillments { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentFulfillment> Fulfillments { get; set; }
 #endif
         /// <summary>Payment id</summary>
         public int? Id { get; set; }
         /// <summary>How it was paid</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_method? Method { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_method? Method { get; set; }
         /// <summary>A short detail beside the method, e.g. the bank</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -113,25 +113,25 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Who recorded it; null for a payment provider</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef? RecordedBy { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentUserRef? RecordedBy { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef RecordedBy { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentUserRef RecordedBy { get; set; }
 #endif
         /// <summary>Sum of the succeeded refunds</summary>
         public double? RefundedAmount { get; set; }
         /// <summary>Refunds of this payment, the oldest first</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund>? Refunds { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentRefund>? Refunds { get; set; }
 #nullable restore
 #else
-        public List<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund> Refunds { get; set; }
+        public List<global::Hipcall.Sdk.Client.Models.PaymentRefund> Refunds { get; set; }
 #endif
         /// <summary>Who recorded it: a user on screen, the API, or a payment provider</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_source? Source { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_source? Source { get; set; }
         /// <summary>`failed`: a card attempt a connected payment provider made for a due took nomoney (`failure` says why). A voided payment keeps its status: see `voided_at`.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.Payment_status? Status { get; set; }
+        public global::Hipcall.Sdk.Client.Models.Payment_status? Status { get; set; }
         /// <summary>Not on any due: the customer&apos;s credit, waiting for the next due. Always 0 for a `failed` or voided payment.</summary>
         public double? UnallocatedAmount { get; set; }
         /// <summary>Last changed</summary>
@@ -141,10 +141,10 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Who voided it</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef? VoidedBy { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentUserRef? VoidedBy { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef VoidedBy { get; set; }
+        public global::Hipcall.Sdk.Client.Models.PaymentUserRef VoidedBy { get; set; }
 #endif
         /// <summary>Why it was voided</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -155,7 +155,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string VoidReason { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Payment"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Payment"/> and sets the default values.
         /// </summary>
         public Payment()
         {
@@ -164,12 +164,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Payment"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Payment"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Payment CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Payment CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Payment();
+            return new global::Hipcall.Sdk.Client.Models.Payment();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -179,33 +179,33 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "allocations", n => { Allocations = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentAllocation>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentAllocation.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "allocations", n => { Allocations = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentAllocation>(global::Hipcall.Sdk.Client.Models.PaymentAllocation.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "amount", n => { Amount = n.GetDoubleValue(); } },
                 { "charge_group_id", n => { ChargeGroupId = n.GetIntValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
-                { "deal", n => { Deal = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_deal>(global::Hipcall.Sdk.Deneme.Client.Models.Payment_deal.CreateFromDiscriminatorValue); } },
-                { "dispute", n => { Dispute = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute>(global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute.CreateFromDiscriminatorValue); } },
+                { "deal", n => { Deal = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Payment_deal>(global::Hipcall.Sdk.Client.Models.Payment_deal.CreateFromDiscriminatorValue); } },
+                { "dispute", n => { Dispute = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Payment_dispute>(global::Hipcall.Sdk.Client.Models.Payment_dispute.CreateFromDiscriminatorValue); } },
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
-                { "failure", n => { Failure = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_failure>(global::Hipcall.Sdk.Deneme.Client.Models.Payment_failure.CreateFromDiscriminatorValue); } },
-                { "fulfillments", n => { Fulfillments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "failure", n => { Failure = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.Payment_failure>(global::Hipcall.Sdk.Client.Models.Payment_failure.CreateFromDiscriminatorValue); } },
+                { "fulfillments", n => { Fulfillments = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentFulfillment>(global::Hipcall.Sdk.Client.Models.PaymentFulfillment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "method", n => { Method = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_method>(); } },
+                { "method", n => { Method = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Payment_method>(); } },
                 { "method_detail", n => { MethodDetail = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "paid_on", n => { PaidOn = n.GetDateValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "receipt_id", n => { ReceiptId = n.GetIntValue(); } },
-                { "recorded_by", n => { RecordedBy = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef.CreateFromDiscriminatorValue); } },
+                { "recorded_by", n => { RecordedBy = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentUserRef>(global::Hipcall.Sdk.Client.Models.PaymentUserRef.CreateFromDiscriminatorValue); } },
                 { "refunded_amount", n => { RefundedAmount = n.GetDoubleValue(); } },
-                { "refunds", n => { Refunds = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "source", n => { Source = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_source>(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_status>(); } },
+                { "refunds", n => { Refunds = n.GetCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentRefund>(global::Hipcall.Sdk.Client.Models.PaymentRefund.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "source", n => { Source = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Payment_source>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.Payment_status>(); } },
                 { "unallocated_amount", n => { UnallocatedAmount = n.GetDoubleValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "void_reason", n => { VoidReason = n.GetStringValue(); } },
                 { "voided_at", n => { VoidedAt = n.GetDateTimeOffsetValue(); } },
-                { "voided_by", n => { VoidedBy = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef>(global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef.CreateFromDiscriminatorValue); } },
+                { "voided_by", n => { VoidedBy = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.PaymentUserRef>(global::Hipcall.Sdk.Client.Models.PaymentUserRef.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -215,32 +215,32 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentAllocation>("allocations", Allocations);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentAllocation>("allocations", Allocations);
             writer.WriteDoubleValue("amount", Amount);
             writer.WriteIntValue("charge_group_id", ChargeGroupId);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("currency", Currency);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_deal>("deal", Deal);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_dispute>("dispute", Dispute);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Payment_deal>("deal", Deal);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Payment_dispute>("dispute", Dispute);
             writer.WriteStringValue("external_id", ExternalId);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_failure>("failure", Failure);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentFulfillment>("fulfillments", Fulfillments);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.Payment_failure>("failure", Failure);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentFulfillment>("fulfillments", Fulfillments);
             writer.WriteIntValue("id", Id);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_method>("method", Method);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Payment_method>("method", Method);
             writer.WriteStringValue("method_detail", MethodDetail);
             writer.WriteStringValue("note", Note);
             writer.WriteDateValue("paid_on", PaidOn);
             writer.WriteStringValue("provider", Provider);
             writer.WriteIntValue("receipt_id", ReceiptId);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef>("recorded_by", RecordedBy);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentUserRef>("recorded_by", RecordedBy);
             writer.WriteDoubleValue("refunded_amount", RefundedAmount);
-            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Deneme.Client.Models.PaymentRefund>("refunds", Refunds);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_source>("source", Source);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.Payment_status>("status", Status);
+            writer.WriteCollectionOfObjectValues<global::Hipcall.Sdk.Client.Models.PaymentRefund>("refunds", Refunds);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Payment_source>("source", Source);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.Payment_status>("status", Status);
             writer.WriteDoubleValue("unallocated_amount", UnallocatedAmount);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
             writer.WriteDateTimeOffsetValue("voided_at", VoidedAt);
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.PaymentUserRef>("voided_by", VoidedBy);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.PaymentUserRef>("voided_by", VoidedBy);
             writer.WriteStringValue("void_reason", VoidReason);
             writer.WriteAdditionalData(AdditionalData);
         }

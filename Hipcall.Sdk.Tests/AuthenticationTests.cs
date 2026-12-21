@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
-using Hipcall.Sdk.Deneme.Authentication;
-using Hipcall.Sdk.Deneme.Configuration;
+using Hipcall.Sdk.Authentication;
+using Hipcall.Sdk.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace Hipcall.Sdk.Tests;

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// The partner in `partner_id`, `{id, name}` with the partner company&apos;s name. Present only while the account&apos;s partner programme is on. Added in November 2026.
@@ -26,7 +26,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public string Name { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.Deal_partner"/> and sets the default values.
         /// </summary>
         public Deal_partner()
         {
@@ -35,12 +35,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.Deal_partner"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.Deal_partner CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.Deal_partner();
+            return new global::Hipcall.Sdk.Client.Models.Deal_partner();
         }
         /// <summary>
         /// The deserialization information for the current model

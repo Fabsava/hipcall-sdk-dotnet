@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// A knowledge base and the document-control settings writes follow.
@@ -14,7 +14,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
     public partial class KnowledgeBase : IAdditionalDataHolder, IParsable
     {
         /// <summary>`public` is open to readers on the web.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBase_access? Access { get; set; }
+        public global::Hipcall.Sdk.Client.Models.KnowledgeBase_access? Access { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>A revision is published only when approved.</summary>
@@ -46,7 +46,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Published articles change only through a working copy and a new revision.</summary>
         public bool? RevisionTracked { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBase"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBase"/> and sets the default values.
         /// </summary>
         public KnowledgeBase()
         {
@@ -55,12 +55,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBase"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.KnowledgeBase"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBase CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.KnowledgeBase CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBase();
+            return new global::Hipcall.Sdk.Client.Models.KnowledgeBase();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -70,7 +70,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "access", n => { Access = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBase_access>(); } },
+                { "access", n => { Access = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBase_access>(); } },
                 { "approval_required", n => { ApprovalRequired = n.GetBoolValue(); } },
                 { "article_count", n => { ArticleCount = n.GetIntValue(); } },
                 { "document_control", n => { DocumentControl = n.GetBoolValue(); } },
@@ -88,7 +88,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.KnowledgeBase_access>("access", Access);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.KnowledgeBase_access>("access", Access);
             writer.WriteBoolValue("approval_required", ApprovalRequired);
             writer.WriteIntValue("article_count", ArticleCount);
             writer.WriteBoolValue("document_control", DocumentControl);

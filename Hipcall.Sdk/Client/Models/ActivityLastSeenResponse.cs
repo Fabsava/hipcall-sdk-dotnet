@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Your read position and the unseen count.
@@ -18,13 +18,13 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>Your read position on the activities of records assigned to you.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeen? Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ActivityLastSeen? Data { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeen Data { get; set; }
+        public global::Hipcall.Sdk.Client.Models.ActivityLastSeen Data { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeenResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.ActivityLastSeenResponse"/> and sets the default values.
         /// </summary>
         public ActivityLastSeenResponse()
         {
@@ -33,12 +33,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeenResponse"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.ActivityLastSeenResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeenResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.ActivityLastSeenResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeenResponse();
+            return new global::Hipcall.Sdk.Client.Models.ActivityLastSeenResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -48,7 +48,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeen>(global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeen.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.ActivityLastSeen>(global::Hipcall.Sdk.Client.Models.ActivityLastSeen.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,7 +58,7 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.ActivityLastSeen>("data", Data);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.ActivityLastSeen>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

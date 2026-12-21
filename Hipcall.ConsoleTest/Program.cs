@@ -1,10 +1,10 @@
 using System.Net;
 using System.Text;
-using Hipcall.Sdk.Deneme.Authentication;
-using Hipcall.Sdk.Deneme.Client;
-using Hipcall.Sdk.Deneme.Client.Api.V3.Customer_portal_sessions;
-using Hipcall.Sdk.Deneme.Client.Models;
-using Hipcall.Sdk.Deneme.DependencyInjection;
+using Hipcall.Sdk.Authentication;
+using Hipcall.Sdk.Client;
+using Hipcall.Sdk.Client.Api.V3.Customer_portal_sessions;
+using Hipcall.Sdk.Client.Models;
+using Hipcall.Sdk.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 
 Console.WriteLine("=== Hipcall SDK Başlatma ve Yeni Endpoint Testleri ===");

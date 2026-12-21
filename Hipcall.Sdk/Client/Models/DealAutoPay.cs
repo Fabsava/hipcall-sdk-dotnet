@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace Hipcall.Sdk.Deneme.Client.Models
+namespace Hipcall.Sdk.Client.Models
 {
     /// <summary>
     /// Whether the customer&apos;s saved card is charged automatically for this deal on eachdue&apos;s last payment day. `null` when it was never turned on. Only the customer turnsit on (when saving a card while paying, or on their payment page); it cannot be setor changed through the API. Dues that fell due before it was turned on are nevercharged automatically. Added in November 2026.
@@ -18,23 +18,23 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>The card that is charged, while auto-pay is on.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card? Card { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealAutoPay_card? Card { get; set; }
 #nullable restore
 #else
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card Card { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealAutoPay_card Card { get; set; }
 #endif
         /// <summary>When it was turned off; `null` while it is on.</summary>
         public DateTimeOffset? DisabledAt { get; set; }
         /// <summary>Who turned it off: the customer, a staff member who can edit the deal, or the card was removed.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_disabled_source? DisabledSource { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealAutoPay_disabled_source? DisabledSource { get; set; }
         /// <summary>Auto-pay is on now.</summary>
         public bool? Enabled { get; set; }
         /// <summary>When the customer turned it on (the latest time).</summary>
         public DateTimeOffset? EnabledAt { get; set; }
         /// <summary>`checkout`: the card was saved while paying for this deal. `page`: turned on from the customer&apos;s payment page.</summary>
-        public global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_source? Source { get; set; }
+        public global::Hipcall.Sdk.Client.Models.DealAutoPay_source? Source { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Hipcall.Sdk.Client.Models.DealAutoPay"/> and sets the default values.
         /// </summary>
         public DealAutoPay()
         {
@@ -43,12 +43,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay"/></returns>
+        /// <returns>A <see cref="global::Hipcall.Sdk.Client.Models.DealAutoPay"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Hipcall.Sdk.Client.Models.DealAutoPay CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay();
+            return new global::Hipcall.Sdk.Client.Models.DealAutoPay();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -58,12 +58,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "card", n => { Card = n.GetObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card>(global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card.CreateFromDiscriminatorValue); } },
+                { "card", n => { Card = n.GetObjectValue<global::Hipcall.Sdk.Client.Models.DealAutoPay_card>(global::Hipcall.Sdk.Client.Models.DealAutoPay_card.CreateFromDiscriminatorValue); } },
                 { "disabled_at", n => { DisabledAt = n.GetDateTimeOffsetValue(); } },
-                { "disabled_source", n => { DisabledSource = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_disabled_source>(); } },
+                { "disabled_source", n => { DisabledSource = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealAutoPay_disabled_source>(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "enabled_at", n => { EnabledAt = n.GetDateTimeOffsetValue(); } },
-                { "source", n => { Source = n.GetEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_source>(); } },
+                { "source", n => { Source = n.GetEnumValue<global::Hipcall.Sdk.Client.Models.DealAutoPay_source>(); } },
             };
         }
         /// <summary>
@@ -73,12 +73,12 @@ namespace Hipcall.Sdk.Deneme.Client.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_card>("card", Card);
+            writer.WriteObjectValue<global::Hipcall.Sdk.Client.Models.DealAutoPay_card>("card", Card);
             writer.WriteDateTimeOffsetValue("disabled_at", DisabledAt);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_disabled_source>("disabled_source", DisabledSource);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealAutoPay_disabled_source>("disabled_source", DisabledSource);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteDateTimeOffsetValue("enabled_at", EnabledAt);
-            writer.WriteEnumValue<global::Hipcall.Sdk.Deneme.Client.Models.DealAutoPay_source>("source", Source);
+            writer.WriteEnumValue<global::Hipcall.Sdk.Client.Models.DealAutoPay_source>("source", Source);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
