@@ -145,6 +145,24 @@ public class CallController : ControllerBase
 }
 ```
 
+## Documentation & MCP
+
+- **Hipcall Developers Knowledgebase (EN):** [https://developers.hipcall.com](https://developers.hipcall.com)
+- **Hipcall Developers Knowledgebase (TR):** [https://developers.hipcall.com.tr](https://developers.hipcall.com.tr)
+- **Connect Knowledgebase to AI via MCP (Claude, ChatGPT, Cursor, VS Code, etc.):**
+  - **EN Guide:** [https://developers.hipcall.com/kb-mcp](https://developers.hipcall.com/kb-mcp) (MCP URL: `https://developers.hipcall.com/mcp`)
+  - **TR Guide:** [https://developers.hipcall.com.tr/kb-mcp](https://developers.hipcall.com.tr/kb-mcp) (MCP URL: `https://developers.hipcall.com.tr/mcp`)
+
+## All Hipcall Libraries
+
+- [HipcallNodeSdk](https://github.com/hipcall/node_sdk) - Official Hipcall API Wrapper written in TypeScript/Node.js.
+- [HipcallNodeWebrtcSdk](https://github.com/hipcall/node_webrtc_sdk) - Official Hipcall WebRTC & SIP JavaScript/TypeScript SDK.
+- [HipcallPythonSdk](https://github.com/hipcall/python_sdk) - Official Hipcall API Wrapper written in Python.
+- [HipcallDotnetSdk](https://github.com/Fabsava/hipcall-sdk-dotnet) - Hipcall API v3 SDK written in C# / .NET.
+- [HipcallSdk](https://github.com/hipcall/elixir_sdk) - Official Hipcall API Wrapper written in Elixir.
+- [HipcallRubySdk](https://github.com/hipcall/ruby-sdk) - Official Hipcall API Wrapper written in Ruby.
+- [HipcallPhpSdk](https://github.com/hipcall/php_sdk) - Official Hipcall API Wrapper written in PHP.
+
 ## 📄 Lisans
 
 Bu proje [MIT Lisansı](https://opensource.org/licenses/MIT) ile lisanslanmıştır.
